@@ -81,7 +81,8 @@ body:hover #ui,#ui:focus-within{opacity:1}
 #notes{position:fixed;left:16px;right:16px;bottom:64px;max-height:34vh;overflow:auto;background:#fffffff2;color:var(--ink);border-radius:16px;padding:16px 20px;font-size:17px;line-height:1.6;box-shadow:0 10px 30px #0006}
 [hidden]{display:none!important}
 .notes{display:none}
-@media print{html,body{overflow:visible;background:#fff}#stage{position:static;display:block}#deck{transform:none!important}.slide{display:flex!important;position:relative;page-break-after:always;animation:none}#ui,#prog,#notes{display:none}}
+@page{size:1600px 900px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{overflow:visible;height:auto;background:#fff}#stage{position:static;display:block}#deck{position:static!important;transform:none!important;width:1600px;height:auto}.slide{display:flex!important;position:relative;width:1600px;height:900px;break-after:page;animation:none}.slide:last-of-type{break-after:auto}#ui,#prog,#notes{display:none}}
 </style>
 </head>
 <body>
@@ -519,6 +520,7 @@ body:hover #ui,#ui:focus-within{opacity:1}
   addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; });
   // 빈 곳 누르면 다음 장 (링크·버튼·앱 화면은 제외)
   deck.addEventListener('click', e => { if (e.target.closest('a,button,iframe,.phone')) return; go(e.clientX > innerWidth / 3 ? 1 : -1); });
+  if (/[?&]print/.test(location.search)) document.querySelectorAll("iframe[data-src]").forEach(f => { f.src = f.dataset.src; });
   fit();
   const start = parseInt(location.hash.slice(1), 10);
   show(isFinite(start) ? start - 1 : 0, false);
