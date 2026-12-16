@@ -14,6 +14,13 @@
       "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/serve-app.ps1", "-Folder", "order-app", "-Port", "5610"],
       "port": 5610,
       "url": "http://127.0.0.1:5610"
+    },
+    {
+      "name": "presentation",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/serve-app.ps1", "-Folder", ".", "-Port", "5620"],
+      "port": 5620,
+      "url": "http://127.0.0.1:5620"
     }
   ]
 }

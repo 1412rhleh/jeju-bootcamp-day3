@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모다들엉 — 3일간의 기획·설문·앱 만들기</title>
+<meta name="description" content="제주 의류 브랜드 모다들엉을 기획하고, 중립 설문과 가상 응답 50건으로 리포트를 만들고, 주문 앱과 판매자 시트까지 만든 3일간의 작업 발표 자료">
+<link rel="icon" href="order-app/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#2a1715;--paper:#f6f1ee;--soft:#ebe0da;--red:#a3222a;--green:#4f7326;--blue:#1f5f8b;--brown:#7a5a2f;--gray:#6b635d;--warn:#fff4e5;--warnInk:#8a4b00}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#120c0b;overflow:hidden}
+body{font-family:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink)}
+.serif{font-family:"Gowun Batang","Batang",serif}
+#stage{position:fixed;inset:0;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:72px 96px 64px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.slide.dark{background:var(--ink);color:#f6f1ee}
+.kick{font-size:22px;font-weight:700;color:var(--red);margin:0 0 10px;letter-spacing:.02em}
+.dark .kick{color:#e8b4b4}
+h1{font-family:"Gowun Batang",serif;font-size:96px;line-height:1.05;margin:0}
+h2{font-family:"Gowun Batang",serif;font-size:52px;line-height:1.12;margin:0 0 28px;max-width:1300px}
+p,li{font-size:26px;line-height:1.55}
+.lead{font-size:30px;line-height:1.5;margin:0;max-width:1180px}
+.muted{opacity:.72}
+.row{display:grid;gap:28px;flex:1;align-content:center}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border-radius:24px;padding:28px 30px}
+.dark .card{background:#ffffff12}
+.card h3{font-size:30px;margin:0 0 10px;line-height:1.2}
+.card p,.card li{font-size:22px;margin:0}
+.card ul{margin:0;padding-left:24px}
+.card li+li{margin-top:6px}
+.big{font-family:"Gowun Batang",serif;font-size:112px;line-height:1;font-weight:700;color:var(--red)}
+.num{font-size:64px;font-weight:700;line-height:1;font-family:"Gowun Batang",serif}
+.foot{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;font-size:17px;opacity:.55}
+.warn{background:var(--warn);color:var(--warnInk);border-radius:16px;padding:14px 22px;font-size:20px;font-weight:500}
+.tag{display:inline-block;padding:4px 14px;border-radius:999px;font-size:18px;font-weight:700;background:var(--soft);margin:0 6px 6px 0}
+/* 막대 */
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:200px 1fr 90px;align-items:center;gap:16px;font-size:26px}
+.bar .t{height:48px;background:#e7dcd6;border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:8px;background:#c9a7a2}
+.bar.hi .t i{background:var(--red)}
+.bar b{text-align:right}
+/* 타임라인 */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1}
+.day{border-radius:24px;padding:30px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.day .d{font-size:22px;font-weight:700;opacity:.85}
+.day h3{font-family:"Gowun Batang",serif;font-size:38px;margin:0}
+.day ul{margin:0;padding-left:24px}.day li{font-size:22px}
+/* 흐름 */
+.flow{display:flex;align-items:stretch;gap:14px}
+.flow .st{flex:1;background:#fff;border-radius:20px;padding:22px 20px;font-size:21px;line-height:1.4}
+.flow .st b{display:block;font-size:26px;margin-bottom:6px}
+.flow .ar{align-self:center;font-size:34px;color:var(--red);font-weight:700}
+/* 휴대폰 */
+.phone{width:350px;height:720px;border-radius:44px;background:#1b1210;padding:14px;flex:none;box-shadow:0 20px 50px #0004}
+.phone .scr{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;position:relative}
+.phone iframe{position:absolute;top:0;left:0;width:375px;height:794px;border:0;transform:scale(.8747);transform-origin:0 0}
+.art{display:block}
+.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.line{border-radius:22px;padding:18px 20px 22px;text-align:left}
+.line svg{width:100%;height:auto}
+.line b{display:block;font-size:30px;font-family:"Gowun Batang",serif}
+.line span{font-size:19px}
+table{border-collapse:collapse;width:100%;font-size:21px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1.5px solid #0001}
+th{font-size:18px;opacity:.7}
+a{color:inherit}
+/* 조작 */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:10px;opacity:0;transition:opacity .3s}
+body:hover #ui,#ui:focus-within{opacity:1}
+#ui button{min-width:48px;height:44px;border-radius:999px;border:0;background:#ffffffe0;color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:0 16px;cursor:pointer}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--red);transition:width .3s}
+#notes{position:fixed;left:16px;right:16px;bottom:64px;max-height:34vh;overflow:auto;background:#fffffff2;color:var(--ink);border-radius:16px;padding:16px 20px;font-size:17px;line-height:1.6;box-shadow:0 10px 30px #0006}
+[hidden]{display:none!important}
+.notes{display:none}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;display:block}#deck{transform:none!important}.slide{display:flex!important;position:relative;page-break-after:always;animation:none}#ui,#prog,#notes{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<defs>
+<pattern id="p-spring" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#dfe5c8"></rect><path d="M0 10 Q6 2 12 10 T24 10" fill="none" stroke="#4f7326" stroke-width="1.6"></path></pattern>
+<pattern id="p-summer" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#cfe1e8"></rect><path d="M0 6 Q4 2 8 6 T16 6" fill="none" stroke="#1f5f8b" stroke-width="1.6"></path></pattern>
+<pattern id="p-autumn" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#ddd4c6"></rect><path d="M1 2 Q5 0 9 2 Q10 6 8 10 Q4 11 1 10 Q0 6 1 2Z M11 2 Q15 0 19 2 Q20 6 18 10 Q14 11 11 10 Q10 6 11 2Z" fill="#3d3835"></path></pattern>
+<pattern id="p-winter" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="#e8dbd5"></rect><circle cx="4" cy="4" r="2.4" fill="#b3262d"></circle><circle cx="12" cy="9" r="1.8" fill="#b3262d"></circle></pattern>
+<clipPath id="clip-g"><circle cx="50" cy="50" r="46"></circle></clipPath>
+<symbol id="g-spring" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="48" fill="#dfe5c8"></circle>
+<g clip-path="url(#clip-g)">
+<circle cx="74" cy="26" r="8" fill="#d9b23a"></circle>
+<path d="M4 76 Q28 42 50 30 Q72 42 96 76 Z" fill="#4f7326"></path>
+<path d="M42 36 Q50 29 58 36 Q54 41 50 38 Q46 42 42 36Z" fill="#fff"></path>
+<path d="M-4 86 Q14 64 32 86Z M64 86 Q82 62 104 86Z" fill="#8ea35a"></path>
+<rect y="84" width="100" height="20" fill="#23331f"></rect>
+<path d="M20 84 V72 M24 84 V68 M28 84 V74 M74 84 V70 M78 84 V66 M82 84 V72" stroke="#c9b98a" stroke-width="1.5"></path>
+</g>
+<circle cx="50" cy="50" r="47" fill="none" stroke="#23331f" stroke-width="2"></circle>
+</symbol>
+<symbol id="g-summer" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="48" fill="#cfe1e8"></circle>
+<g clip-path="url(#clip-g)">
+<circle cx="50" cy="40" r="15" fill="#e8833a"></circle>
+<path d="M14 66 Q18 48 30 46 L40 46 Q46 52 52 46 L62 46 Q74 50 82 66 Z" fill="#0f2f45"></path>
+<rect y="64" width="100" height="40" fill="#1f5f8b"></rect>
+<path d="M0 72 Q6 68 12 72 T24 72 T36 72 T48 72 T60 72 T72 72 T84 72 T96 72 T108 72 M-6 86 Q0 82 6 86 T18 86 T30 86 T42 86 T54 86 T66 86 T78 86 T90 86 T102 86" fill="none" stroke="#cfe1e8" stroke-width="1.6"></path>
+<circle cx="68" cy="79" r="5" fill="#e8833a"></circle>
+<circle cx="60" cy="80" r="3.5" fill="#0f2f45"></circle>
+</g>
+<circle cx="50" cy="50" r="47" fill="none" stroke="#0f2f45" stroke-width="2"></circle>
+</symbol>
+<symbol id="g-autumn" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="48" fill="#ddd4c6"></circle>
+<g clip-path="url(#clip-g)">
+<path d="M0 80 Q8 74 18 78 Q20 90 14 100 H0Z M20 80 Q32 74 44 79 Q46 92 40 100 H18Z M56 80 Q68 74 80 79 Q82 92 76 100 H54Z M82 80 Q92 74 100 78 V100 H80Z" fill="#3d3835"></path>
+<path d="M33 30 Q35 12 50 12 Q65 12 67 30 Z" fill="#4a433e"></path>
+<path d="M31 30 H69 Q74 58 67 88 H33 Q26 58 31 30Z" fill="#6b625c"></path>
+<ellipse cx="41" cy="41" rx="5.5" ry="4.5" fill="#3d3835"></ellipse>
+<ellipse cx="59" cy="41" rx="5.5" ry="4.5" fill="#3d3835"></ellipse>
+<ellipse cx="50" cy="51" rx="5" ry="6.5" fill="#4a433e"></ellipse>
+<path d="M43 62 H57 M36 72 Q50 66 64 72" stroke="#3d3835" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+<g fill="#4a433e"><circle cx="38" cy="80" r="1.2"></circle><circle cx="60" cy="34" r="1"></circle><circle cx="62" cy="82" r="1.4"></circle></g>
+</g>
+<circle cx="50" cy="50" r="47" fill="none" stroke="#2b2724" stroke-width="2"></circle>
+</symbol>
+<symbol id="g-winter" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="48" fill="#e8dbd5"></circle>
+<g clip-path="url(#clip-g)">
+<path d="M10 92 Q40 70 92 60" stroke="#5a3a2a" stroke-width="3" fill="none"></path>
+<ellipse cx="24" cy="66" rx="14" ry="7" transform="rotate(-30 24 66)" fill="#2f5d3a"></ellipse>
+<ellipse cx="76" cy="72" rx="14" ry="7" transform="rotate(25 76 72)" fill="#2f5d3a"></ellipse>
+<g fill="#b3262d"><circle cx="50" cy="33" r="14"></circle><circle cx="62.4" cy="42" r="14"></circle><circle cx="57.6" cy="56.5" r="14"></circle><circle cx="42.4" cy="56.5" r="14"></circle><circle cx="37.6" cy="42" r="14"></circle></g>
+<g fill="#8f1d24"><circle cx="50" cy="40" r="7"></circle><circle cx="56" cy="49" r="7"></circle><circle cx="44" cy="49" r="7"></circle></g>
+<circle cx="50" cy="46" r="6" fill="#e8b923"></circle>
+<circle cx="80" cy="30" r="3.5" fill="#b3262d"></circle>
+<circle cx="22" cy="86" r="3" fill="#b3262d"></circle>
+</g>
+<circle cx="50" cy="50" r="47" fill="none" stroke="#2a1715" stroke-width="2"></circle>
+</symbol>
+<!-- prints that sit directly on the garment: no frame, no text -->
+<filter id="ink" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7" result="n"></feTurbulence>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="m"></feColorMatrix>
+<feComposite in="SourceGraphic" in2="m" operator="in"></feComposite>
+</filter>
+<g id="cam">
+<g fill="#b3262d"><circle cx="0" cy="-6" r="6.5"></circle><circle cx="5.7" cy="-1.9" r="6.5"></circle><circle cx="3.5" cy="4.9" r="6.5"></circle><circle cx="-3.5" cy="4.9" r="6.5"></circle><circle cx="-5.7" cy="-1.9" r="6.5"></circle></g>
+<g fill="#8f1d24"><circle cx="0" cy="-2.2" r="3.4"></circle><circle cx="2.2" cy="1.6" r="3.4"></circle><circle cx="-2.2" cy="1.6" r="3.4"></circle></g>
+<circle r="2.6" fill="#e8b923"></circle>
+</g>
+<symbol id="art-winter" viewBox="0 0 120 100">
+<path d="M4 94 Q30 76 52 63 Q78 48 98 30 Q108 21 116 8" stroke="#5a3a2a" stroke-width="3.2" fill="none" stroke-linecap="round"></path>
+<path d="M52 63 Q48 48 58 36 M80 47 Q92 52 102 64 M30 78 Q22 66 26 56" stroke="#5a3a2a" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+<g fill="#2f5d3a">
+<ellipse cx="36" cy="70" rx="10" ry="4.4" transform="rotate(-35 36 70)"></ellipse>
+<ellipse cx="66" cy="46" rx="9" ry="4" transform="rotate(-65 66 46)"></ellipse>
+<ellipse cx="108" cy="58" rx="9" ry="4" transform="rotate(35 108 58)"></ellipse>
+<ellipse cx="88" cy="32" rx="9" ry="4" transform="rotate(-20 88 32)"></ellipse>
+<ellipse cx="112" cy="20" rx="8" ry="3.6" transform="rotate(-55 112 20)"></ellipse>
+<ellipse cx="20" cy="58" rx="8" ry="3.6" transform="rotate(60 20 58)"></ellipse>
+<ellipse cx="46" cy="52" rx="8" ry="3.6" transform="rotate(20 46 52)"></ellipse>
+</g>
+<use href="#cam" transform="translate(58 33) scale(1.25)"></use>
+<use href="#cam" transform="translate(101 62) scale(1.05)"></use>
+<use href="#cam" transform="translate(26 54) scale(.95)"></use>
+<use href="#cam" transform="translate(104 16) scale(.8)"></use>
+<use href="#cam" transform="translate(70 88) scale(.85)"></use>
+<g fill="#b3262d"><circle cx="50" cy="92" r="2.2"></circle><circle cx="88" cy="94" r="1.8"></circle><circle cx="14" cy="88" r="2"></circle></g>
+</symbol>
+<symbol id="art-spring" viewBox="0 0 120 100">
+<circle cx="96" cy="18" r="9" fill="#d9b23a"></circle>
+<path d="M24 22 q3 -3 6 0 q3 -3 6 0 M40 14 q2.5 -2.5 5 0 q2.5 -2.5 5 0" stroke="#23331f" stroke-width="1.3" fill="none"></path>
+<path d="M0 84 Q22 60 42 46 Q54 36 60 22 Q66 36 78 46 Q98 60 120 84 Z" fill="#4f7326"></path>
+<path d="M51 34 Q56 28 60 22 Q64 28 69 34 Q64 37 60 33 Q56 38 51 34 Z" fill="#fbfaf3"></path>
+<path d="M-2 92 Q16 68 38 92 Z M72 94 Q94 70 122 94 Z" fill="#8ea35a"></path>
+<path d="M30 94 Q46 78 64 94 Z" fill="#6f8a3e"></path>
+<path d="M10 98 Q12 86 17 78 M16 98 Q19 88 25 82 M22 98 Q23 89 21 80 M90 98 Q92 86 97 78 M96 98 Q99 88 105 82 M102 98 Q103 89 101 80" stroke="#c9b98a" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+</symbol>
+<symbol id="art-summer" viewBox="0 0 120 100">
+<circle cx="60" cy="38" r="17" fill="#e8833a"></circle>
+<path d="M12 66 Q16 46 32 42 L44 42 Q52 49 60 42 L76 42 Q96 46 106 66 Z" fill="#0f2f45"></path>
+<path d="M0 64 Q10 58 20 64 T40 64 T60 64 T80 64 T100 64 T120 64 V80 H0 Z" fill="#1f5f8b"></path>
+<path d="M0 78 Q10 72 20 78 T40 78 T60 78 T80 78 T100 78 T120 78 V94 Q60 100 0 94 Z" fill="#5d8fb3"></path>
+<path d="M4 70 q6 -4 12 0 M34 72 q6 -4 12 0 M70 70 q6 -4 12 0 M100 72 q6 -4 12 0" stroke="#cfe1e8" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<circle cx="86" cy="74" r="5.2" fill="#e8833a"></circle>
+<circle cx="77" cy="76" r="3.6" fill="#0f2f45"></circle>
+<path d="M82 79 l8 0 M84 79 l-1 5 M88 79 l1 5" stroke="#0f2f45" stroke-width="1" fill="none"></path>
+</symbol>
+<symbol id="art-autumn" viewBox="0 0 120 100">
+<circle cx="94" cy="20" r="10" fill="#d8c7a6"></circle>
+<path d="M0 74 Q8 68 18 72 Q20 84 14 96 H0 Z M20 74 Q32 68 42 73 Q44 86 38 96 H18 Z M80 74 Q92 68 102 73 Q104 86 98 96 H78 Z M104 74 Q114 68 120 72 V96 H102 Z M8 60 Q16 56 24 60 Q24 68 18 72 Q10 72 6 68 Z M96 60 Q106 56 114 60 Q114 68 108 72 Q100 72 96 68 Z" fill="#3d3835"></path>
+<path d="M44 24 Q46 8 60 8 Q74 8 76 24 Z" fill="#4a433e"></path>
+<path d="M42 24 H78 Q83 50 76 90 H44 Q37 50 42 24 Z" fill="#6b625c"></path>
+<ellipse cx="52" cy="35" rx="5.5" ry="4.5" fill="#3d3835"></ellipse>
+<ellipse cx="68" cy="35" rx="5.5" ry="4.5" fill="#3d3835"></ellipse>
+<ellipse cx="60" cy="46" rx="4.6" ry="6.2" fill="#4a433e"></ellipse>
+<path d="M54 57 H66 M47 68 Q60 62 73 68 M49 78 Q60 74 71 78" stroke="#3d3835" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
+<g fill="#4a433e"><circle cx="48" cy="86" r="1.3"></circle><circle cx="72" cy="30" r="1.1"></circle><circle cx="70" cy="86" r="1.5"></circle><circle cx="46" cy="44" r="1"></circle></g>
+</symbol>
+</defs>
+</svg>
+<div id="prog"></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 표지 -->
+<section class="slide dark" data-title="표지">
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;flex:1">
+    <div>
+      <p class="kick">제주 콘텐츠 AI 부트캠프 3기 · 임한결</p>
+      <h1>모다들엉</h1>
+      <p class="serif" style="font-size:40px;margin:16px 0 36px">제주를 입다, 제주를 기억하다</p>
+      <p class="lead" style="color:#e8dbd5">3일 동안 한 일: 브랜드 기획 → 설문 → 분석 → 앱 두 개와 판매자 시트</p>
+    </div>
+    <div style="background:#f3ece8;border-radius:32px;padding:30px"><svg class="art" viewBox="0 0 120 100" role="img" aria-label="동백 그림"><g filter="url(#ink)"><use href="#art-winter" width="120" height="100"/></g></svg></div>
+  </div>
+  <aside class="notes">안녕하세요, 임한결입니다. 3일 동안 제주 옷 브랜드 모다들엉을 기획하고, 설문을 만들어 분석하고, 그 결과로 앱까지 만든 과정을 10분 동안 말씀드리겠습니다.</aside>
+</section>
+
+<!-- 2 3일의 흐름 -->
+<section class="slide" data-title="3일의 흐름">
+  <p class="kick">3일의 흐름</p>
+  <h2>생각 → 근거 → 만들기 순서로 나아갔어요</h2>
+  <div class="days">
+    <div class="day" style="background:var(--green)"><span class="d">1일차</span><h3>브랜드 기획</h3>
+      <ul><li>모다들엉 기획서 (Word)</li><li>발표 PPT와 TTS 자동 발표</li><li>홈페이지 시안</li></ul></div>
+    <div class="day" style="background:var(--blue)"><span class="d">2일차</span><h3>설문 만들기</h3>
+      <ul><li>한쪽으로 기울지 않은 설문지 20문항</li><li>휴대폰용 설문 사이트</li><li>연습용 가상 응답 50건과 엑셀</li></ul></div>
+    <div class="day" style="background:var(--red)"><span class="d">3일차</span><h3>분석하고 만들기</h3>
+      <ul><li>설문 리포트와 인사이트 5가지</li><li>기획서·PPT에 설문 반영, 페르소나</li><li>오름 도우미 앱</li><li>주문 앱과 판매자 시트</li></ul></div>
+  </div>
+  <aside class="notes">첫날은 브랜드를 기획했고, 둘째 날은 그 기획이 맞는지 확인할 설문을 만들었고, 셋째 날은 결과를 분석해 기획에 반영하고 실제로 쓸 수 있는 앱을 만들었습니다.</aside>
+</section>
+
+<!-- 3 브랜드 -->
+<section class="slide" data-title="브랜드">
+  <p class="kick">1일차 · 브랜드</p>
+  <h2>계절마다 제주의 풍경을 그림으로 입는 옷</h2>
+  <div class="lines">
+    <div class="line" style="background:#dfe5c8"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-spring" width="120" height="100"/></g></svg><b>한라</b><span>봄 · 한라산 · 오름 · 억새</span></div>
+    <div class="line" style="background:#cfe1e8"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-summer" width="120" height="100"/></g></svg><b>바당</b><span>여름 · 성산일출봉 · 해녀</span></div>
+    <div class="line" style="background:#ddd4c6"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-autumn" width="120" height="100"/></g></svg><b>돌</b><span>가을 · 돌하르방 · 돌담</span></div>
+    <div class="line" style="background:#e8dbd5"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-winter" width="120" height="100"/></g></svg><b>동박</b><span>겨울 · 동백꽃</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:28px">
+    <div class="card"><h3>약속</h3><p>옷에 글자를 넣지 않아요 · 20~30대가 평소에 입는 옷 · 티셔츠 39,000원 · 맨투맨 59,000원 · 후디 69,000원</p></div>
+    <div class="card" style="background:var(--soft)"><h3>제주 4·3</h3><p>순이익의 10%를 공식 기관을 통해 제주 4·3 유족에게 전해요.</p></div>
+  </div>
+  <aside class="notes">모다들엉은 제주어로 '모여들어'라는 뜻입니다. 한라, 바당, 돌, 동박 네 라인으로 계절마다 제주의 풍경을 그림으로 담습니다. 옷에는 글자를 넣지 않습니다. 그리고 판매와는 별개로, 순이익의 10%를 공식 기관을 통해 제주 4·3 유족에게 전합니다.</aside>
+</section>
+
+<!-- 4 질문 -->
+<section class="slide dark" data-title="질문">
+  <p class="kick">우리가 풀고 싶은 질문</p>
+  <div style="flex:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:48px">
+    <div>
+      <h1 style="font-size:84px">여행지에서 산 옷은<br>왜 잠옷이 될까?</h1>
+      <p class="lead" style="margin-top:36px;color:#e8dbd5">밖에서도 입고 나갈 수 있는 여행지 옷의 조건을 알아야, 모다들엉이 기념품이 아니라 <b>평소 옷</b>이 될 수 있어요.</p>
+    </div>
+    <svg viewBox="0 0 200 200" role="img" aria-label="여행지 티셔츠 그림" style="width:100%;background:#e8dbd5;border-radius:32px">
+      <path d="M62 28 L86 18 Q100 30 114 18 L138 28 L176 58 L158 84 L140 72 L140 182 L60 182 L60 72 L42 84 L24 58 Z" fill="#fbf7f3" stroke="#2a1715" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 58 L42 84 L49.8 77.8 L31.8 51.8 Z M176 58 L158 84 L150.2 77.8 L168.2 51.8 Z M60 171 H140 V182 H60 Z" fill="url(#p-winter)" stroke="#2a1715" stroke-width="1.2"/>
+      <path d="M86 18 Q100 25 114 18" fill="none" stroke="#2a1715" stroke-width="1.6"/>
+      <g filter="url(#ink)"><use href="#art-winter" x="58" y="56" width="84" height="72"/></g>
+    </svg>
+  </div>
+  <aside class="notes">기획을 하다 보니 질문 하나가 생겼습니다. 여행지에서 산 옷은 왜 결국 잠옷이 될까? 이 답을 알아야 모다들엉이 기념품이 아니라 평소에 입는 옷이 될 수 있다고 생각했습니다.</aside>
+</section>
+
+<!-- 5 설문 설계 -->
+<section class="slide" data-title="설문 설계">
+  <p class="kick">2일차 · 설문 만들기</p>
+  <h2>듣고 싶은 답을 유도하지 않는 설문</h2>
+  <div class="row c2">
+    <div class="card"><h3>만든 원칙</h3><ul>
+      <li>브랜드·기부·우리 디자인 이야기는 넣지 않기</li>
+      <li>"촌스러운, 예쁜"처럼 답을 이끄는 말 쓰지 않기</li>
+      <li>한 일을 먼저, 생각은 나중에 묻기</li>
+      <li>보기 순서는 사람마다 섞고 '모르겠다' 두기</li>
+      <li>우리 가격은 보여 주지 않고 같은 간격으로 묻기</li></ul></div>
+    <div style="display:grid;gap:28px;grid-template-rows:auto auto 1fr">
+      <div class="card"><span class="num">20</span> <span style="font-size:26px">문항 · 3~4분</span><p class="muted" style="margin-top:8px">기본 정보 → 여행과 기념품 → 여행지에서 산 옷 → 모두에게 묻는 질문</p></div>
+      <div class="card"><h3>휴대폰용 설문 사이트</h3><p>링크 하나로 핸드폰에서 바로 답할 수 있게 만들었어요.</p></div>
+      <p style="font-size:22px;margin:0" class="muted">"확인하고 싶은 생각을 빼야 결과가 오염되지 않는다"</p>
+    </div>
+  </div>
+  <aside class="notes">설문을 만들 때 가장 신경 쓴 것은, 우리가 확인하고 싶은 생각을 빼는 것이었습니다. 브랜드 이야기를 넣지 않고, 답을 이끄는 단어를 쓰지 않고, 보기 순서를 섞었습니다. 그래야 결과가 오염되지 않습니다.</aside>
+</section>
+
+<!-- 6 가상 응답 -->
+<section class="slide" data-title="가상 응답">
+  <p class="kick">먼저 꼭 말씀드릴 것</p>
+  <h2>이번 숫자는 AI로 만든 <span style="color:var(--red)">가상 응답 50건</span>이에요</h2>
+  <div class="row c3" style="flex:none;margin-top:12px">
+    <div class="card"><h3>왜 만들었나</h3><p>실제 응답을 모으기 전에 설문이 잘 작동하는지, 분석 방법이 맞는지 미리 돌려 보려고요.</p></div>
+    <div class="card"><h3>어떻게 쓰나</h3><p>분석 연습과 화면 만들기에만 써요. <b>기획의 근거로는 쓰지 않아요.</b></p></div>
+    <div class="card"><h3>어디에 표시했나</h3><p>리포트, 기획서, PPT, 발표 음성까지 모든 곳에 '가상 · 연습용'을 적었어요.</p></div>
+  </div>
+  <p class="warn" style="margin-top:36px">다음 장부터 나오는 숫자는 모두 연습용이에요. 실제 설문을 한 뒤 다시 고쳐요.</p>
+  <aside class="notes">다음 장부터 숫자가 나오는데, 이 숫자는 실제 사람의 응답이 아니라 AI로 만든 가상 응답 50건입니다. 분석 방법을 연습하려고 만들었고, 기획의 근거로는 쓰지 않습니다. 모든 자료에 연습용이라고 표시했습니다.</aside>
+</section>
+
+<!-- 7 결과 1 -->
+<section class="slide" data-title="결과 1">
+  <p class="kick">3일차 · 결과 1</p>
+  <h2>산 옷의 68%는 밖에 나가지 못해요. 제주 옷은 더 그래요</h2>
+  <div class="row c2">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <span class="big">68%</span><p style="margin-top:14px">여행지에서 산 옷을 지금 <b>밖에서 입지 않는</b> 사람</p>
+      <p class="muted" style="font-size:20px;margin-top:10px">집에서 입거나, 잘 때 입거나, 거의 안 입어요.</p></div>
+    <div class="card"><h3>산 곳별, 지금 밖에서 입는 비율</h3>
+      <div class="bars" style="margin-top:26px">
+        <div class="bar"><span>국내 다른 곳</span><span class="t"><i style="width:63%"></i></span><b>63%</b></div>
+        <div class="bar hi"><span>제주</span><span class="t"><i style="width:14%"></i></span><b>14%</b></div>
+      </div>
+      <p class="muted" style="font-size:20px;margin-top:30px">제주에서 산 옷은 대부분 공항·시장 기념품 가게에서 산 옷이었어요.</p></div>
+  </div>
+  <aside class="notes">가장 눈에 띈 결과입니다. 여행지에서 산 옷의 68%는 밖에 나가지 못했습니다. 특히 제주에서 산 옷은 14%만 밖에서 입었는데, 국내 다른 곳에서 산 옷은 63%였습니다. 제주 옷이 특히 잠옷이 되기 쉽다는 뜻입니다.</aside>
+</section>
+
+<!-- 8 결과 2 -->
+<section class="slide" data-title="결과 2">
+  <p class="kick">3일차 · 결과 2</p>
+  <h2>디자인보다 품질과 가격, 글자보다 그림</h2>
+  <div class="row c2">
+    <div class="card"><h3>밖에서 입으려면 가장 중요한 것</h3>
+      <div class="bars" style="margin-top:22px">
+        <div class="bar hi"><span>옷감 품질</span><span class="t"><i style="width:48%"></i></span><b>24%</b></div>
+        <div class="bar hi"><span>가격</span><span class="t"><i style="width:40%"></i></span><b>20%</b></div>
+        <div class="bar"><span>디자인</span><span class="t"><i style="width:36%"></i></span><b>18%</b></div>
+      </div>
+      <p class="muted" style="font-size:20px;margin-top:24px">산 옷 점수 중 "몸에 잘 맞음"이 2.9점으로 가장 낮았어요.</p></div>
+    <div class="card"><h3>밖에서 입기 편한 지역 표시</h3>
+      <div class="bars" style="margin-top:22px">
+        <div class="bar hi"><span>그림 · 무늬</span><span class="t"><i style="width:70%"></i></span><b>70%</b></div>
+        <div class="bar"><span>지명 글자</span><span class="t"><i style="width:12%"></i></span><b>12%</b></div>
+      </div>
+      <p class="muted" style="font-size:20px;margin-top:24px">티셔츠 한 장에 3만 원 이하만 내겠다는 사람 54%, 4만 원 이상 16%</p></div>
+  </div>
+  <aside class="notes">밖에서 입으려면 무엇이 가장 중요한지 물었더니, 옷감 품질이 24%, 가격이 20%로 디자인 18%보다 앞섰습니다. 지역 표시는 글자보다 그림과 무늬가 훨씬 편하다고 했습니다. 그리고 3만 원 이하만 내겠다는 사람이 54%라, 39,000원의 이유를 보여 줘야 한다는 숙제도 생겼습니다.</aside>
+</section>
+
+<!-- 9 인사이트 -->
+<section class="slide" data-title="인사이트">
+  <p class="kick">3일차 · 인사이트 5가지</p>
+  <h2>그래서 이렇게 바꾸기로 했어요</h2>
+  <div style="display:grid;gap:14px;flex:1">
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center;padding:20px 28px"><span class="num" style="font-size:48px;color:var(--red)">1</span><p>원인을 "디자인·품질·가격"으로 넓히고, 품질은 눈에 보이게 증명하자</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center;padding:20px 28px"><span class="num" style="font-size:48px;color:var(--red)">2</span><p>"평소 옷처럼" 입히자: 글자 없이 그림·무늬로, 평소 옷과 어울리는 색으로</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center;padding:20px 28px"><span class="num" style="font-size:48px;color:var(--red)">3</span><p>핏과 사이즈를 상품 기획의 중심에 두자</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center;padding:20px 28px"><span class="num" style="font-size:48px;color:var(--red)">4</span><p>39,000원이 왜 그 값인지 먼저 보여 주자</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center;padding:20px 28px"><span class="num" style="font-size:48px;color:var(--red)">5</span><p>목표를 "밖에서 입기 → 이야기 → 기억"으로 다시 세우고, 제주 재방문자부터 잡자 <span class="muted">(밖에서 입는 사람 64%가 그 옷으로 여행 이야기를 함, 안 입는 사람 35%)</span></p></div>
+  </div>
+  <aside class="notes">결과를 다섯 가지 인사이트로 정리했습니다. 품질을 눈에 보이게 증명하고, 글자 없이 그림으로, 핏과 사이즈를 중심에 두고, 39,000원의 이유를 먼저 보여 주고, 목표를 밖에서 입기, 이야기, 기억 순서로 다시 세웠습니다. 옷이 기억이 되려면 먼저 밖에서 입혀야 한다는 것이 가장 큰 배움이었습니다.</aside>
+</section>
+
+<!-- 10 대표 그룹 -->
+<section class="slide" data-title="대표 그룹">
+  <p class="kick">3일차 · 대표 그룹과 페르소나</p>
+  <h2>누구에게 먼저 다가갈까: 세 그룹, 세 사람</h2>
+  <div class="row c3">
+    <div class="card" style="border-top:10px solid var(--blue)"><span class="tag">안 사는 그룹 · 16명</span><h3>서윤 (28세, 회사원)</h3>
+      <p>제주는 자주 가지만 옷은 기념품으로 생각해 본 적이 없어요.</p>
+      <p style="margin-top:14px"><b>88%</b> 제주에 가 봄 · <b>50%</b> 지역 옷 꺼려짐</p>
+      <p class="muted" style="margin-top:14px;font-size:19px">새로 열어야 할 고객</p></div>
+    <div class="card" style="border-top:10px solid var(--brown)"><span class="tag">집·잠옷 그룹 · 16명</span><h3>지훈 (36세, 직장인)</h3>
+      <p>공항에서 급히 산 티셔츠가 색이 튀고 늘어나 잠옷이 됐어요.</p>
+      <p style="margin-top:14px"><b>2.7점</b> 산 옷 점수 · <b>69%</b> 3만 원 이하</p>
+      <p class="muted" style="margin-top:14px;font-size:19px">실패 경험을 바꿔야 할 고객</p></div>
+    <div class="card" style="border-top:10px solid var(--green)"><span class="tag">밖에서 입는 그룹 · 11명</span><h3>하은 (31세, 디자이너)</h3>
+      <p>평소 옷이랑 비슷해서 자꾸 손이 가요. 입으면 어디서 샀냐고 물어봐요.</p>
+      <p style="margin-top:14px"><b>4.3점</b> 산 옷 점수 · <b>64%</b> 여행 이야기</p>
+      <p class="muted" style="margin-top:14px;font-size:19px">먼저 알아보고 알려 줄 사람</p></div>
+  </div>
+  <p class="muted" style="font-size:19px;margin:18px 0 0">이름과 사연은 그룹 숫자에 맞춰 지어낸 인물이에요. 그룹이 11~16명이라 비율이 쉽게 흔들려요.</p>
+  <aside class="notes">50명 중 43명을 세 그룹으로 나누고, 그룹마다 한 명씩 페르소나를 만들었습니다. 옷을 안 사는 서윤, 산 옷이 잠옷이 된 지훈, 밖에서 잘 입는 하은입니다. 세 사람 모두 원단과 사이즈, 몸에 맞는지가 걸렸습니다. 그래서 앱에서도 이 정보를 맨 위에 두었습니다.</aside>
+</section>
+
+<!-- 11 기획 반영 -->
+<section class="slide" data-title="기획 반영">
+  <p class="kick">3일차 · 기획에 반영</p>
+  <h2>설문 결과를 기획서, 발표, 앱 기획에 넣었어요</h2>
+  <div class="row c3">
+    <div class="card"><h3>모다들엉 기획서</h3><ul><li>3장 "누구를 위한 옷인가" 바로 뒤에 4장 설문조사 리포트 추가</li><li>그래프 4개, 인사이트, 대표 그룹</li><li>Word 16쪽</li></ul></div>
+    <div class="card"><h3>발표 PPT · TTS</h3><ul><li>설문 슬라이드 4장 추가, 21장</li><li>음성 자동 발표도 새로 녹음</li><li>전체 약 11분 19초</li></ul></div>
+    <div class="card"><h3>다시봄 제주 (앱 기획)</h3><ul><li>여행 중·살 때·돌아온 뒤를 돕는 여행 도우미</li><li>바뀐 곳마다 '설문 반영' 표시</li><li>"밖에서 썼어요" 후기를 첫 버전으로</li></ul></div>
+  </div>
+  <p class="warn" style="margin-top:24px">원본 파일은 그대로 두고 '리포트반영_수정본'으로 따로 저장했어요.</p>
+  <aside class="notes">결과는 기획서와 발표 자료에 바로 넣었습니다. 설문 리포트는 3장 누구를 위한 옷인가 바로 뒤에 두어 흐름이 자연스럽게 했고, 발표 PPT와 음성 자동 발표도 고쳤습니다. 여행 도우미 앱 기획서에는 바뀐 곳마다 설문 반영 표시를 했습니다.</aside>
+</section>
+
+<!-- 12 오름 앱 -->
+<section class="slide" data-title="오름 도우미">
+  <p class="kick">3일차 · 오름 도우미 앱</p>
+  <h2>같은 방법으로 오름 여행 앱도 처음부터 끝까지</h2>
+  <div class="flow" style="margin-top:8px">
+    <div class="st"><b>가상 설문 50명</b>오름 방문자에게 12문항</div><span class="ar">→</span>
+    <div class="st"><b>페르소나 5명</b>아이와 가족, 부모님과, 마니아, 뚜벅이, 일출</div><span class="ar">→</span>
+    <div class="st"><b>기능 10개</b>꼭 필요 3 · 있으면 좋음 3 · 나중에 4</div><span class="ar">→</span>
+    <div class="st"><b>화면 설계</b>메뉴 구조도 두 가지 비교</div><span class="ar">→</span>
+    <div class="st" style="background:var(--green);color:#fff"><b>웹 앱</b>자동 테스트 27개</div>
+  </div>
+  <div class="row c3" style="margin-top:28px">
+    <div class="card"><h3>입구·주차장 길 안내</h3><p>렌터카·버스·택시별로, 지도 앱 연결과 택시 기사님께 보여 줄 큰 글씨 카드</p></div>
+    <div class="card"><h3>정상 바람·안개·일출</h3><p>정상 높이 시간대별 예보와 일출에 맞춘 출발 시각, 캘린더 알림</p></div>
+    <div class="card"><h3>난이도·걷는 시간</h3><p>부모님·아이와 함께 갈 만한지 동행에 맞춰 안내하고 정렬</p></div>
+  </div>
+  <aside class="notes">같은 방법으로 오름 여행 도우미 앱도 만들었습니다. 가상 설문으로 페르소나 다섯 명을 만들고, 기능 열 개를 우선순위로 나누고, 꼭 필요한 세 가지로 화면을 설계해 실제로 쓸 수 있는 웹 앱까지 만들었습니다.</aside>
+</section>
+
+<!-- 13 주문 앱 -->
+<section class="slide" data-title="주문 앱">
+  <p class="kick">3일차 · 모다들엉 주문 앱</p>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:56px;flex:1;align-items:center">
+    <div>
+      <h2>핸드폰에서 바로 주문하는 앱</h2>
+      <p class="lead" style="margin:-12px 0 24px;font-size:26px">홈페이지 창을 열지 않아도, 링크 하나로 핸드폰에서 주문해요.</p>
+      <div style="display:grid;gap:14px">
+        <div class="card" style="padding:20px 26px"><h3 style="font-size:25px">옷 보기</h3><p>계절 라인을 고르면 화면 색과 그림이 함께 바뀌어요.</p></div>
+        <div class="card" style="padding:20px 26px"><h3 style="font-size:25px">이 값인 이유 · 사이즈 추천</h3><p>원단·그림·출고를 맨 위에. 평소 옷 가슴 단면을 넣으면 사이즈를 골라 줘요.</p></div>
+        <div class="card" style="padding:20px 26px"><h3 style="font-size:25px">장바구니 · 주문서 · 주문 내역</h3><p>5만 원부터 배송비 무료, 빈 칸은 이유와 함께 알려 줘요. 결제는 연습용이에요.</p></div>
+      </div>
+      <p class="muted" style="font-size:19px;margin-top:16px">오른쪽 휴대폰은 실제 앱이에요. 눌러 보세요. · 자동 테스트 33개</p>
+    </div>
+    <div class="phone"><div class="scr"><iframe data-src="order-app/index.html#shop" title="모다들엉 주문 앱" loading="lazy"></iframe></div></div>
+  </div>
+  <aside class="notes">마지막으로 모다들엉 옷을 핸드폰으로 주문하는 앱을 만들었습니다. 페르소나들이 걸렸던 원단과 사이즈, 값의 이유를 상세 화면 맨 위에 두었고, 평소 옷의 가슴 단면을 넣으면 사이즈를 추천해 줍니다. 오른쪽 화면은 실제로 움직이는 앱입니다.</aside>
+</section>
+
+<!-- 14 판매자 시트 -->
+<section class="slide" data-title="판매자 시트">
+  <p class="kick">3일차 · 판매자 시트</p>
+  <h2>주문이 들어오면 판매자 시트에 바로 떠요</h2>
+  <div class="flow">
+    <div class="st"><b>손님 핸드폰</b>링크로 연 앱에서 주문</div><span class="ar">→</span>
+    <div class="st"><b>앱 저장소</b>이름·연락처·주소는 주인과 편집자만 봐요</div><span class="ar">→</span>
+    <div class="st" style="background:var(--ink);color:#fff"><b>판매자 시트</b>새 주문 알림, 표가 바로 바뀜</div><span class="ar">→</span>
+    <div class="st" style="background:var(--green);color:#fff"><b>엑셀로 받기</b>.xlsx 파일</div>
+  </div>
+  <div class="row c2" style="margin-top:28px">
+    <div class="card"><h3>주문 상태</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+        <span class="tag">접수</span><span class="tag">상품 준비</span><span class="tag">발송</span><span class="tag">배송 완료</span><span class="tag">취소</span></div>
+      <p style="margin-top:14px">판매자가 바꾼 상태는 손님 주문 내역에도 바로 보여요. 발송 전까지는 손님이 취소할 수 있어요.</p></div>
+    <div class="card"><h3>엑셀 파일의 시트 세 장</h3>
+      <table><tr><th>시트</th><th>한 줄은</th></tr>
+        <tr><td>주문</td><td>주문 한 건</td></tr><tr><td>주문 상품</td><td>옷 종류 하나</td></tr><tr><td>요약</td><td>건수 · 매출 · 상태별 건수</td></tr></table></div>
+  </div>
+  <aside class="notes">주문은 판매자 시트로 바로 이어집니다. 손님이 핸드폰에서 주문하면 판매자 화면의 표가 바로 바뀌고 알림이 뜹니다. 판매자는 상태를 바꿀 수 있고, 버튼 하나로 엑셀 파일을 받을 수 있습니다. 손님 개인 정보는 주인과 편집자만 볼 수 있습니다.</aside>
+</section>
+
+<!-- 15 배운 점 -->
+<section class="slide" data-title="배운 점">
+  <p class="kick">돌아보며</p>
+  <h2>3일 동안 배운 것</h2>
+  <div class="row c2" style="grid-template-rows:1fr 1fr">
+    <div class="card"><h3>질문이 답을 정한다</h3><p>확인하고 싶은 생각을 설문에서 빼야 결과가 오염되지 않아요.</p></div>
+    <div class="card"><h3>가상 데이터는 표시가 전부</h3><p>연습용 숫자는 어디서든 연습용이라고 적고, 근거로 쓰지 않아요.</p></div>
+    <div class="card"><h3>숫자는 다시 센다</h3><p>리포트, 기획서, PPT, 페르소나의 숫자를 원자료에서 다시 세어 맞췄어요.</p></div>
+    <div class="card"><h3>만든 것은 눌러서 확인한다</h3><p>앱마다 자동 테스트를 만들고, 핸드폰 크기 화면에서 처음부터 끝까지 눌러 봤어요.</p></div>
+  </div>
+  <aside class="notes">이번에 배운 것은 네 가지입니다. 질문이 답을 정한다는 것, 가상 데이터는 표시가 전부라는 것, 숫자는 원자료에서 다시 세야 한다는 것, 그리고 만든 것은 직접 눌러서 확인해야 한다는 것입니다.</aside>
+</section>
+
+<!-- 16 다음 할 일 -->
+<section class="slide" data-title="다음 할 일">
+  <p class="kick">다음 단계</p>
+  <h2>이제 진짜 사람에게 물어볼 차례예요</h2>
+  <div style="display:grid;gap:16px;flex:1">
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center"><span class="num" style="font-size:48px;color:var(--red)">1</span><p><b>실제 설문 돌리기</b> — 가상 응답을 실제 응답으로 바꾸고, 리포트와 기획서 숫자를 다시 써요.</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center"><span class="num" style="font-size:48px;color:var(--red)">2</span><p><b>앱에 대한 짧은 추가 설문</b> — 어떤 앱을 쓰는지, 앱을 언제 여는지는 이번 설문에서 묻지 않았어요.</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center"><span class="num" style="font-size:48px;color:var(--red)">3</span><p><b>주문 앱을 실제 서비스로</b> — 결제 대행사 연결, 배송 처리, 개인정보 처리 방침을 정해요.</p></div>
+    <div class="card" style="display:grid;grid-template-columns:70px 1fr;align-items:center"><span class="num" style="font-size:48px;color:var(--red)">4</span><p><b>홈페이지와 주문 앱 잇기</b> — 홈페이지 시안의 "구매하기"를 주문 앱으로 연결해요.</p></div>
+  </div>
+  <aside class="notes">다음 단계는 진짜 사람에게 물어보는 것입니다. 실제 설문으로 숫자를 다시 쓰고, 앱 사용에 대한 짧은 설문을 더 하고, 주문 앱을 실제 서비스로 만들려면 결제와 배송, 개인정보 처리 방침을 정해야 합니다.</aside>
+</section>
+
+<!-- 17 마무리 -->
+<section class="slide dark" data-title="마무리">
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+    <div>
+      <h1>감사합니다</h1>
+      <p class="serif" style="font-size:36px;margin:20px 0 40px">모다들엉 — 제주를 입다, 제주를 기억하다</p>
+      <p style="font-size:22px;color:#e8dbd5">직접 열어 보기</p>
+      <p style="font-size:24px;line-height:1.9;margin:0"><a href="report.html">설문 리포트</a> · <a href="order-app/index.html">주문 앱</a> · <a href="app/index.html">오름 도우미 앱</a> · <a href="flow.html">오름 메뉴 구조도</a></p>
+    </div>
+    <div style="background:#f3ece8;border-radius:32px;padding:30px"><svg class="art" viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-spring" width="120" height="100"/></g></svg></div>
+  </div>
+  <aside class="notes">들어 주셔서 감사합니다. 설문 리포트와 두 앱은 이 발표 자료의 링크에서 직접 열어 보실 수 있습니다.</aside>
+</section>
+
+</div></div>
+
+<div id="ui" aria-label="발표 조작">
+  <button type="button" id="prev" aria-label="이전 장">←</button>
+  <button type="button" id="count" aria-label="발표자 메모 보기">1 / 17</button>
+  <button type="button" id="next" aria-label="다음 장">→</button>
+  <button type="button" id="full">전체 화면</button>
+</div>
+<div id="notes" hidden></div>
+
+<script>
+{
+  const slides = [...document.querySelectorAll('.slide')], deck = document.getElementById('deck');
+  const N = slides.length;
+  let cur = 0;
+  // 장마다 쪽 번호와 제목
+  slides.forEach((s, i) => {
+    if (i === 0 || i === N - 1) return;
+    const f = document.createElement('div'); f.className = 'foot';
+    f.innerHTML = '<span>모다들엉 · 3일간의 작업</span><span>' + (i + 1) + ' / ' + N + '</span>';
+    s.appendChild(f);
+  });
+  function fit() { const k = Math.min(innerWidth / 1600, innerHeight / 900); deck.style.transform = 'translate(-50%, -50%) scale(' + k + ')'; }
+  function show(i, push) {
+    cur = Math.max(0, Math.min(N - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+    const fr = slides[cur].querySelector('iframe[data-src]');
+    if (fr && !fr.src) fr.src = fr.dataset.src;
+    document.getElementById('count').textContent = (cur + 1) + ' / ' + N;
+    document.getElementById('prog').style.width = ((cur + 1) / N * 100) + '%';
+    const nt = slides[cur].querySelector('.notes'), box = document.getElementById('notes');
+    box.textContent = nt ? nt.textContent : '';
+    document.title = slides[cur].dataset.title + ' — 모다들엉 발표';
+    if (push !== false) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  const go = d => show(cur + d);
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (isFinite(h) && h - 1 !== cur) show(h - 1, false); });
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('iframe,input,select,textarea')) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(N - 1);
+    else if (e.key === 'n' || e.key === 'N') document.getElementById('notes').hidden ^= true;
+    else if (e.key === 'f' || e.key === 'F') toggleFull();
+  });
+  function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+  document.getElementById('prev').onclick = () => go(-1);
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('full').onclick = toggleFull;
+  document.getElementById('count').onclick = () => document.getElementById('notes').hidden ^= true;
+  // 화면 밀기 (휴대폰)
+  let sx = null;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); sx = null; });
+  // 빈 곳 누르면 다음 장 (링크·버튼·앱 화면은 제외)
+  deck.addEventListener('click', e => { if (e.target.closest('a,button,iframe,.phone')) return; go(e.clientX > innerWidth / 3 ? 1 : -1); });
+  fit();
+  const start = parseInt(location.hash.slice(1), 10);
+  show(isFinite(start) ? start - 1 : 0, false);
+}
+</script>
+</body>
+</html>
