@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "oreum-app",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/serve-app.ps1", "-Port", "5600"],
+      "port": 5600,
+      "url": "http://127.0.0.1:5600"
+    }
+  ]
+}
