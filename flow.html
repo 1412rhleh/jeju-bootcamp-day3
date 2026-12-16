@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오름 도우미 앱 — 메뉴 구조도</title>
+<style>
+:root{
+  --page:#f1f4ef; --ink:#1d2320; --ink2:#5f6a64; --line:#cfd8d1; --card:#fff;
+  --green:#2f6b4f; --green2:#e3efe8; --night:#2c3e66; --night2:#e6eaf5; --sky:#2b7bb9; --sky2:#e3f0fa; --amber:#c9781c; --amber2:#fdf0de;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 20px 50px}
+h1{font-size:27px;margin:0 0 4px}
+.lead{color:var(--ink2);margin:0 0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:16px;border-radius:5px;background:#fff;border:2px solid var(--ink)}
+.sw.dash{border-style:dashed;border-color:#8a948e;background:transparent}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.f1{background:var(--sky2);color:#17507d}.f2{background:var(--amber2);color:#7a4a0c}.f3{background:var(--green2);color:#1f4d38}
+
+.map{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+/* 여정 띠 */
+.journey{position:relative;height:150px;background:linear-gradient(90deg,#26355a 0%,#3d5487 30%,#9fb6d6 52%,#f3d9a6 70%,#e9f2e3 100%)}
+.journey svg{position:absolute;inset:0;width:100%;height:100%}
+.stations{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr}
+.station{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.station .t{font-size:13px;opacity:.9}
+.station .b{font-size:17px;font-weight:800}
+.station:nth-child(3){color:#1d2320;text-shadow:none}
+/* 앱 뿌리 */
+.root{display:flex;justify-content:center;margin:-26px 0 0;position:relative;z-index:2}
+.root div{background:var(--ink);color:#fff;border-radius:14px;padding:10px 22px;font-weight:800;font-size:17px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.root small{display:block;font-weight:500;font-size:12px;opacity:.8;text-align:center}
+.branches{position:relative;height:34px}
+.branches svg{position:absolute;inset:0;width:100%;height:100%}
+/* 탭 기둥 */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 18px 22px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.branches{display:none}}
+.tab{border-radius:14px;padding:12px 14px;color:#fff;margin-bottom:10px}
+.tab b{font-size:17px;display:block}
+.tab small{font-size:12.5px;opacity:.9}
+.tab.t1{background:var(--night)}
+.tab.t2{background:var(--green)}
+.tab.t3{background:#6b7570}
+.who{font-size:12px;color:var(--ink2);margin:-4px 0 8px 2px}
+/* 나무 */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:16px;padding-left:14px;border-left:2px solid var(--line)}
+.tree li{position:relative;margin:7px 0}
+.tree ul > li::before{content:"";position:absolute;left:-14px;top:17px;width:12px;border-top:2px solid var(--line)}
+.tree ul > li.opt::before{border-top-style:dashed}
+.node{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 10px;font-size:14px;line-height:1.4;max-width:100%}
+.node.main{font-weight:700}
+.node small{display:block;color:var(--ink2);font-size:12px;font-weight:400}
+li.opt > .node{border-style:dashed;border-color:#8a948e;color:#4d5651;background:transparent}
+.jump{display:inline-block;font-size:12px;font-weight:700;color:var(--green);margin-left:4px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0 0}
+.why h2{font-size:17px;margin:0 0 6px}
+.why p{margin:4px 0;font-size:14.5px}
+.why p::before{content:"▸ ";color:var(--amber)}
+footer{color:var(--ink2);font-size:12.5px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>오름 도우미 앱 — 메뉴 구조도</h1>
+  <p class="lead">docs/기능목록.md의 '꼭 필요' 기능 3개를 중심으로, 숙소에서 오름 입구까지 가는 <b>여정 지도</b> 위에 메뉴를 나무처럼 펼쳤어요.</p>
+  <div class="legend">
+    <span><i class="sw"></i>꼭 필요 기능 (첫 버전)</span>
+    <span><i class="sw dash"></i>있으면 좋음 (다음 버전 자리)</span>
+    <span><span class="tag f1">기능 1</span>입구·주차장 길 안내</span>
+    <span><span class="tag f2">기능 2</span>정상 바람·안개·일출 시각</span>
+    <span><span class="tag f3">기능 3</span>난이도·시간·계단 수</span>
+  </div>
+
+  <div class="map">
+    <div class="journey">
+      <svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="60" cy="30" r="12" fill="#f4e7b5" opacity=".9"/>
+        <circle cx="140" cy="22" r="1.6" fill="#fff"/><circle cx="210" cy="44" r="1.3" fill="#fff"/><circle cx="280" cy="18" r="1.5" fill="#fff"/>
+        <path d="M740 150 C800 70 860 55 905 60 C950 66 975 110 1000 150 Z" fill="#9cc188"/>
+        <path d="M820 150 C870 95 930 95 1000 120 L1000 150 Z" fill="#86b072"/>
+        <path d="M40 132 C250 112 420 140 600 118 S860 110 905 66" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".85"/>
+        <circle cx="905" cy="64" r="6" fill="#c9781c" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <div class="stations">
+        <div class="station"><span class="t">🛏 전날 밤, 숙소에서</span><span class="b">무엇을 오를까</span></div>
+        <div class="station"><span class="t">🚗 출발 직전 · 이동 중</span><span class="b">어떻게 갈까</span></div>
+        <div class="station"><span class="t">⛰ 입구 도착 · 다녀온 뒤</span><span class="b">다시 볼 것</span></div>
+      </div>
+    </div>
+
+    <div class="root"><div>오름 도우미<small>하단 탭 3개</small></div></div>
+    <div class="branches">
+      <svg viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M500 0 L500 12 M175 34 L175 12 L825 12 L825 34 M500 12 L500 34" stroke="#cfd8d1" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="cols">
+      <!-- 탭 1 -->
+      <section>
+        <div class="tab t1"><b>🏠 내일 계획</b><small>첫 화면 · 오름 고르고 비교하기</small></div>
+        <div class="who">B 이준호 8/12 · E 한소율 5/12가 전날 밤 숙소에서 앱을 열어요</div>
+        <ul class="tree">
+          <li><span class="node main">동행 고르기<small>부모님과 · 아이와 · 친구·연인 · 혼자</small></span><span class="tag f3">기능 3</span></li>
+          <li><span class="node main">내일 오름 목록<small>카드마다 정상 날씨 · 일출 · 난이도</small></span>
+            <ul>
+              <li><span class="node">쉬운 순 정렬<small>B 이준호 기본값</small></span><span class="tag f3">기능 3</span></li>
+              <li><span class="node">일출 보기 좋은 순 정렬<small>E 한소율 기본값</small></span><span class="tag f2">기능 2</span></li>
+            </ul>
+          </li>
+          <li><span class="node main">오름 상세</span>
+            <ul>
+              <li><span class="node main">정상 날씨·일출</span><span class="tag f2">기능 2</span>
+                <ul>
+                  <li><span class="node">시간대별 시야·바람·안개</span></li>
+                  <li><span class="node">일출에 맞춘 출발 시각 계산</span></li>
+                  <li><span class="node">새벽 재확인 알림 켜기</span></li>
+                </ul>
+              </li>
+              <li><span class="node main">난이도</span><span class="tag f3">기능 3</span>
+                <ul>
+                  <li><span class="node">왕복 시간 · 계단 수 · 가장 가파른 곳</span></li>
+                  <li><span class="node">동행 맞춤 대안<small>"중턱까지만 다녀와도 좋아요"</small></span></li>
+                </ul>
+              </li>
+              <li><span class="node main">입구로 길 안내</span><span class="tag f1">기능 1</span><span class="jump">→ 길 찾기 탭</span></li>
+              <li class="opt"><span class="node">사진 명당·좋은 시간대<small>E 한소율 2순위 8/12</small></span></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 탭 2 -->
+      <section>
+        <div class="tab t2"><b>🗺 길 찾기</b><small>정확한 입구까지 데려다주기</small></div>
+        <div class="who">'입구·주차장을 못 찾아 헤맴'이 불편 1위 (11/50) · 이동 중에 여는 사람 16/50</div>
+        <ul class="tree">
+          <li><span class="node main">입구·주차장 지도</span><span class="tag f1">기능 1</span>
+            <ul>
+              <li><span class="node">추천 입구<small>동행에 맞춰 · 정상 가는 길 아닌 입구는 경고</small></span></li>
+              <li><span class="node">주차장 → 입구 걷는 길<small>거리 · 걸리는 시간 · 길 상태</small></span><span class="tag f3">기능 3</span></li>
+              <li><span class="node">입구 사진<small>도착하면 이렇게 보여요</small></span></li>
+              <li><span class="node">휴대폰 지도 앱으로 길 안내 시작</span></li>
+            </ul>
+          </li>
+          <li class="opt"><span class="node">화장실·벤치·쉼터 위치<small>지도에 겹쳐 보기 · B 3순위 4/12</small></span></li>
+          <li class="opt"><span class="node">버스 정류장·다음 버스·막차<small>D 최하은 1순위 6/8</small></span></li>
+        </ul>
+      </section>
+
+      <!-- 탭 3 -->
+      <section>
+        <div class="tab t3"><b>⭐ 저장</b><small>고른 오름과 알림 모아 보기</small></div>
+        <div class="who">전날 밤 고른 오름을 다음 날 아침 바로 다시 열기 위한 자리</div>
+        <ul class="tree">
+          <li><span class="node main">저장한 오름<small>내일 · 이번 여행</small></span>
+            <ul>
+              <li><span class="node">저장한 오름 → 오름 상세로 바로 가기</span></li>
+            </ul>
+          </li>
+          <li><span class="node main">켜 둔 알림</span><span class="tag f2">기능 2</span>
+            <ul>
+              <li><span class="node">새벽 정상 날씨 재확인 알림<small>시간 바꾸기 · 끄기</small></span></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="why">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>메뉴를 기능 이름이 아니라 <b>앱을 쓰는 순간</b>으로 나눴어요. 핵심 페르소나 B·E가 가장 많이 앱을 여는 '전날 밤 숙소'(전체 18/50)를 첫 탭 <b>내일 계획</b>으로, 그다음 많은 '이동 중'(16/50)을 <b>길 찾기</b> 탭으로 두었어요.</p>
+    <p>B는 '부모님과 오르기 쉬운가', E는 '일출이 보이는가'를 보지만 둘 다 오름을 비교해 고르는 사람이라, <b>동행 고르기와 정렬만 바꾸는 하나의 목록</b>으로 묶었어요. 꼭 필요 기능 3개는 모두 오름 상세에서 한 번에 닿아요.</p>
+    <p>그림은 숙소에서 오름 입구까지 가는 <b>여정 지도</b> 모양으로 골랐어요. 탭 순서가 곧 여행 순서라 처음 보는 사람도 어느 탭을 언제 쓰는지 바로 알 수 있어요. 점선 기능은 다음 버전에 붙일 자리만 미리 잡아 두었어요.</p>
+  </div>
+  <footer>근거: docs/기능목록.md, docs/페르소나.md, docs/오름설문_응답_가상50명.csv (가상 응답 50명) · 탭 이름과 화면은 docs/화면설계.html과 같아요.</footer>
+</div>
+</body>
+</html>
