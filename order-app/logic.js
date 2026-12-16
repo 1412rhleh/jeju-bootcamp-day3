@@ -8,7 +8,7 @@
       intro: '해 뜨는 성산과 물질하는 해녀를 그렸어요.', motif: '성산일출봉 · 해녀 · 파도', detail: '소매·밑단에 파도 무늬' },
     autumn: { name: '가을', line: '돌', word: '쉬멍', bg: '#ece6dc', soft: '#ddd4c6', ink: '#2b2724', acc: '#7a5a2f', shirt: '#f1ece3',
       intro: '돌담 앞에 선 돌하르방을 그렸어요.', motif: '돌하르방 · 돌담', detail: '소매·밑단에 현무암 돌담 무늬' },
-    winter: { name: '겨울', line: '동박', word: '혼저옵서예', bg: '#f3ece8', soft: '#e8dbd5', ink: '#2a1715', acc: '#a3222a', shirt: '#fbf7f3',
+    winter: { name: '겨울', line: '동백', word: '혼저옵서예', bg: '#f3ece8', soft: '#e8dbd5', ink: '#2a1715', acc: '#a3222a', shirt: '#fbf7f3',
       intro: '가지 위로 활짝 핀 동백을 그렸어요.', motif: '동백꽃 · 꽃잎', detail: '소매·밑단에 꽃잎 무늬' }
   };
   const LINE_ORDER = ['spring', 'summer', 'autumn', 'winter'];

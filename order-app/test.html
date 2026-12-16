@@ -23,7 +23,7 @@ function ok(c, msg) { if (!c) throw new Error(msg || "조건이 거짓"); }
 
 // ── 자료 ──
 test("가격이 브랜드 고정 가격과 같다 (39,000 / 59,000 / 69,000)", () => eq(L.ITEMS.map(i => i.price), [39000, 59000, 69000]));
-test("네 라인이 한라·바당·돌·동박 순서다", () => eq(L.LINE_ORDER.map(k => L.LINES[k].line), ["한라", "바당", "돌", "동박"]));
+test("네 라인이 한라·바당·돌·동백 순서다", () => eq(L.LINE_ORDER.map(k => L.LINES[k].line), ["한라", "바당", "돌", "동백"]));
 test("사이즈표가 홈페이지 시안과 같다", () => {
   eq(L.SIZE_TABLE.tee, { chest: [50, 53, 56, 59], length: [68, 71, 74, 77] });
   eq(L.SIZE_TABLE.mtm, { chest: [56, 59, 62, 65], length: [66, 69, 72, 75] });

@@ -1,10 +1,10 @@
 ﻿# app 폴더의 파일을 http://127.0.0.1:<Port>/ 로 보여 주는 간단한 개발 서버
 # 사용: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/serve-app.ps1 -Port 5600
-# 주소 / 로 들어오면 index.html(오름 도우미 앱)을 보여 준다. 끝내려면 Ctrl+C.
+# 주소 / 로 들어오면 index.html을 보여 준다. 끝내려면 Ctrl+C.
 # 모다들엉 주문 앱: -Folder order-app -Port 5610
 param(
     [int]$Port = 5600,
-    [string]$Folder = 'app'
+    [string]$Folder = 'order-app'
 )
 
 $ErrorActionPreference = 'Stop'
