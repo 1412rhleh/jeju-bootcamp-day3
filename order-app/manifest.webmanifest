@@ -1,0 +1,11 @@
+{
+  "name": "모다들엉 주문",
+  "short_name": "모다들엉",
+  "description": "제주 계절 라인 옷을 핸드폰으로 골라 주문하는 모다들엉 연습용 주문 앱",
+  "lang": "ko",
+  "start_url": "./index.html#shop",
+  "display": "standalone",
+  "background_color": "#f3ece8",
+  "theme_color": "#f3ece8",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

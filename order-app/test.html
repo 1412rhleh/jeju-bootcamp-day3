@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모다들엉 주문 앱 — 자동 테스트</title>
+<style>
+body{font:15px/1.5 system-ui,"Malgun Gothic",sans-serif;max-width:860px;margin:24px auto;padding:0 16px}
+.pass{color:#1f6b45}.fail{color:#b9473a;font-weight:700}
+#sum{font-size:20px;font-weight:800;margin:0 0 12px}
+li{margin:2px 0}
+</style>
+</head>
+<body>
+<h1>모다들엉 주문 앱 — 자동 테스트</h1>
+<p id="sum">실행 중…</p>
+<ul id="out"></ul>
+<script src="logic.js"></script>
+<script>
+const L = ModaLogic, results = [];
+function test(name, fn) { try { fn(); results.push([true, name]); } catch (e) { results.push([false, name + " — " + e.message]); } }
+function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((msg || "") + ` 기대 ${JSON.stringify(b)}, 실제 ${JSON.stringify(a)}`); }
+function ok(c, msg) { if (!c) throw new Error(msg || "조건이 거짓"); }
+
+// ── 자료 ──
+test("가격이 브랜드 고정 가격과 같다 (39,000 / 59,000 / 69,000)", () => eq(L.ITEMS.map(i => i.price), [39000, 59000, 69000]));
+test("네 라인이 한라·바당·돌·동박 순서다", () => eq(L.LINE_ORDER.map(k => L.LINES[k].line), ["한라", "바당", "돌", "동박"]));
+test("사이즈표가 홈페이지 시안과 같다", () => {
+  eq(L.SIZE_TABLE.tee, { chest: [50, 53, 56, 59], length: [68, 71, 74, 77] });
+  eq(L.SIZE_TABLE.mtm, { chest: [56, 59, 62, 65], length: [66, 69, 72, 75] });
+  eq(L.SIZE_TABLE.hood, { chest: [58, 61, 64, 67], length: [68, 71, 74, 77] });
+});
+test("옷 설명과 라인 소개에 지명 글자를 넣는다는 말이 없다", () => L.ITEMS.forEach(i => ok(!/글자/.test(i.place), i.name)));
+test("상품 번호를 만들고 다시 읽을 수 있다", () => {
+  eq(L.parseProduct(L.productId("winter", "hood")), { line: "winter", itemId: "hood" });
+  eq(L.parseProduct("winter-socks"), null); eq(L.parseProduct("moon-tee"), null);
+});
+
+// ── 계절 ──
+test("달에 맞는 계절 라인을 고른다", () => {
+  eq([1, 2, 3, 5, 6, 8, 9, 11, 12].map(L.lineOfMonth), ["winter", "winter", "spring", "spring", "summer", "summer", "autumn", "autumn", "winter"]);
+});
+
+// ── 합계와 배송비 ──
+test("빈 장바구니는 0원, 배송비 없음", () => eq(L.totals([]), { goods: 0, ship: 0, total: 0, count: 0, toFree: 0 }));
+test("티셔츠 1장: 배송비 3,000원, 무료까지 11,000원", () => eq(L.totals([{ pid: "spring-tee", size: "M", qty: 1 }]), { goods: 39000, ship: 3000, total: 42000, count: 1, toFree: 11000 }));
+test("맨투맨 1장(59,000원)은 5만 원 이상이라 배송비 무료", () => eq(L.totals([{ pid: "autumn-mtm", size: "L", qty: 1 }]).ship, 0));
+test("티셔츠 2장(78,000원)은 배송비 무료", () => eq(L.totals([{ pid: "summer-tee", size: "S", qty: 2 }]).total, 78000));
+test("여러 옷 합계", () => eq(L.totals([{ pid: "winter-tee", size: "M", qty: 1 }, { pid: "winter-hood", size: "L", qty: 2 }]), { goods: 177000, ship: 0, total: 177000, count: 3, toFree: 0 }));
+
+// ── 장바구니 담기 ──
+test("같은 옷·같은 사이즈는 수량만 늘어난다", () => {
+  let c = L.addToCart([], "spring-tee", "M", 1); c = L.addToCart(c, "spring-tee", "M", 2);
+  eq(c, [{ pid: "spring-tee", size: "M", qty: 3 }]);
+});
+test("사이즈가 다르면 따로 담긴다", () => eq(L.addToCart([{ pid: "spring-tee", size: "M", qty: 1 }], "spring-tee", "L", 1).length, 2));
+test("한 줄은 9장까지", () => eq(L.addToCart([{ pid: "spring-tee", size: "M", qty: 8 }], "spring-tee", "M", 5)[0].qty, 9));
+test("담기가 원래 장바구니를 바꾸지 않는다", () => { const a = [{ pid: "spring-tee", size: "M", qty: 1 }]; L.addToCart(a, "spring-tee", "M", 1); eq(a[0].qty, 1); });
+
+// ── 사이즈 추천 ──
+test("가슴 단면이 딱 맞으면 그 사이즈", () => eq(L.recommendSize("tee", 53).size, "M"));
+test("사이 값이면 한 치수 크게", () => { eq(L.recommendSize("tee", 54).size, "L"); eq(L.recommendSize("mtm", 59.5).size, "L"); });
+test("XL보다 크면 XL과 경고", () => { const r = L.recommendSize("hood", 70); eq(r.size, "XL"); ok(/작을 수/.test(r.note)); });
+test("S보다 많이 작으면 S와 안내", () => { const r = L.recommendSize("tee", 44); eq(r.size, "S"); ok(/넉넉/.test(r.note)); });
+test("숫자가 아니면 추천하지 않는다", () => { eq(L.recommendSize("tee", ""), null); eq(L.recommendSize("tee", "abc"), null); eq(L.recommendSize("socks", 50), null); });
+
+// ── 주문서 확인 ──
+const good = { name: "서윤", phone: "010-1234-5678", addr: "서울시 어딘가 12, 3층", pay: "card", agree: true };
+test("다 채우면 틀린 칸이 없다", () => eq(L.checkOrder(good), {}));
+test("하이픈 없는 번호도 받는다", () => eq(L.checkOrder({ ...good, phone: "01012345678" }), {}));
+test("빈 칸마다 이유를 알려 준다", () => eq(Object.keys(L.checkOrder({})).sort(), ["addr", "agree", "name", "pay", "phone"]));
+test("휴대폰 번호가 아니면 막는다", () => { ok(L.checkOrder({ ...good, phone: "02-123-4567" }).phone); ok(L.checkOrder({ ...good, phone: "010-12-34" }).phone); });
+test("결제 방법은 정해진 네 가지만", () => { ok(L.checkOrder({ ...good, pay: "bitcoin" }).pay); eq(Object.keys(L.PAY), ["card", "transfer", "bank", "easy"]); });
+test("이름이 공백뿐이면 막는다", () => ok(L.checkOrder({ ...good, name: "   " }).name));
+
+// ── 주문 번호 ──
+test("주문 번호 모양: MD-연월일-4글자", () => { eq(L.orderNo(new Date(2026, 3, 3), "7KQ3"), "MD-260403-7KQ3"); eq(L.orderNo(new Date(2026, 11, 16), 7), "MD-261216-0007"); });
+test("원 표시", () => eq(L.won(177000), "177,000원"));
+test("주문 번호 뒤 4글자는 헷갈리는 글자 없이 만든다", () => {
+  for (let i = 0; i < 200; i++) { const c = L.orderCode(); ok(/^[2-9A-HJ-NP-Z]{4}$/.test(c), c); }
+  eq(L.orderCode(() => 0), "2222");
+});
+
+// ── 판매자 시트 ──
+const O1 = { no: "MD-261216-AAAA", at: "2026.12.16 10:00", ts: 1, name: "가", phone: "010-1111-2222", addr: "제주시 1", memo: "문 앞에 놓아 주세요", pay: "card",
+  items: [{ pid: "winter-tee", size: "M", qty: 1 }] };
+const O2 = { no: "MD-261216-BBBB", at: "2026.12.16 11:00", ts: 2, name: "나", phone: "010-3333-4444", addr: "서귀포시 2", memo: "직접 받을게요", pay: "bank",
+  items: [{ pid: "summer-hood", size: "XL", qty: 2 }, { pid: "spring-mtm", size: "L", qty: 1 }] };
+const O3 = { ...O1, no: "MD-261216-CCCC", ts: 3, cancel: true };
+test("주문 시트: 최근 주문이 위, 한 주문이 한 줄", () => {
+  const r = L.orderRows([O1, O2], {});
+  eq(r.length, 2); eq(r[0][0], "MD-261216-BBBB");
+  eq(r[0].length, L.ORDER_HEAD.length);
+  eq(r[0].slice(7), ["바당 후디 XL × 2, 한라 맨투맨 L × 1", 3, 197000, 0, 197000, "무통장 입금"]);
+  eq(r[1].slice(8), [1, 39000, 3000, 42000, "신용·체크카드"]);
+});
+test("상태: 판매자가 바꾼 값, 없으면 접수, 손님이 취소하면 취소", () => {
+  eq(L.statusOf(O1, {}), "접수"); eq(L.statusOf(O1, { "MD-261216-AAAA": "발송" }), "발송");
+  eq(L.statusOf(O3, { "MD-261216-CCCC": "발송" }), "취소");
+});
+test("상품 시트: 옷 종류마다 한 줄", () => {
+  const r = L.itemRows([O1, O2], {});
+  eq(r.length, 3); eq(r[0].slice(3), ["바당", "후디", "XL", 2, 69000, 138000]);
+});
+test("요약: 취소는 매출에서 뺀다", () => {
+  const s = L.sellerSummary([O1, O2, O3], { "MD-261216-BBBB": "발송" });
+  eq([s.count, s.sales], [2, 239000]); eq(s.by, { "접수": 1, "상품 준비": 0, "발송": 1, "배송 완료": 0, "취소": 1 });
+});
+
+const fails = results.filter(r => !r[0]).length;
+document.getElementById("sum").textContent = fails ? `${results.length}개 중 ${fails}개 실패` : `${results.length}개 모두 통과`;
+document.getElementById("sum").className = fails ? "fail" : "pass";
+document.getElementById("out").innerHTML = results.map(([p, n]) => `<li class="${p ? "pass" : "fail"}">${p ? "✔" : "✘"} ${n.replace(/</g, "&lt;")}</li>`).join("");
+</script>
+</body>
+</html>

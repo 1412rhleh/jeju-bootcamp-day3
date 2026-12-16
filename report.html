@@ -7,421 +7,665 @@
 <style>
 :root{
   color-scheme:light;
-  --page:#f3f6f7; --surface:#fff; --ink:#1b1f22; --ink2:#5c6368; --line:#e3e7e9; --track:#edf1f2;
-  --brand:#1e5b78; --bar:#2f7fa6; --hi:#e8743b; --bar2:#a9c9d9; --ok:#2e9e7a;
-  --warn-bg:#fff4e8; --warn-ink:#7a3a05; --chip:#eaf2f6;
+  --page:#f4f7f8; --surface:#ffffff; --ink:#191919; --ink2:#5f6468; --grid:#e7e7e7; --axis:#c2c2c2;
+  --brand:#1e5b78; --brand-ink:#ffffff;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --neg2:#2370cd; --neg1:#84b9f3; --mid:#dcdcdc; --pos1:#f3a3a3; --pos2:#dc3c3d;
+  --warn-bg:#fff3e6; --warn-ink:#7a3a05; --chip:#eef3f6;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:where(:not([data-theme="light"])){
     color-scheme:dark;
-    --page:#0d1113; --surface:#171c1f; --ink:#eef1f2; --ink2:#a2abb0; --line:#2a3135; --track:#222a2e;
-    --brand:#15384a; --bar:#4b9cc4; --hi:#f08a52; --bar2:#3b5f72; --ok:#3fb890;
-    --warn-bg:#2b1e11; --warn-ink:#ffd3a8; --chip:#1f2b31;
+    --page:#0b0f11; --surface:#171b1e; --ink:#efefef; --ink2:#a3abb0; --grid:#2c3134; --axis:#474747;
+    --brand:#123747; --s1:#338ced; --s2:#e76624; --s3:#00a888;
+    --neg2:#338ced; --neg1:#1b64be; --mid:#4a4a4a; --pos1:#a8494a; --pos2:#eb6263;
+    --warn-bg:#2a1d10; --warn-ink:#ffd2a6; --chip:#1f2a30;
   }
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header.top{background:var(--brand);color:#fff;padding:40px 20px 28px}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-header.top .wrap{padding:0}
-.eyebrow{font-size:14px;opacity:.85;margin:0 0 6px}
-h1{font-size:clamp(24px,4.2vw,34px);line-height:1.3;margin:0 0 10px}
-.lead{margin:0;opacity:.92;max-width:680px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0 0}
-.kpi{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
-.kpi b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
-.kpi span{font-size:13px;opacity:.9}
-.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 16px;margin:20px 0 0;font-size:14px}
-nav.toc{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
-nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
-nav.toc a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
-nav.toc a:hover{border-color:var(--bar)}
-h2{font-size:22px;margin:44px 0 6px;scroll-margin-top:60px}
-.sec-note{color:var(--ink2);margin:0 0 14px;font-size:15px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;margin:14px 0}
-.qno{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--chip);border-radius:6px;padding:1px 8px;margin-bottom:4px}
-@media (prefers-color-scheme: dark){.qno{color:#9fd0e8}}
-h3{font-size:17px;margin:2px 0 2px;line-height:1.45}
-.meta{font-size:13px;color:var(--ink2);margin:0 0 14px}
-.analysis{border-top:1px dashed var(--line);margin:16px 0 0;padding:12px 0 0;font-size:15px}
-.analysis p{margin:0 0 4px}
-.analysis p::before{content:"▸ ";color:var(--hi)}
-.note{font-size:13px;color:var(--ink2);margin:8px 0 0}
-
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0f11; --surface:#171b1e; --ink:#efefef; --ink2:#a3abb0; --grid:#2c3134; --axis:#474747;
+  --brand:#123747; --s1:#338ced; --s2:#e76624; --s3:#00a888;
+  --neg2:#338ced; --neg1:#1b64be; --mid:#4a4a4a; --pos1:#a8494a; --pos2:#eb6263;
+  --warn-bg:#2a1d10; --warn-ink:#ffd2a6; --chip:#1f2a30;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+header{background:var(--brand);color:var(--brand-ink);padding:40px max(5vw,16px) 34px}
+header .in,main,.nav .in{max-width:1080px;margin:0 auto}
+header small{display:block;color:#ffd2a6;font-weight:700;margin-bottom:8px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 12px}
+header p{margin:0;max-width:62ch;color:#dbe9ef}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:rgba(255,255,255,.09);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+.kpi span{font-size:14px;color:#cfe0e7}
+.warn{max-width:1080px;margin:18px auto 0;background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:14px 18px;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--grid)}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink2);font-size:14.5px;padding:8px 12px;border-radius:99px}
+.nav a:hover,.nav a:focus-visible{background:var(--chip);color:var(--ink);outline:none}
+main{padding:10px max(5vw,16px) 60px}
+h2{font-size:22px;margin:38px 0 12px;scroll-margin-top:60px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border-radius:14px;padding:18px 18px 14px;border:1px solid rgba(11,11,11,.06)}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:16.5px;margin:0 0 2px;line-height:1.35}
+.card .n{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.an{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--grid);font-size:15px}
+.an p{margin:0 0 4px}
 /* 가로 막대 */
-.hbar{display:grid;grid-template-columns:minmax(110px,34%) 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
-.hbar .lab{text-align:right;line-height:1.35}
-.hbar .trk{background:var(--track);border-radius:4px;height:20px;position:relative}
-.hbar .fil{background:var(--bar);height:100%;border-radius:4px;min-width:2px}
-.hbar .fil.hi{background:var(--hi)}
-.hbar .val{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink2);font-size:13px}
-.hbar .val b{color:var(--ink);font-size:14px}
-
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-size:14px;cursor:default}
+.bar .lab{color:var(--ink)}
+.bar .tr{height:16px;border-left:1px solid var(--axis)}
+.bar .tr i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.bar .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar.top .v{color:var(--ink);font-weight:700}
+.bar:hover .tr i{filter:brightness(1.12)}
 /* 세로 막대 */
-.col{display:flex;align-items:flex-end;gap:10px;height:190px;padding:0 4px;border-bottom:1px solid var(--line)}
-.col .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
-.col .bar{width:min(56px,80%);background:var(--bar);border-radius:5px 5px 0 0}
-.col .bar.hi{background:var(--hi)}
-.col .v{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:3px;text-align:center;line-height:1.25}
-.col .v small{display:block;color:var(--ink2);font-size:11.5px}
-.col-labels{display:flex;gap:10px;padding:6px 4px 0}
-.col-labels div{flex:1;text-align:center;font-size:13px;color:var(--ink2);line-height:1.3;min-width:0}
-
-/* 원형 */
-.donut{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.donut svg{width:170px;height:170px;flex:none}
-.legend{list-style:none;margin:0;padding:0;font-size:14px;flex:1;min-width:180px}
-.legend li{display:flex;align-items:center;gap:8px;margin:4px 0}
+.cols{display:flex;align-items:flex-end;gap:8px;height:170px;border-bottom:1px solid var(--axis);padding-top:20px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col i{display:block;width:min(46px,80%);background:var(--s1);border-radius:4px 4px 0 0;min-height:2px}
+.col em{font-style:normal;font-size:13px;color:var(--ink);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.collab{display:flex;gap:8px;margin-top:6px}
+.collab span{flex:1;text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.3}
+/* 도넛 */
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut svg{flex:none;width:150px;height:150px}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.legend div{display:flex;align-items:center;gap:8px}
 .legend i{width:12px;height:12px;border-radius:3px;flex:none}
-.legend .n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink2)}
-
-/* 묶음(주관식) */
+.legend b{font-variant-numeric:tabular-nums}
+/* 100% 누적 막대 */
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
+.stack i{display:grid;place-items:center;color:#fff;font-size:13px;font-style:normal;font-weight:700;min-width:0}
+.stack i.dk{color:#0b0b0b}
+.skey{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.skey span{display:flex;align-items:center;gap:6px}
+.skey i{width:11px;height:11px;border-radius:3px}
+/* 점수 */
+.scores{display:flex;flex-direction:column;gap:10px}
+.sc{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.sc .tr{position:relative;height:16px;background:linear-gradient(to right,var(--grid) 0 1px,transparent 1px) 0 0/25% 100%;border-left:1px solid var(--axis)}
+.sc .tr i{position:absolute;left:0;top:3px;bottom:3px;background:var(--s1);border-radius:0 4px 4px 0}
+.sc .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ticks{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;font-size:12px;color:var(--ink2)}
+.ticks div{display:flex;justify-content:space-between}
+/* 표 */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:500;font-size:13px}
+td.hi{font-weight:700}
+details.tbl{margin-top:10px;font-size:14px}
+details.tbl summary{cursor:pointer;color:var(--ink2);min-height:32px}
+/* 주관식 묶음 */
 .groups{display:flex;flex-direction:column;gap:10px}
-.grp{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.grp-head{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center}
-.grp-rank{width:24px;height:24px;border-radius:50%;background:var(--chip);color:var(--brand);font-weight:700;font-size:13px;display:grid;place-items:center}
-@media (prefers-color-scheme: dark){.grp-rank{color:#9fd0e8}}
-.grp-name{font-weight:700;font-size:15px}
-.grp-n{font-variant-numeric:tabular-nums;font-size:14px}
-.grp-n small{color:var(--ink2)}
-.grp .trk{background:var(--track);border-radius:3px;height:6px;margin:8px 0 6px 36px}
-.grp .fil{background:var(--bar);height:100%;border-radius:3px}
-.grp:first-child .fil{background:var(--hi)}
-.quotes{margin:0 0 0 36px;padding:0;list-style:none;font-size:13.5px;color:var(--ink2)}
-.quotes li{margin:2px 0}
-.quotes li::before{content:"“";margin-right:2px}
-.quotes li::after{content:"”"}
-.quotes .x{font-variant-numeric:tabular-nums;color:var(--ink);margin-left:4px}
-
-/* 점수 비교 */
-.cmp{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:4px 12px;font-size:14px;align-items:center}
-.cmp .lab{text-align:right;grid-row:span 2}
-.cmp .row{display:flex;align-items:center;gap:8px}
-.cmp .trk{flex:1;background:var(--track);height:14px;border-radius:3px}
-.cmp .fil{height:100%;border-radius:3px}
-.cmp .v{width:36px;font-variant-numeric:tabular-nums;font-size:13px}
-.cmp .gap{grid-column:1/-1;height:6px}
-.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:0 0 12px}
-.keys i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:640px){.two{grid-template-columns:1fr}.hbar{grid-template-columns:minmax(90px,38%) 1fr auto}}
-.sub{font-size:14px;font-weight:700;margin:0 0 8px}
-footer{color:var(--ink2);font-size:13px;margin:40px 0 50px;border-top:1px solid var(--line);padding-top:16px}
-.conclusion{background:var(--surface);border:2px solid var(--bar);border-radius:14px;padding:18px 22px;margin:14px 0}
-.conclusion ol{margin:6px 0 0;padding-left:20px}
-.conclusion li{margin:6px 0}
+.grp{border:1px solid var(--grid);border-radius:10px;padding:10px 12px}
+.grp .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%) 4.6em;gap:10px;align-items:center;font-size:14.5px}
+.grp .hd b{font-weight:700}
+.grp .tr i{display:block;height:12px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.grp .hd .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.grp ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+.grp li{margin:2px 0}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--surface);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px}
+.lead{margin:-4px 0 14px;color:var(--ink2);font-size:15px;max-width:70ch}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mini h4{font-size:14px;margin:0 0 8px;font-weight:600}
+.mini .bar,.rate .bar{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 6.2em;font-size:13.5px}
+.bar .v small{font-size:12px;color:var(--ink2);font-weight:400}
+.srow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:13.5px;margin-bottom:8px}
+.srow .stack{height:26px}
+.srow .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.heat td,.heat th{text-align:center;padding:7px 5px;white-space:normal;min-width:3em}
+.heat th{font-size:12.5px;line-height:1.3;vertical-align:bottom}
+.heat td:first-child,.heat th:first-child{text-align:left;white-space:nowrap}
+.heat td.c{font-weight:700;border:2px solid var(--surface);border-radius:6px}
+@media(max-width:1000px){.mini{grid-template-columns:minmax(0,1fr)}}
+.tier{background:var(--surface);border-radius:14px;padding:18px;border:1px solid rgba(11,11,11,.06);margin-bottom:16px}
+.tier>h3{font-size:17px;margin:0 0 4px}
+.tier>.n{margin-bottom:12px}
+.fi{border-top:1px solid var(--grid);padding:14px 0 12px;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px}
+.fi:first-of-type{border-top:0}
+.fi .no{font-weight:700;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.fi h4{margin:0 0 6px;font-size:15.5px;line-height:1.4}
+.fi .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;font-size:14.5px;margin-top:4px}
+.fi .tag{font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--chip);border-radius:6px;padding:2px 0;text-align:center;align-self:start}
+.fi .tag.plan{color:var(--brand);background:color-mix(in srgb,var(--s1) 14%,var(--surface))}
+.fi ul{margin:0;padding-left:18px}
+.fi li{margin:1px 0}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ins .card{display:flex;flex-direction:column}
+.ins .num{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:2px}
+.ins h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+.ins .why{font-size:14.5px;margin:0 0 10px}
+.ins .ev{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.ins .ev li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;background:var(--chip);border-radius:8px;padding:8px 10px;font-size:14px}
+.ins .ev b{font-size:16px;font-variant-numeric:tabular-nums}
+.ins .ev span{color:var(--ink2);font-size:13px}
+.ins .ev em{font-style:normal;font-size:13.5px}
+.ins .ev em::before{content:"→ 반영: ";font-weight:700;color:var(--brand)}
+.ins .todo{margin-top:auto;border-top:1px solid var(--grid);padding-top:10px;font-size:14.5px}
+.ins .todo b{color:var(--brand)}
+:root[data-theme="dark"] .fi .tag.plan,:root[data-theme="dark"] .ins .ev em::before,:root[data-theme="dark"] .ins .todo b{color:#9ccfe6}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .fi .tag.plan,:root:where(:not([data-theme="light"])) .ins .ev em::before,:root:where(:not([data-theme="light"])) .ins .todo b{color:#9ccfe6}}
+@media(max-width:760px){.ins{grid-template-columns:minmax(0,1fr)}}
+.mcw{margin:4px 0 12px}.mcap{font-size:13px;color:var(--ink2);margin-bottom:6px}.mc{gap:5px}.mc .bar{grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.4em;font-size:13.5px}.mc .bar .tr{height:14px}.ins .ev li .mcw{margin:6px 0 4px}.ins .ev li .mc .bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.8em;font-size:13px}
+@media(max-width:760px){.mc .bar,.ins .ev li .mc .bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5.6em}}
+footer{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5em;font-size:13.5px}.sc,.ticks{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.6em}.grp .hd{grid-template-columns:minmax(0,1fr) 5em;row-gap:6px}.grp .hd b{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 맨 위 버튼 */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:18px}
+.toolbar .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.toolbar .btn:hover,.toolbar .btn:focus-visible{background:#fff;color:var(--brand);outline:none}
+.toolbar .btn.pri{background:#fff;color:#1e5b78;border-color:#fff}
+.toolbar .btn.pri:hover{background:#ffd2a6}
+.toolbar svg{width:16px;height:16px;flex:none}
+/* 인쇄 / PDF: A4, 버튼·메뉴는 숨기고, 그래프 카드는 페이지 중간에서 자르지 않음 */
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  :root,:root[data-theme="dark"]{color-scheme:light;--page:#fff;--surface:#fff;--ink:#191919;--ink2:#555;--grid:#dcdcdc;--axis:#bdbdbd;--s1:#257de0;--s2:#f47230;--s3:#00b894;--neg2:#2370cd;--neg1:#84b9f3;--mid:#dcdcdc;--pos1:#f3a3a3;--pos2:#dc3c3d;--warn-bg:#fff3e6;--warn-ink:#7a3a05;--chip:#eef3f6}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12.5px;background:#fff}
+  .toolbar,.nav,#tip,details.tbl{display:none!important}
+  header{padding:18px 16px}
+  main{padding:0 2px}
+  .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .card{border:1px solid #ddd;padding:12px}
+  .card,.fi,.grp,.kpi,.warn,.mini>div,.ins .ev li,.srow,.scroll,.lead{break-inside:avoid;page-break-inside:avoid}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  h2{margin-top:20px}
+  .ins{grid-template-columns:minmax(0,1fr)}
+  .tier{border:0;padding:0}
+  .scroll{overflow:visible}
+  footer{padding-bottom:0}
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <p class="eyebrow">설문 리포트 · 여행지에서 산 옷에 관한 짧은 설문 (20문항)</p>
-    <h1>여행지 옷, 3벌 중 2벌은 밖에 입고 나가지 않아요</h1>
-    <p class="lead">밖에서 입는 사람과 집에서만 입는 사람을 가른 것은 '디자인'이었고, 앞으로 사게 만들 조건으로는 '옷감 품질'과 '가격'이 꼽혔어요.</p>
+<header>
+  <div class="in">
+    <div class="toolbar" role="toolbar" aria-label="리포트 받기">
+      <button type="button" class="btn pri" onclick="window.print()" title="인쇄 화면에서 'PDF로 저장'을 고르세요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>PDF로 저장</button>
+      <a class="btn" href="report.docx" download="report.docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Word로 받기</a>
+      <a class="btn" href="report.xlsx" download="report.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Excel로 받기</a>
+    </div>
+    <small>설문 리포트 · 여행지에서 산 옷에 관한 짧은 설문</small>
+    <h1>여행지 옷 3벌 중 2벌은 밖에 입고 나가지 않아요</h1>
+    <p>여행지에서 옷을 산 34명 중 밖에서 입는 사람은 11명(32%)이에요. 밖에서 입게 하려면 무엇이 중요한지 물었더니 디자인보다 <b>옷감 품질과 가격</b>을 먼저 꼽았어요.</p>
     <div class="kpis" id="kpis"></div>
-    <div class="warn"><b>⚠ 가상 응답입니다.</b> docs/설문결과.xlsx의 응답 50건은 설문 흐름과 집계를 연습하려고 만든 가상 데이터예요. 이 결과를 기획서의 근거로 쓰지 마세요.</div>
   </div>
 </header>
-<nav class="toc" aria-label="목차"><div class="wrap">
-  <a href="#a">A. 응답자</a><a href="#b">B. 여행과 기념품</a><a href="#c">C. 여행지에서 산 옷</a><a href="#d">D. 밖에서 입으려면</a><a href="#e">정리</a>
+<div style="padding:0 max(5vw,16px)"><div class="warn" role="note"><b>연습용 가상 응답이에요.</b> 실제 사람의 응답이 아니라, 설문 흐름과 리포트 만들기를 연습하려고 만든 50명의 응답이에요. 이 숫자를 기획서 근거로 쓰지 마세요. 그래프는 docs/설문결과.xlsx의 응답 시트에서 읽어 그렸고, 분석 글은 2026-12-16 기준 50명 응답을 보고 썼어요.</div></div>
+<nav class="nav" aria-label="영역"><div class="in">
+  <a href="#a">A. 기본 정보</a><a href="#b">B. 여행과 기념품</a><a href="#c">C. 여행지에서 산 옷</a><a href="#d">D. 모두에게 묻는 질문</a><a href="#e">E. 여행자 유형별 비교</a><a href="#f">F. 새로 보인 것</a><a href="#g">G. 분석 결과</a><a href="#h">H. 인사이트</a><a href="#i">I. 대표 그룹</a>
 </div></nav>
-<main class="wrap" id="main"></main>
-<footer class="wrap">
-  자료: docs/설문결과.xlsx '응답' 시트 (응답 50건, 가상) · 그래프와 묶음 개수는 이 페이지에 들어 있는 응답에서 바로 계산합니다.<br>
-  막대 옆 %는 그 문항에 답한 사람 수 대비입니다. 여러 개 고르는 문항(5번)은 합이 100%를 넘을 수 있어요.
-</footer>
+<main>
+  <h2 id="a">A. 누가 답했나</h2><div class="cards" id="secA"></div>
+  <h2 id="b">B. 여행과 기념품</h2><div class="cards" id="secB"></div>
+  <h2 id="c">C. 여행지에서 산 옷</h2><div class="cards" id="secC"></div>
+  <h2 id="d">D. 밖에서 입으려면</h2><div class="cards" id="secD"></div>
+  <h2 id="e">E. 여행자 유형별로 나눠 보기</h2>
+  <p class="lead">같은 질문이라도 어떤 여행자냐에 따라 답이 달라지는지 봤어요. 막대 길이는 모두 0~100% 같은 눈금이라 바로 비교할 수 있어요. 한 무리가 8~25명으로 작아서, 10%p 안쪽의 차이는 우연일 수 있어요.</p>
+  <div class="cards" id="secE"></div>
+  <h2 id="f">F. 문항을 엮어 보니 새로 보인 것</h2>
+  <p class="lead">문항 하나씩 볼 때는 안 보이고, 두 문항을 함께 봐야 보이는 결과예요.</p>
+  <div class="cards" id="secF"></div>
+  <h2 id="g">G. 분석 결과: 무엇이 나왔나</h2>
+  <p class="lead">위 그래프들 가운데 <b>차이가 크고 사람 수도 너무 적지 않은 결과</b>만 골랐어요. 결과마다 근거 숫자와, 기획서에 어떻게 반영하면 좋을지를 한 줄씩 붙였어요. 지금은 가상 응답이라, "기획서" 줄은 <b>실제 설문에서 같은 결과가 나왔을 때</b> 반영할 방향이에요.</p>
+  <div id="secG"></div>
+  <h2 id="h">H. 인사이트: 그래서 우리는 무엇을 해야 하나</h2>
+  <p class="lead">분석 결과가 "무엇이 나왔나"라면, 인사이트는 "그래서 무엇을 할까"예요. G의 결과를 묶어서 해야 할 일 5가지로 정리했어요.</p>
+  <div id="secH"></div>
+  <h2 id="i">I. 대표 그룹: 누구에게 무엇을 할까</h2>
+  <p class="lead">여행지에서 옷을 산 적이 있는지(7번)와 산 옷을 어떻게 입는지(10번)로 50명 중 43명을 세 그룹으로 나눴어요. 나머지 7명(운동할 때, 거의 안 입음 등)은 수가 적어 묶지 않았어요. 페르소나는 그룹 숫자를 바탕으로 지어낸 가상 인물이에요.</p>
+  <div id="secI"></div>
+</main>
+<footer>자료: docs/설문결과.xlsx (응답 시트, 50명) · 설문지: docs/설문지.md · 주관식 답은 비슷한 뜻끼리 묶어서 많이 나온 순서로 보여 줘요. 묶는 기준은 각 묶음 아래 실제 답변에서 확인할 수 있어요.</footer>
+<div id="tip" role="tooltip"></div>
 
+<script id="data" type="application/json">[{"응답번호":"V01","제출 시각":46373.431944444441,"1. 나이":"25~29세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"하와이에서 산 알로하 셔츠","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"지명이 작게만 있어서 부담이 없어요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":5,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"반반이에요","16. 밖에서 입으려면 중요한 것(직접)":"기념품이라고 비싸지 않은 것","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"5만 원 이상","20. 더 하고 싶은 말":""},{"응답번호":"V02","제출 시각":46374.542361111111,"1. 나이":"25~29세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"4번 이상","4. 옷 고를 때 먼저 보는 것":"옷감 품질","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 옷, 문구·소품, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"도쿄 빈티지숍에서 산 셔츠","10. 지금 주로 입는 때":"지금은 갖고 있지 않음","10. 기타 내용":"","11. 그렇게 입게 된 이유":"동생 줬어요","12-1. 디자인 마음에 듦":2,"12-2. 옷감 품질 좋음":1,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":2,"12-5. 밖에서 마음 편함":1,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"부담 없는 가격","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"지명 글자","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V03","제출 시각":46374.052083333336,"1. 나이":"30~34세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 공항 기념품 가게에서 산 반팔 티셔츠","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"색이 튀어서 밖에선 안 입어요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":2,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"관광지 티가 안 나는 것","17. 가장 중요한 것 하나":"지역이 드러나지 않는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"상관없다","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V04","제출 시각":46372.495833333334,"1. 나이":"19세 이하","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"옷감 품질","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"옷은 평소에 사는 곳에서만 사요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"글자가 크면 민망해요","16. 밖에서 입으려면 중요한 것(직접)":"어디 갔다 왔는지 확실히 보이는 것","17. 가장 중요한 것 하나":"지역이 잘 드러나는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V05","제출 시각":46375.414583333331,"1. 나이":"35~39세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"다낭 시장에서 산 린넨 셔츠","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"편해서 집에서만 입게 됐어요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":1,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":2,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"글자가 크면 민망해요","16. 밖에서 입으려면 중요한 것(직접)":"아는 사람만 알아보는 정도","17. 가장 중요한 것 하나":"지역이 드러나지 않는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V06","제출 시각":46374.129166666666,"1. 나이":"35~39세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 옷","5. 기타 내용":"","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 공항 기념품 가게에서 산 반팔 티셔츠","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"색이 튀어서 밖에선 안 입어요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"가격이 적당하면 사요","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"5만 원 이상","20. 더 하고 싶은 말":""},{"응답번호":"V07","제출 시각":46374.506944444445,"1. 나이":"30~34세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 문구·소품, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"여수 기념품 가게에서 산 반팔 티","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"지명이 작게만 있어서 부담이 없어요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":4,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"너무 관광지 느낌이라서요","16. 밖에서 입으려면 중요한 것(직접)":"핏이 예쁜 것","17. 가장 중요한 것 하나":"몸에 맞는 정도","17. 기타 내용":"","18. 편한 지역 표시 방식":"지명 글자","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V08","제출 시각":46375.349305555559,"1. 나이":"30~34세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"제주에 산다","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"여행 중엔 쇼핑을 잘 안 해요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"의미가 있는 옷","17. 가장 중요한 것 하나":"옷에 담긴 이야기","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"모르겠다","20. 더 하고 싶은 말":""},{"응답번호":"V09","제출 시각":46373.969444444447,"1. 나이":"20~24세","2. 3년간 국내 여행":"0번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"브랜드","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 옷, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 함덕 근처 가게에서 산 후드티","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"밖에 입기엔 글자가 너무 커서요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":2,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"자주","14. 옷 덕분에 여행 이야기":"기억나지 않는다","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"그림이면 괜찮고 글자는 조금 부담돼요","16. 밖에서 입으려면 중요한 것(직접)":"친구들이랑 맞춰 입을 수 있는 것","17. 가장 중요한 것 하나":"기타","17. 기타 내용":"맞춰 입기 좋은 것","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":"여행지 옷 중에 예쁜 걸 본 적이 별로 없어요"},{"응답번호":"V10","제출 시각":46374.426388888889,"1. 나이":"30~34세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"4번 이상","4. 옷 고를 때 먼저 보는 것":"브랜드","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"짐이 늘어나는 게 싫어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"글자가 크면 민망해요","16. 밖에서 입으려면 중요한 것(직접)":"기념품이라고 비싸지 않은 것","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V11","제출 시각":46372.536805555559,"1. 나이":"20~24세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"브랜드","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"음악","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"살 만한 옷이 없었어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"디자인에 따라 달라요","16. 밖에서 입으려면 중요한 것(직접)":"몇 번 빨아도 그대로인 품질","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"지명 글자","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V12","제출 시각":46373.559027777781,"1. 나이":"20~24세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"관심이 없었어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"기념품 같지 않은 디자인","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"상관없다","19. 티셔츠에 낼 수 있는 값":"4만~5만 원","20. 더 하고 싶은 말":"공항에서 파는 옷은 너무 비싸요"},{"응답번호":"V13","제출 시각":46374.924305555556,"1. 나이":"20~24세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"브랜드","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 문구·소품, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"다낭 시장에서 산 린넨 셔츠","10. 지금 주로 입는 때":"잘 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"관광지에서 산 티가 너무 나서 밖에선 못 입어요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":1,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"사이즈가 다양한 것","17. 가장 중요한 것 하나":"몸에 맞는 정도","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V14","제출 시각":46375.052777777775,"1. 나이":"25~29세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"제주에 산다","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 옷","5. 기타 내용":"","6. 여행이 떠오르는 것":"거의 떠올리지 않음","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"오사카 돈키호테에서 산 캐릭터 티셔츠","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"여행 생각나서 일부러 챙겨 입어요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"디자인에 따라 달라요","16. 밖에서 입으려면 중요한 것(직접)":"촌스럽지 않은 그림","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V15","제출 시각":46372.660416666666,"1. 나이":"30~34세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"거의 사지 않음","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"방콕 야시장에서 산 코끼리 바지","10. 지금 주로 입는 때":"운동하거나 일할 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"편해서 운동할 때 입어요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":4,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":1,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"회사에 입고 가긴 좀 그래요","16. 밖에서 입으려면 중요한 것(직접)":"오버핏 사이즈가 있는 것","17. 가장 중요한 것 하나":"몸에 맞는 정도","17. 기타 내용":"","18. 편한 지역 표시 방식":"지역 표시 없음","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V16","제출 시각":46374.7,"1. 나이":"40세 이상","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"짐이 늘어나는 게 싫어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"예쁘면 상관없어요","16. 밖에서 입으려면 중요한 것(직접)":"기념품 같지 않은 디자인","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V17","제출 시각":46375.209722222222,"1. 나이":"35~39세","2. 3년간 국내 여행":"0번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"옷은 기념품으로 생각해 본 적이 없어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"몇 번 빨아도 그대로인 품질","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"모르겠다","20. 더 하고 싶은 말":""},{"응답번호":"V18","제출 시각":46373.727083333331,"1. 나이":"25~29세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 옷, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 로컬 브랜드 매장에서 산 맨투맨","10. 지금 주로 입는 때":"거의 입지 않음","10. 기타 내용":"","11. 그렇게 입게 된 이유":"사 놓고 보니 입을 일이 없네요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":1,"12-4. 내 옷과 어울림":2,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"글자가 크면 민망해요","16. 밖에서 입으려면 중요한 것(직접)":"그 지역 느낌이 확 나는 것","17. 가장 중요한 것 하나":"지역이 잘 드러나는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V19","제출 시각":46375.368055555555,"1. 나이":"35~39세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"옷감 품질","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"가격에 비해 품질이 별로일 것 같아요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"너무 관광지 느낌이라서요","16. 밖에서 입으려면 중요한 것(직접)":"부담 없는 가격","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"지명 글자","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V20","제출 시각":46374.724305555559,"1. 나이":"40세 이상","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"4번 이상","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"부산 해운대 기념품점에서 산 티셔츠","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":5,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"반반이에요","16. 밖에서 입으려면 중요한 것(직접)":"두께감 있는 원단","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":"공항에서 파는 옷은 너무 비싸요"},{"응답번호":"V21","제출 시각":46374.25625,"1. 나이":"25~29세","2. 3년간 국내 여행":"0번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"사도 안 입을 것 같아요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"두께감 있는 원단","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V22","제출 시각":46374.61875,"1. 나이":"25~29세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 공항 기념품 가게에서 산 반팔 티셔츠","10. 지금 주로 입는 때":"기타","10. 기타 내용":"커플룩으로 가끔","11. 그렇게 입게 된 이유":"여행 갈 때만 입어요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"모르겠다","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"내 스타일이랑 어울리는 것","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"지역 표시 없음","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V23","제출 시각":46375.225694444445,"1. 나이":"30~34세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"경주 황리단길 소품숍에서 산 맨투맨","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"두께감 있는 원단","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V24","제출 시각":46374.902083333334,"1. 나이":"30~34세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"음악","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"다낭 시장에서 산 린넨 셔츠","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"지명이 작게만 있어서 부담이 없어요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":5,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"예쁘면 상관없어요","16. 밖에서 입으려면 중요한 것(직접)":"핏이 예쁜 것","17. 가장 중요한 것 하나":"몸에 맞는 정도","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V25","제출 시각":46372.56875,"1. 나이":"20~24세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"먹을거리 사는 게 더 좋아요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"어디 갔다 왔는지 확실히 보이는 것","17. 가장 중요한 것 하나":"지역이 잘 드러나는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"지명 글자","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V26","제출 시각":46374.073611111111,"1. 나이":"20~24세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 옷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"여수 기념품 가게에서 산 반팔 티","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"밖에 입기엔 글자가 너무 커서요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":1,"12-3. 몸에 잘 맞음":4,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"여행 좋아하는 티 나는 거 좋아요","16. 밖에서 입으려면 중요한 것(직접)":"가격이 적당하면 사요","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":"지역 디자이너 옷이 더 많아지면 좋겠어요"},{"응답번호":"V27","제출 시각":46374.65347222222,"1. 나이":"30~34세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"강릉 바닷가 편집숍에서 산 반팔 티셔츠","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"빈티지숍에서 산 거라 기념품 느낌이 없어요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":5,"12-3. 몸에 잘 맞음":5,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"기념품 같지 않은 디자인","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"5만 원 이상","20. 더 하고 싶은 말":""},{"응답번호":"V28","제출 시각":46373.10833333333,"1. 나이":"25~29세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 동문시장에서 산 귤 그림 티셔츠","10. 지금 주로 입는 때":"거의 입지 않음","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 막상 집에 오니 별로였어요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":2,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":2,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"디자인에 따라 달라요","16. 밖에서 입으려면 중요한 것(직접)":"몇 번 빨아도 그대로인 품질","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V29","제출 시각":46373.705555555556,"1. 나이":"25~29세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"거의 떠올리지 않음","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"관심이 없었어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"두께감 있는 원단","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V30","제출 시각":46372.959027777775,"1. 나이":"35~39세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"옷, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 로컬 브랜드 매장에서 산 맨투맨","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":2,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"디자인에 따라 달라요","16. 밖에서 입으려면 중요한 것(직접)":"두께감 있는 원단","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V31","제출 시각":46373.82916666667,"1. 나이":"25~29세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"오사카 돈키호테에서 산 캐릭터 티셔츠","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"처음엔 밖에서 입었는데 늘어나서 집에서 입어요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":2,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"기억나지 않는다","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"여행 좋아하는 티 나는 거 좋아요","16. 밖에서 입으려면 중요한 것(직접)":"몇 번 빨아도 그대로인 품질","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V32","제출 시각":46374.765972222223,"1. 나이":"30~34세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 옷, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"음악","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"전주 한옥마을에서 산 생활한복 상의","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":5,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":2,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"예쁘면 상관없어요","16. 밖에서 입으려면 중요한 것(직접)":"어디 갔다 왔는지 확실히 보이는 것","17. 가장 중요한 것 하나":"지역이 잘 드러나는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"4만~5만 원","20. 더 하고 싶은 말":""},{"응답번호":"V33","제출 시각":46372.927777777775,"1. 나이":"35~39세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"편안함","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"열쇠고리·마그넷, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 함덕 근처 가게에서 산 후드티","10. 지금 주로 입는 때":"잘 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"얇고 편해서 잘 때 좋아요","12-1. 디자인 마음에 듦":2,"12-2. 옷감 품질 좋음":2,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":2,"12-5. 밖에서 마음 편함":1,"13. 입을 때 여행 떠오름":"모르겠다","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"어디 갔다 왔는지 확실히 보이는 것","17. 가장 중요한 것 하나":"지역이 잘 드러나는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":"온라인으로도 살 수 있으면 좋겠어요"},{"응답번호":"V34","제출 시각":46375.175,"1. 나이":"35~39세","2. 3년간 국내 여행":"0번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 옷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"방콕 야시장에서 산 코끼리 바지","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"색이 튀어서 밖에선 안 입어요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":4,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"기념품 같지 않은 디자인","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"상관없다","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V35","제출 시각":46374.754861111112,"1. 나이":"30~34세","2. 3년간 국내 여행":"0번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"거의 떠올리지 않음","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"관심이 없었어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"그 지역만의 그림","17. 가장 중요한 것 하나":"지역이 잘 드러나는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"4만~5만 원","20. 더 하고 싶은 말":"지역 디자이너 옷이 더 많아지면 좋겠어요"},{"응답번호":"V36","제출 시각":46374.760416666664,"1. 나이":"25~29세","2. 3년간 국내 여행":"0번","3. 제주 방문":"4번 이상","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"옷은 기념품으로 생각해 본 적이 없어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"내 스타일이랑 어울리는 것","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"모르겠다","20. 더 하고 싶은 말":""},{"응답번호":"V37","제출 시각":46375.320138888892,"1. 나이":"35~39세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"4번 이상","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 동문시장에서 산 귤 그림 티셔츠","10. 지금 주로 입는 때":"잘 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"관광지에서 산 티가 너무 나서 밖에선 못 입어요","12-1. 디자인 마음에 듦":2,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":1,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"회사에 입고 가긴 좀 그래요","16. 밖에서 입으려면 중요한 것(직접)":"의미가 있는 옷","17. 가장 중요한 것 하나":"옷에 담긴 이야기","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V38","제출 시각":46374.55972222222,"1. 나이":"25~29세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"옷은 기념품으로 생각해 본 적이 없어요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"아는 사람만 알아보는 정도","17. 가장 중요한 것 하나":"지역이 드러나지 않는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"상관없다","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V39","제출 시각":46374.492361111108,"1. 나이":"30~34세","2. 3년간 국내 여행":"0번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 옷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"오사카 돈키호테에서 산 캐릭터 티셔츠","10. 지금 주로 입는 때":"잘 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"딱 잠옷 느낌이에요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":2,"12-4. 내 옷과 어울림":1,"12-5. 밖에서 마음 편함":3,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"기억나지 않는다","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"핏이 예쁜 것","17. 가장 중요한 것 하나":"몸에 맞는 정도","17. 기타 내용":"","18. 편한 지역 표시 방식":"상관없다","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":"지역 디자이너 옷이 더 많아지면 좋겠어요"},{"응답번호":"V40","제출 시각":46373.52847222222,"1. 나이":"19세 이하","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 옷, 기타","5. 기타 내용":"엽서","6. 여행이 떠오르는 것":"음식","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"다낭 시장에서 산 린넨 셔츠","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"처음엔 밖에서 입었는데 늘어나서 집에서 입어요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"기억나지 않는다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"관광지 티가 안 나는 것","17. 가장 중요한 것 하나":"지역이 드러나지 않는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":"온라인으로도 살 수 있으면 좋겠어요"},{"응답번호":"V41","제출 시각":46374.495138888888,"1. 나이":"30~34세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"브랜드","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 동문시장에서 산 귤 그림 티셔츠","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"처음엔 밖에서 입었는데 늘어나서 집에서 입어요","12-1. 디자인 마음에 듦":1,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":4,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"반반이에요","16. 밖에서 입으려면 중요한 것(직접)":"촌스럽지 않은 그림","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V42","제출 시각":46373.793055555558,"1. 나이":"25~29세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"브랜드","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 문구·소품, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"거의 떠올리지 않음","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 로컬 브랜드 매장에서 산 맨투맨","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","12-1. 디자인 마음에 듦":5,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"기념품 옷은 밖에서 안 입어요","16. 밖에서 입으려면 중요한 것(직접)":"촌스럽지 않은 그림","17. 가장 중요한 것 하나":"디자인","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":"지역 디자이너 옷이 더 많아지면 좋겠어요"},{"응답번호":"V43","제출 시각":46375.1875,"1. 나이":"25~29세","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"옷감 품질","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"사도 안 입을 것 같아요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"디자인에 따라 달라요","16. 밖에서 입으려면 중요한 것(직접)":"부담 없는 가격","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"모르겠다","20. 더 하고 싶은 말":""},{"응답번호":"V44","제출 시각":46374.776388888888,"1. 나이":"30~34세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"4번 이상","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"여수 기념품 가게에서 산 반팔 티","10. 지금 주로 입는 때":"집에 있을 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"색이 튀어서 밖에선 안 입어요","12-1. 디자인 마음에 듦":2,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":2,"12-5. 밖에서 마음 편함":1,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"기억나지 않는다","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"너무 관광지 느낌이라서요","16. 밖에서 입으려면 중요한 것(직접)":"몇 번 빨아도 그대로인 품질","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"지역 표시 없음","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V45","제출 시각":46374.347222222219,"1. 나이":"25~29세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"옷감 품질","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리","5. 기타 내용":"","6. 여행이 떠오르는 것":"음악","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"도쿄 빈티지숍에서 산 셔츠","10. 지금 주로 입는 때":"밖에 나갈 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":4,"12-3. 몸에 잘 맞음":3,"12-4. 내 옷과 어울림":5,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"관광객 티가 나서요","16. 밖에서 입으려면 중요한 것(직접)":"지명이 안 쓰여 있는 것","17. 가장 중요한 것 하나":"지역이 드러나지 않는 것","17. 기타 내용":"","18. 편한 지역 표시 방식":"지명 글자","19. 티셔츠에 낼 수 있는 값":"2만~3만 원","20. 더 하고 싶은 말":""},{"응답번호":"V46","제출 시각":46373.78402777778,"1. 나이":"40세 이상","2. 3년간 국내 여행":"1~2번","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 옷","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 공항 기념품 가게에서 산 반팔 티셔츠","10. 지금 주로 입는 때":"잘 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"얇고 편해서 잘 때 좋아요","12-1. 디자인 마음에 듦":4,"12-2. 옷감 품질 좋음":1,"12-3. 몸에 잘 맞음":1,"12-4. 내 옷과 어울림":2,"12-5. 밖에서 마음 편함":2,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":5,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"빨아도 안 늘어나는 옷감","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"3만~4만 원","20. 더 하고 싶은 말":""},{"응답번호":"V47","제출 시각":46373.838194444441,"1. 나이":"40세 이상","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"1번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷","5. 기타 내용":"","6. 여행이 떠오르는 것":"사 온 물건","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"부산 해운대 기념품점에서 산 티셔츠","10. 지금 주로 입는 때":"잘 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"딱 잠옷 느낌이에요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":1,"12-4. 내 옷과 어울림":1,"12-5. 밖에서 마음 편함":4,"13. 입을 때 여행 떠오름":"자주","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":1,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"가격이 적당하면 사요","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"모르겠다","20. 더 하고 싶은 말":""},{"응답번호":"V48","제출 시각":46374.493055555555,"1. 나이":"20~24세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"0번","4. 옷 고를 때 먼저 보는 것":"디자인","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"열쇠고리·마그넷, 문구·소품","5. 기타 내용":"","6. 여행이 떠오르는 것":"함께 간 사람과의 대화","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 로컬 브랜드 매장에서 산 맨투맨","10. 지금 주로 입는 때":"운동하거나 일할 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"막 입어도 되는 옷이라서요","12-1. 디자인 마음에 듦":3,"12-2. 옷감 품질 좋음":3,"12-3. 몸에 잘 맞음":1,"12-4. 내 옷과 어울림":3,"12-5. 밖에서 마음 편함":5,"13. 입을 때 여행 떠오름":"가끔","14. 옷 덕분에 여행 이야기":"없다","15. 밖에서 입기 꺼려짐(1~5)":3,"15. 이유":"반반이에요","16. 밖에서 입으려면 중요한 것(직접)":"부담 없는 가격","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"그 지역을 그린 그림","19. 티셔츠에 낼 수 있는 값":"5만 원 이상","20. 더 하고 싶은 말":""},{"응답번호":"V49","제출 시각":46374.63125,"1. 나이":"35~39세","2. 3년간 국내 여행":"3~5번","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 열쇠고리·마그넷, 화장품","5. 기타 내용":"","6. 여행이 떠오르는 것":"음악","6. 기타 내용":"","7. 여행지 옷 구매 경험":"아니오","8. 사지 않은 이유":"옷은 평소에 사는 곳에서만 사요","9. 최근 산 여행지 옷":"","10. 지금 주로 입는 때":"","10. 기타 내용":"","11. 그렇게 입게 된 이유":"","12-1. 디자인 마음에 듦":"","12-2. 옷감 품질 좋음":"","12-3. 몸에 잘 맞음":"","12-4. 내 옷과 어울림":"","12-5. 밖에서 마음 편함":"","13. 입을 때 여행 떠오름":"","14. 옷 덕분에 여행 이야기":"","15. 밖에서 입기 꺼려짐(1~5)":2,"15. 이유":"디자인에 따라 달라요","16. 밖에서 입으려면 중요한 것(직접)":"몇 번 빨아도 그대로인 품질","17. 가장 중요한 것 하나":"옷감 품질","17. 기타 내용":"","18. 편한 지역 표시 방식":"무늬로만 은근하게","19. 티셔츠에 낼 수 있는 값":"2만 원 미만","20. 더 하고 싶은 말":""},{"응답번호":"V50","제출 시각":46374.98333333333,"1. 나이":"25~29세","2. 3년간 국내 여행":"6번 이상","3. 제주 방문":"2~3번","4. 옷 고를 때 먼저 보는 것":"가격","4. 기타 내용":"","5. 여행지에서 사는 것(복수)":"먹을거리, 기타","5. 기타 내용":"엽서","6. 여행이 떠오르는 것":"사진","6. 기타 내용":"","7. 여행지 옷 구매 경험":"예","8. 사지 않은 이유":"","9. 최근 산 여행지 옷":"제주 동문시장에서 산 귤 그림 티셔츠","10. 지금 주로 입는 때":"운동하거나 일할 때","10. 기타 내용":"","11. 그렇게 입게 된 이유":"막 입어도 되는 옷이라서요","12-1. 디자인 마음에 듦":2,"12-2. 옷감 품질 좋음":1,"12-3. 몸에 잘 맞음":1,"12-4. 내 옷과 어울림":4,"12-5. 밖에서 마음 편함":1,"13. 입을 때 여행 떠오름":"거의 안 떠오른다","14. 옷 덕분에 여행 이야기":"있다","15. 밖에서 입기 꺼려짐(1~5)":4,"15. 이유":"","16. 밖에서 입으려면 중요한 것(직접)":"가격이 적당하면 사요","17. 가장 중요한 것 하나":"가격","17. 기타 내용":"","18. 편한 지역 표시 방식":"지역 표시 없음","19. 티셔츠에 낼 수 있는 값":"5만 원 이상","20. 더 하고 싶은 말":""}]</script>
 <script>
-/*DATA_START*/ // docs/설문결과.xlsx '응답' 시트에서 옮김
-const RAW = [
-["응답번호","제출 시각","1. 나이","2. 3년간 국내 여행","3. 제주 방문","4. 옷 고를 때 먼저 보는 것","4. 기타 내용","5. 여행지에서 사는 것(복수)","5. 기타 내용","6. 여행이 떠오르는 것","6. 기타 내용","7. 여행지 옷 구매 경험","8. 사지 않은 이유","9. 최근 산 여행지 옷","10. 지금 주로 입는 때","10. 기타 내용","11. 그렇게 입게 된 이유","12-1. 디자인 마음에 듦","12-2. 옷감 품질 좋음","12-3. 몸에 잘 맞음","12-4. 내 옷과 어울림","12-5. 밖에서 마음 편함","13. 입을 때 여행 떠오름","14. 옷 덕분에 여행 이야기","15. 밖에서 입기 꺼려짐(1~5)","15. 이유","16. 밖에서 입으려면 중요한 것(직접)","17. 가장 중요한 것 하나","17. 기타 내용","18. 편한 지역 표시 방식","19. 티셔츠에 낼 수 있는 값","20. 더 하고 싶은 말"],
-["V01","2026-12-17 10:22","25~29세","3~5번","2~3번","편안함","","먹을거리","","사진","","예","","하와이에서 산 알로하 셔츠","밖에 나갈 때","","지명이 작게만 있어서 부담이 없어요","5","5","5","4","4","거의 안 떠오른다","있다","3","반반이에요","기념품이라고 비싸지 않은 것","가격","","무늬로만 은근하게","5만 원 이상",""],
-["V02","2026-12-18 13:01","25~29세","1~2번","4번 이상","옷감 품질","","먹을거리, 옷, 문구·소품, 화장품","","사진","","예","","도쿄 빈티지숍에서 산 셔츠","지금은 갖고 있지 않음","","동생 줬어요","2","1","2","2","1","가끔","없다","5","","부담 없는 가격","가격","","지명 글자","2만~3만 원",""],
-["V03","2026-12-18 1:15","30~34세","6번 이상","1번","디자인","","먹을거리","","사 온 물건","","예","","제주 공항 기념품 가게에서 산 반팔 티셔츠","집에 있을 때","","색이 튀어서 밖에선 안 입어요","4","4","2","3","2","가끔","있다","3","","관광지 티가 안 나는 것","지역이 드러나지 않는 것","","상관없다","3만~4만 원",""],
-["V04","2026-12-16 11:54","19세 이하","6번 이상","2~3번","옷감 품질","","먹을거리, 열쇠고리·마그넷","","음식","","아니오","옷은 평소에 사는 곳에서만 사요","","","","","","","","","","","","4","글자가 크면 민망해요","어디 갔다 왔는지 확실히 보이는 것","지역이 잘 드러나는 것","","그 지역을 그린 그림","2만~3만 원",""],
-["V05","2026-12-19 9:57","35~39세","3~5번","1번","가격","","먹을거리, 열쇠고리·마그넷","","사 온 물건","","예","","다낭 시장에서 산 린넨 셔츠","집에 있을 때","","편해서 집에서만 입게 됐어요","4","3","1","5","2","거의 안 떠오른다","없다","4","글자가 크면 민망해요","아는 사람만 알아보는 정도","지역이 드러나지 않는 것","","무늬로만 은근하게","2만 원 미만",""],
-["V06","2026-12-18 3:06","35~39세","6번 이상","0번","디자인","","먹을거리, 열쇠고리·마그넷, 옷","","음식","","예","","제주 공항 기념품 가게에서 산 반팔 티셔츠","집에 있을 때","","색이 튀어서 밖에선 안 입어요","1","4","3","3","4","가끔","있다","4","관광객 티가 나서요","가격이 적당하면 사요","가격","","그 지역을 그린 그림","5만 원 이상",""],
-["V07","2026-12-18 12:10","30~34세","1~2번","2~3번","편안함","","먹을거리, 열쇠고리·마그넷, 문구·소품, 화장품","","사진","","예","","여수 기념품 가게에서 산 반팔 티","밖에 나갈 때","","지명이 작게만 있어서 부담이 없어요","5","5","4","4","5","가끔","있다","5","너무 관광지 느낌이라서요","핏이 예쁜 것","몸에 맞는 정도","","지명 글자","3만~4만 원",""],
-["V08","2026-12-19 8:23","30~34세","6번 이상","제주에 산다","편안함","","먹을거리, 화장품","","사진","","아니오","여행 중엔 쇼핑을 잘 안 해요","","","","","","","","","","","","5","","의미가 있는 옷","옷에 담긴 이야기","","무늬로만 은근하게","모르겠다",""],
-["V09","2026-12-17 23:16","20~24세","0번","0번","브랜드","","먹을거리, 옷, 문구·소품","","사 온 물건","","예","","제주 함덕 근처 가게에서 산 후드티","집에 있을 때","","밖에 입기엔 글자가 너무 커서요","3","3","3","2","3","자주","기억나지 않는다","2","그림이면 괜찮고 글자는 조금 부담돼요","친구들이랑 맞춰 입을 수 있는 것","기타","맞춰 입기 좋은 것","무늬로만 은근하게","2만~3만 원","여행지 옷 중에 예쁜 걸 본 적이 별로 없어요"],
-["V10","2026-12-18 10:14","30~34세","1~2번","4번 이상","브랜드","","먹을거리","","사진","","아니오","짐이 늘어나는 게 싫어요","","","","","","","","","","","","4","글자가 크면 민망해요","기념품이라고 비싸지 않은 것","가격","","무늬로만 은근하게","2만 원 미만",""],
-["V11","2026-12-16 12:53","20~24세","6번 이상","0번","브랜드","","먹을거리","","음악","","아니오","살 만한 옷이 없었어요","","","","","","","","","","","","3","디자인에 따라 달라요","몇 번 빨아도 그대로인 품질","옷감 품질","","지명 글자","2만~3만 원",""],
-["V12","2026-12-17 13:25","20~24세","6번 이상","1번","디자인","","먹을거리","","음식","","아니오","관심이 없었어요","","","","","","","","","","","","5","","기념품 같지 않은 디자인","디자인","","상관없다","4만~5만 원","공항에서 파는 옷은 너무 비싸요"],
-["V13","2026-12-18 22:11","20~24세","3~5번","2~3번","브랜드","","먹을거리, 문구·소품, 화장품","","음식","","예","","다낭 시장에서 산 린넨 셔츠","잘 때","","관광지에서 산 티가 너무 나서 밖에선 못 입어요","1","3","2","4","1","거의 안 떠오른다","있다","2","","사이즈가 다양한 것","몸에 맞는 정도","","무늬로만 은근하게","2만~3만 원",""],
-["V14","2026-12-19 1:16","25~29세","6번 이상","제주에 산다","디자인","","먹을거리, 옷","","거의 떠올리지 않음","","예","","오사카 돈키호테에서 산 캐릭터 티셔츠","밖에 나갈 때","","여행 생각나서 일부러 챙겨 입어요","5","5","3","5","3","가끔","없다","3","디자인에 따라 달라요","촌스럽지 않은 그림","디자인","","그 지역을 그린 그림","3만~4만 원",""],
-["V15","2026-12-16 15:51","30~34세","3~5번","1번","가격","","거의 사지 않음","","사 온 물건","","예","","방콕 야시장에서 산 코끼리 바지","운동하거나 일할 때","","편해서 운동할 때 입어요","1","3","4","4","1","가끔","없다","4","회사에 입고 가긴 좀 그래요","오버핏 사이즈가 있는 것","몸에 맞는 정도","","지역 표시 없음","3만~4만 원",""],
-["V16","2026-12-18 16:48","40세 이상","1~2번","2~3번","디자인","","먹을거리","","음식","","아니오","짐이 늘어나는 게 싫어요","","","","","","","","","","","","1","예쁘면 상관없어요","기념품 같지 않은 디자인","디자인","","그 지역을 그린 그림","2만~3만 원",""],
-["V17","2026-12-19 5:02","35~39세","0번","2~3번","디자인","","먹을거리","","사진","","아니오","옷은 기념품으로 생각해 본 적이 없어요","","","","","","","","","","","","3","","몇 번 빨아도 그대로인 품질","옷감 품질","","무늬로만 은근하게","모르겠다",""],
-["V18","2026-12-17 17:27","25~29세","3~5번","2~3번","가격","","먹을거리, 열쇠고리·마그넷, 옷, 문구·소품","","사진","","예","","제주 로컬 브랜드 매장에서 산 맨투맨","거의 입지 않음","","사 놓고 보니 입을 일이 없네요","1","4","1","2","3","가끔","있다","4","글자가 크면 민망해요","그 지역 느낌이 확 나는 것","지역이 잘 드러나는 것","","그 지역을 그린 그림","2만~3만 원",""],
-["V19","2026-12-19 8:50","35~39세","3~5번","1번","옷감 품질","","먹을거리, 문구·소품","","함께 간 사람과의 대화","","아니오","가격에 비해 품질이 별로일 것 같아요","","","","","","","","","","","","5","너무 관광지 느낌이라서요","부담 없는 가격","가격","","지명 글자","3만~4만 원",""],
-["V20","2026-12-18 17:23","40세 이상","6번 이상","4번 이상","디자인","","열쇠고리·마그넷","","함께 간 사람과의 대화","","예","","부산 해운대 기념품점에서 산 티셔츠","밖에 나갈 때","","디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","5","5","5","5","4","거의 안 떠오른다","있다","3","반반이에요","두께감 있는 원단","옷감 품질","","그 지역을 그린 그림","2만~3만 원","공항에서 파는 옷은 너무 비싸요"],
-["V21","2026-12-18 6:09","25~29세","0번","2~3번","가격","","먹을거리","","음식","","아니오","사도 안 입을 것 같아요","","","","","","","","","","","","2","","두께감 있는 원단","옷감 품질","","무늬로만 은근하게","2만~3만 원",""],
-["V22","2026-12-18 14:51","25~29세","1~2번","2~3번","디자인","","먹을거리","","사진","","예","","제주 공항 기념품 가게에서 산 반팔 티셔츠","기타","커플룩으로 가끔","여행 갈 때만 입어요","1","3","3","4","5","모르겠다","없다","4","관광객 티가 나서요","내 스타일이랑 어울리는 것","디자인","","지역 표시 없음","3만~4만 원",""],
-["V23","2026-12-19 5:25","30~34세","3~5번","2~3번","가격","","먹을거리","","함께 간 사람과의 대화","","예","","경주 황리단길 소품숍에서 산 맨투맨","밖에 나갈 때","","디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","4","5","3","4","5","가끔","있다","3","","두께감 있는 원단","옷감 품질","","그 지역을 그린 그림","3만~4만 원",""],
-["V24","2026-12-18 21:39","30~34세","1~2번","2~3번","편안함","","먹을거리","","음악","","예","","다낭 시장에서 산 린넨 셔츠","밖에 나갈 때","","지명이 작게만 있어서 부담이 없어요","4","5","5","4","5","가끔","있다","1","예쁘면 상관없어요","핏이 예쁜 것","몸에 맞는 정도","","그 지역을 그린 그림","2만~3만 원",""],
-["V25","2026-12-16 13:39","20~24세","6번 이상","2~3번","가격","","먹을거리, 열쇠고리·마그넷","","사진","","아니오","먹을거리 사는 게 더 좋아요","","","","","","","","","","","","4","관광객 티가 나서요","어디 갔다 왔는지 확실히 보이는 것","지역이 잘 드러나는 것","","지명 글자","2만 원 미만",""],
-["V26","2026-12-18 1:46","20~24세","6번 이상","1번","디자인","","먹을거리, 옷","","사 온 물건","","예","","여수 기념품 가게에서 산 반팔 티","집에 있을 때","","밖에 입기엔 글자가 너무 커서요","3","1","4","3","3","거의 안 떠오른다","없다","1","여행 좋아하는 티 나는 거 좋아요","가격이 적당하면 사요","가격","","무늬로만 은근하게","2만 원 미만","지역 디자이너 옷이 더 많아지면 좋겠어요"],
-["V27","2026-12-18 15:41","30~34세","3~5번","2~3번","편안함","","먹을거리, 문구·소품","","함께 간 사람과의 대화","","예","","강릉 바닷가 편집숍에서 산 반팔 티셔츠","밖에 나갈 때","","빈티지숍에서 산 거라 기념품 느낌이 없어요","5","5","5","5","4","거의 안 떠오른다","있다","4","관광객 티가 나서요","기념품 같지 않은 디자인","디자인","","그 지역을 그린 그림","5만 원 이상",""],
-["V28","2026-12-17 2:36","25~29세","6번 이상","1번","편안함","","먹을거리, 열쇠고리·마그넷","","사진","","예","","제주 동문시장에서 산 귤 그림 티셔츠","거의 입지 않음","","디자인이 막상 집에 오니 별로였어요","1","2","3","3","2","가끔","없다","2","디자인에 따라 달라요","몇 번 빨아도 그대로인 품질","옷감 품질","","무늬로만 은근하게","2만 원 미만",""],
-["V29","2026-12-17 16:56","25~29세","3~5번","0번","디자인","","먹을거리, 열쇠고리·마그넷","","거의 떠올리지 않음","","아니오","관심이 없었어요","","","","","","","","","","","","3","","두께감 있는 원단","옷감 품질","","무늬로만 은근하게","2만~3만 원",""],
-["V30","2026-12-16 23:01","35~39세","6번 이상","0번","가격","","옷, 문구·소품","","사진","","예","","제주 로컬 브랜드 매장에서 산 맨투맨","밖에 나갈 때","","디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","5","3","2","5","2","가끔","없다","2","디자인에 따라 달라요","두께감 있는 원단","옷감 품질","","그 지역을 그린 그림","3만~4만 원",""],
-["V31","2026-12-17 19:54","25~29세","3~5번","0번","편안함","","먹을거리, 열쇠고리·마그넷","","사진","","예","","오사카 돈키호테에서 산 캐릭터 티셔츠","집에 있을 때","","처음엔 밖에서 입었는데 늘어나서 집에서 입어요","4","2","2","3","3","가끔","기억나지 않는다","1","여행 좋아하는 티 나는 거 좋아요","몇 번 빨아도 그대로인 품질","옷감 품질","","무늬로만 은근하게","3만~4만 원",""],
-["V32","2026-12-18 18:23","30~34세","3~5번","0번","가격","","먹을거리, 열쇠고리·마그넷, 옷, 화장품","","음악","","예","","전주 한옥마을에서 산 생활한복 상의","밖에 나갈 때","","디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","3","4","5","5","2","가끔","없다","1","예쁘면 상관없어요","어디 갔다 왔는지 확실히 보이는 것","지역이 잘 드러나는 것","","그 지역을 그린 그림","4만~5만 원",""],
-["V33","2026-12-16 22:16","35~39세","3~5번","2~3번","편안함","","열쇠고리·마그넷, 문구·소품","","사진","","예","","제주 함덕 근처 가게에서 산 후드티","잘 때","","얇고 편해서 잘 때 좋아요","2","2","2","2","1","모르겠다","없다","4","관광객 티가 나서요","어디 갔다 왔는지 확실히 보이는 것","지역이 잘 드러나는 것","","그 지역을 그린 그림","2만~3만 원","온라인으로도 살 수 있으면 좋겠어요"],
-["V34","2026-12-19 4:12","35~39세","0번","0번","디자인","","먹을거리, 옷","","사진","","예","","방콕 야시장에서 산 코끼리 바지","집에 있을 때","","색이 튀어서 밖에선 안 입어요","3","3","4","5","3","거의 안 떠오른다","있다","5","","기념품 같지 않은 디자인","디자인","","상관없다","2만 원 미만",""],
-["V35","2026-12-18 18:07","30~34세","0번","2~3번","디자인","","먹을거리, 문구·소품","","거의 떠올리지 않음","","아니오","관심이 없었어요","","","","","","","","","","","","4","관광객 티가 나서요","그 지역만의 그림","지역이 잘 드러나는 것","","무늬로만 은근하게","4만~5만 원","지역 디자이너 옷이 더 많아지면 좋겠어요"],
-["V36","2026-12-18 18:15","25~29세","0번","4번 이상","디자인","","먹을거리, 문구·소품","","사진","","아니오","옷은 기념품으로 생각해 본 적이 없어요","","","","","","","","","","","","1","","내 스타일이랑 어울리는 것","디자인","","그 지역을 그린 그림","모르겠다",""],
-["V37","2026-12-19 7:41","35~39세","3~5번","4번 이상","디자인","","먹을거리","","사진","","예","","제주 동문시장에서 산 귤 그림 티셔츠","잘 때","","관광지에서 산 티가 너무 나서 밖에선 못 입어요","2","3","2","1","4","거의 안 떠오른다","있다","4","회사에 입고 가긴 좀 그래요","의미가 있는 옷","옷에 담긴 이야기","","무늬로만 은근하게","2만~3만 원",""],
-["V38","2026-12-18 13:26","25~29세","1~2번","1번","디자인","","먹을거리, 열쇠고리·마그넷","","사 온 물건","","아니오","옷은 기념품으로 생각해 본 적이 없어요","","","","","","","","","","","","4","관광객 티가 나서요","아는 사람만 알아보는 정도","지역이 드러나지 않는 것","","상관없다","2만~3만 원",""],
-["V39","2026-12-18 11:49","30~34세","0번","0번","디자인","","먹을거리, 열쇠고리·마그넷, 옷","","사진","","예","","오사카 돈키호테에서 산 캐릭터 티셔츠","잘 때","","딱 잠옷 느낌이에요","1","4","2","1","3","가끔","기억나지 않는다","2","","핏이 예쁜 것","몸에 맞는 정도","","상관없다","2만 원 미만","지역 디자이너 옷이 더 많아지면 좋겠어요"],
-["V40","2026-12-17 12:41","19세 이하","6번 이상","2~3번","가격","","먹을거리, 열쇠고리·마그넷, 옷, 기타","엽서","음식","","예","","다낭 시장에서 산 린넨 셔츠","집에 있을 때","","처음엔 밖에서 입었는데 늘어나서 집에서 입어요","3","4","3","5","5","가끔","기억나지 않는다","3","","관광지 티가 안 나는 것","지역이 드러나지 않는 것","","무늬로만 은근하게","2만~3만 원","온라인으로도 살 수 있으면 좋겠어요"],
-["V41","2026-12-18 11:53","30~34세","3~5번","0번","브랜드","","먹을거리, 열쇠고리·마그넷, 문구·소품","","함께 간 사람과의 대화","","예","","제주 동문시장에서 산 귤 그림 티셔츠","집에 있을 때","","처음엔 밖에서 입었는데 늘어나서 집에서 입어요","1","3","4","3","4","거의 안 떠오른다","없다","3","반반이에요","촌스럽지 않은 그림","디자인","","그 지역을 그린 그림","2만 원 미만",""],
-["V42","2026-12-17 19:02","25~29세","1~2번","1번","브랜드","","먹을거리, 문구·소품, 화장품","","거의 떠올리지 않음","","예","","제주 로컬 브랜드 매장에서 산 맨투맨","밖에 나갈 때","","디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","5","4","3","5","5","가끔","있다","5","기념품 옷은 밖에서 안 입어요","촌스럽지 않은 그림","디자인","","그 지역을 그린 그림","2만~3만 원","지역 디자이너 옷이 더 많아지면 좋겠어요"],
-["V43","2026-12-19 4:30","25~29세","1~2번","1번","옷감 품질","","열쇠고리·마그넷","","사진","","아니오","사도 안 입을 것 같아요","","","","","","","","","","","","2","디자인에 따라 달라요","부담 없는 가격","가격","","그 지역을 그린 그림","모르겠다",""],
-["V44","2026-12-18 18:38","30~34세","6번 이상","4번 이상","가격","","먹을거리","","사진","","예","","여수 기념품 가게에서 산 반팔 티","집에 있을 때","","색이 튀어서 밖에선 안 입어요","2","4","3","2","1","가끔","기억나지 않는다","5","너무 관광지 느낌이라서요","몇 번 빨아도 그대로인 품질","옷감 품질","","지역 표시 없음","2만~3만 원",""],
-["V45","2026-12-18 8:20","25~29세","6번 이상","2~3번","옷감 품질","","먹을거리","","음악","","예","","도쿄 빈티지숍에서 산 셔츠","밖에 나갈 때","","디자인이 평소 입는 옷이랑 비슷해서 그냥 자주 손이 가요","4","4","3","5","5","가끔","없다","4","관광객 티가 나서요","지명이 안 쓰여 있는 것","지역이 드러나지 않는 것","","지명 글자","2만~3만 원",""],
-["V46","2026-12-17 18:49","40세 이상","1~2번","1번","디자인","","먹을거리, 옷","","함께 간 사람과의 대화","","예","","제주 공항 기념품 가게에서 산 반팔 티셔츠","잘 때","","얇고 편해서 잘 때 좋아요","4","1","1","2","2","가끔","없다","5","","빨아도 안 늘어나는 옷감","옷감 품질","","무늬로만 은근하게","3만~4만 원",""],
-["V47","2026-12-17 20:07","40세 이상","6번 이상","1번","디자인","","먹을거리, 열쇠고리·마그넷","","사 온 물건","","예","","부산 해운대 기념품점에서 산 티셔츠","잘 때","","딱 잠옷 느낌이에요","3","3","1","1","4","자주","있다","1","","가격이 적당하면 사요","가격","","그 지역을 그린 그림","모르겠다",""],
-["V48","2026-12-18 11:50","20~24세","6번 이상","0번","디자인","","열쇠고리·마그넷, 문구·소품","","함께 간 사람과의 대화","","예","","제주 로컬 브랜드 매장에서 산 맨투맨","운동하거나 일할 때","","막 입어도 되는 옷이라서요","3","3","1","3","5","가끔","없다","3","반반이에요","부담 없는 가격","가격","","그 지역을 그린 그림","5만 원 이상",""],
-["V49","2026-12-18 15:09","35~39세","3~5번","2~3번","가격","","먹을거리, 열쇠고리·마그넷, 화장품","","음악","","아니오","옷은 평소에 사는 곳에서만 사요","","","","","","","","","","","","2","디자인에 따라 달라요","몇 번 빨아도 그대로인 품질","옷감 품질","","무늬로만 은근하게","2만 원 미만",""],
-["V50","2026-12-18 23:36","25~29세","6번 이상","2~3번","가격","","먹을거리, 기타","엽서","사진","","예","","제주 동문시장에서 산 귤 그림 티셔츠","운동하거나 일할 때","","막 입어도 되는 옷이라서요","2","1","1","4","1","거의 안 떠오른다","있다","4","","가격이 적당하면 사요","가격","","지역 표시 없음","5만 원 이상",""]
-];/*DATA_END*/
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const N = D.length;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K = {
+  q1:'1. 나이', q2:'2. 3년간 국내 여행', q3:'3. 제주 방문', q4:'4. 옷 고를 때 먼저 보는 것', q5:'5. 여행지에서 사는 것(복수)',
+  q6:'6. 여행이 떠오르는 것', q7:'7. 여행지 옷 구매 경험', q8:'8. 사지 않은 이유', q9:'9. 최근 산 여행지 옷', q10:'10. 지금 주로 입는 때',
+  q11:'11. 그렇게 입게 된 이유', q13:'13. 입을 때 여행 떠오름', q14:'14. 옷 덕분에 여행 이야기', q15:'15. 밖에서 입기 꺼려짐(1~5)',
+  q15r:'15. 이유', q16:'16. 밖에서 입으려면 중요한 것(직접)', q17:'17. 가장 중요한 것 하나', q18:'18. 편한 지역 표시 방식',
+  q19:'19. 티셔츠에 낼 수 있는 값', q20:'20. 더 하고 싶은 말'
+};
+const has = (r,k) => r[K[k]] !== '' && r[K[k]] != null;
+const rowsWith = k => D.filter(r => has(r,k));
+const count = (k, opts, multi) => {
+  const rs = rowsWith(k);
+  return { base: rs.length, items: opts.map(o => ({ label:o, n: rs.filter(r => multi ? String(r[K[k]]).split(', ').includes(o) : String(r[K[k]]) === String(o)).length })) };
+};
+const pct = (n,b) => b ? Math.round(n / b * 100) : 0;
 
-const H = RAW[0];
-const rows = RAW.slice(1).map(r => Object.fromEntries(H.map((h, i) => [h, (r[i] ?? "").trim()])));
-const N = rows.length;
-const vals = (col, list = rows) => list.map(r => r[col]).filter(v => v !== "");
-const pct = (n, d) => d ? Math.round(n / d * 1000) / 10 : 0;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* ── 그래프 만들기 ── */
+function barsH(c, sort){
+  let it = c.items.slice();
+  if (sort) { const tail = it.filter(x => /^(기타|모르겠다|상관없다)$/.test(x.label)); it = it.filter(x => !tail.includes(x)).sort((a,b)=>b.n-a.n).concat(tail); }
+  const mx = Math.max(1, ...it.map(x=>x.n));
+  return `<div class="bars">${it.map(x=>`<div class="bar ${x.n===mx?'top':''}" data-tip="${esc(x.label)}: ${x.n}명 (${pct(x.n,c.base)}%)"><span class="lab">${esc(x.label)}</span><span class="tr"><i style="width:${x.n/mx*100}%"></i></span><span class="v">${x.n}명 ${pct(x.n,c.base)}%</span></div>`).join('')}</div>`;
+}
+function colsV(c){
+  const mx = Math.max(1, ...c.items.map(x=>x.n));
+  return `<div class="cols">${c.items.map(x=>`<div class="col" data-tip="${esc(x.label)}: ${x.n}명 (${pct(x.n,c.base)}%)"><em>${pct(x.n,c.base)}%</em><i style="height:${x.n/mx*82}%"></i></div>`).join('')}</div><div class="collab">${c.items.map(x=>`<span>${esc(x.label)}</span>`).join('')}</div>`;
+}
+function donut(c){
+  const cols = ['var(--s1)','var(--s2)','var(--s3)'];
+  const r = 52, C = 2*Math.PI*r, gap = 2;
+  let off = 0;
+  const segs = c.items.map((x,i) => { const len = x.n / c.base * C; const s = `<circle r="${r}" cx="75" cy="75" fill="none" stroke="${cols[i]}" stroke-width="26" stroke-dasharray="${Math.max(0,len-gap)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)"><title>${esc(x.label)}: ${x.n}명</title></circle>`; off += len; return s; }).join('');
+  return `<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="${esc(c.items.map(x=>x.label+' '+x.n+'명').join(', '))}">${segs}<text x="75" y="72" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${c.base}</text><text x="75" y="92" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">명</text></svg><div class="legend">${c.items.map((x,i)=>`<div data-tip="${esc(x.label)}: ${x.n}명"><i style="background:${cols[i]}"></i><span>${esc(x.label)}</span> <b>${x.n}명 · ${pct(x.n,c.base)}%</b></div>`).join('')}</div></div>`;
+}
+function stack100(c, colors, dark){
+  return `<div class="stack">${c.items.filter(x=>x.n).map((x,i)=>{const j=c.items.indexOf(x);return `<i class="${dark&&dark[j]?'dk':''}" style="width:${x.n/c.base*100}%;background:${colors[j]}" data-tip="${esc(x.label)}: ${x.n}명 (${pct(x.n,c.base)}%)">${pct(x.n,c.base)>=8?pct(x.n,c.base)+'%':''}</i>`}).join('')}</div><div class="skey">${c.items.map((x,i)=>`<span><i style="background:${colors[i]}"></i>${esc(x.label)} ${x.n}명</span>`).join('')}</div>`;
+}
+function table(c){
+  return `<details class="tbl"><summary>표로 보기</summary><div class="scroll"><table><thead><tr><th>보기</th><th>명</th><th>비율</th></tr></thead><tbody>${c.items.map(x=>`<tr><td>${esc(x.label)}</td><td>${x.n}</td><td>${pct(x.n,c.base)}%</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+/* 주관식: 규칙(뜻이 같은 낱말)으로 묶고 많은 순서로 */
+function groups(k, rules){
+  const rs = rowsWith(k); const g = {};
+  rs.forEach(r => { const t = String(r[K[k]]); const hit = rules.find(x => x[1].some(w => t.includes(w))); const name = hit ? hit[0] : '그 밖의 답'; (g[name] = g[name] || {n:0, ans:{}}).n++; g[name].ans[t] = (g[name].ans[t]||0)+1; });
+  const arr = Object.entries(g).sort((a,b)=>b[1].n-a[1].n);
+  const mx = Math.max(1, ...arr.map(x=>x[1].n));
+  return { base: rs.length, top: arr, html: `<div class="groups">${arr.map(([name,v])=>`<div class="grp" data-tip="${esc(name)}: ${v.n}명"><div class="hd"><b>${esc(name)}</b><span class="tr"><i style="width:${v.n/mx*100}%"></i></span><span class="v">${v.n}명 ${pct(v.n,rs.length)}%</span></div><ul>${Object.entries(v.ans).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<li>"${esc(t)}"${n>1?` ×${n}`:''}</li>`).join('')}</ul></div>`).join('')}</div>` };
+}
+const card = (title, base, body, an, wide) => `<div class="card ${wide?'wide':''}"><h3>${esc(title)}</h3><p class="n">${esc(base)}</p>${body}<div class="an">${an.map(p=>`<p>${p}</p>`).join('')}</div></div>`;
 
-function countBy(list, order) {
-  const m = new Map();
-  for (const v of list) m.set(v, (m.get(v) || 0) + 1);
-  if (order) return order.map(k => ({ label: k, n: m.get(k) || 0 }));
-  return [...m].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n);
+/* ── 숫자 ── */
+const bought = rowsWith('q10').length;
+const outside = count('q10',['밖에 나갈 때']).items[0].n;
+const q17 = count('q17',['디자인','옷감 품질','몸에 맞는 정도','가격','지역이 드러나지 않는 것','지역이 잘 드러나는 것','옷에 담긴 이야기','기타']);
+const q19 = count('q19',['2만 원 미만','2만~3만 원','3만~4만 원','4만~5만 원','5만 원 이상','모르겠다']);
+const under3 = q19.items[0].n + q19.items[1].n;
+const q7c = count('q7',['예','아니오']);
+document.getElementById('kpis').innerHTML = [
+  [pct(q7c.items[0].n,N)+'%', `여행지에서 옷을 산 적 있음 (${q7c.items[0].n}/${N}명)`],
+  [pct(outside,bought)+'%', `그 옷을 밖에서 입음 (${outside}/${bought}명)`],
+  [pct(q17.items[1].n,N)+'%', '밖에서 입으려면 옷감 품질이 가장 중요 (1위)'],
+  [pct(under3,N)+'%', '티셔츠에 3만 원 이하만 내겠음']
+].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+
+/* ── A ── */
+const q1 = count('q1',['19세 이하','20~24세','25~29세','30~34세','35~39세','40세 이상']);
+const q2 = count('q2',['0번','1~2번','3~5번','6번 이상']);
+const q3 = count('q3',['0번','1번','2~3번','4번 이상','제주에 산다']);
+const q4 = count('q4',['디자인','가격','옷감 품질','편안함','브랜드','기타']);
+document.getElementById('secA').innerHTML = [
+  card('1. 나이', `${q1.base}명 · 세로 막대`, colsV(q1)+table(q1), ['20~39세가 44명(88%)으로 대부분이고, 25~29세(30%)가 가장 많아요.','19세 이하 2명과 40세 이상 4명은 주 고객(20~30대) 밖이라, 실제 분석 때는 따로 떼어 보는 게 좋아요.']),
+  card('2. 최근 3년 국내 여행 횟수', `${q2.base}명 · 세로 막대`, colsV(q2)+table(q2), ['6번 이상(36%)과 3~5번(30%)을 합치면 3명 중 2명이 여행을 자주 다니는 사람이에요.','여행을 한 번도 안 간 사람은 7명(14%)뿐이라, 여행 경험이 있는 사람의 생각이 주로 담겼어요.']),
+  card('3. 제주 방문 횟수', `${q3.base}명 · 세로 막대`, colsV(q3)+table(q3), ['2~3번(38%)이 가장 많고, 제주에 가 본 적 없는 사람도 11명(22%) 있어요.','제주에 다녀온 사람과 안 가 본 사람이 고르게 섞여 있어서, 두 무리의 답을 나눠 비교해 볼 수 있어요.']),
+  card('4. 옷을 고를 때 가장 먼저 보는 것', `${q4.base}명 · 가로 막대 (많은 순)`, barsH(q4,true)+table(q4), ['평소 옷을 고를 때는 디자인(38%)을 가장 먼저 보고, 가격(24%)이 뒤를 이어요.','그런데 17번(여행지 옷)에서는 품질과 가격이 디자인보다 앞서요. 평소 옷과 여행지 옷을 보는 눈이 다르다는 점이 흥미로워요.'])
+].join('');
+
+/* ── B ── */
+const q5 = count('q5',['먹을거리','열쇠고리·마그넷','옷','문구·소품','화장품','거의 사지 않음','기타'], true);
+const q6 = count('q6',['사진','사 온 물건','음식','음악','함께 간 사람과의 대화','거의 떠올리지 않음','기타']);
+document.getElementById('secB').innerHTML = [
+  card('5. 여행지에서 주로 사는 것 (복수 선택)', `${q5.base}명 · 한 사람이 여러 개를 골라서 비율의 합이 100%를 넘어요`, barsH(q5,true)+table(q5), ['먹을거리(88%)가 압도적이고, 옷을 산다는 사람은 12명(24%)이에요.','옷은 여행 기념품으로 아직 자리 잡지 못했어요. 경쟁이 적다는 뜻이기도 하지만, 사람들이 옷을 기념품으로 떠올리지 않는다는 뜻이기도 해요.']),
+  card('6. 여행이 가장 자주 떠오르는 것', `${q6.base}명 · 가로 막대 (많은 순)`, barsH(q6,true)+table(q6), ['사진(40%)이 가장 크고, 사 온 물건은 대화·음식과 같은 14%예요.','여행을 떠올리게 하는 힘에서 물건은 사진에 크게 밀려요. "입을 때마다 여행이 떠오르는 옷"이라는 주장은 아직 보여 줘야 할 부분이에요.'])
+].join('');
+
+/* ── C ── */
+const q8 = groups('q8', [
+  ['옷은 여행지에서 사는 물건이 아니라고 생각', ['기념품으로 생각','평소에 사는 곳']],
+  ['쇼핑 자체에 관심이 적음', ['관심이 없','쇼핑을 잘 안','먹을거리']],
+  ['살 만한 옷이 없거나 안 입을 것 같음', ['안 입을 것','살 만한 옷','품질']],
+  ['짐이 늘어나는 게 싫음', ['짐']]
+]);
+const q9 = groups('q9', [
+  ['제주에서 산 옷', ['제주']],
+  ['해외 여행지에서 산 옷', ['오사카','방콕','하와이','다낭','도쿄']],
+  ['국내 다른 여행지에서 산 옷', ['강릉','경주','부산','전주','여수','속초']]
+]);
+const q10 = count('q10',['밖에 나갈 때','집에 있을 때','잘 때','운동하거나 일할 때','거의 입지 않음','지금은 갖고 있지 않음','기타']);
+const q11 = groups('q11', [
+  ['평소 옷처럼 부담 없는 디자인이라 밖에서 입음', ['평소 입는 옷','작게만','빈티지숍']],
+  ['디자인 때문에 밖에서는 못 입음 (색, 글자, 관광지 티)', ['색이 튀','글자가 너무','관광지에서 산 티','막상 집에 오니']],
+  ['편해서 집·잠옷·운동복으로 입음', ['편해서','편하고','막 입어도','잠옷 느낌','얇고']],
+  ['옷감이 늘어나서 집에서만 입음', ['늘어나']],
+  ['입을 일이 없거나 남에게 줌', ['입을 일','줬어요','여행 갈 때만']],
+  ['여행이 생각나서 일부러 입음', ['여행 생각나']]
+]);
+const q12keys = ['12-1. 디자인 마음에 듦','12-2. 옷감 품질 좋음','12-3. 몸에 잘 맞음','12-4. 내 옷과 어울림','12-5. 밖에서 마음 편함'];
+const q12lab = ['디자인이 마음에 든다','옷감 품질이 좋다','내 몸에 잘 맞는다','평소 내 옷들과 어울린다','밖에서 입을 때 마음이 편하다'];
+const avg = (rs,k) => { const v = rs.map(r=>Number(r[k])).filter(x=>x>0); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+const rs12 = D.filter(r => r[q12keys[0]] !== '' && r[q12keys[0]] != null);
+const scoresHTML = `<div class="ticks"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div><div class="scores">${q12keys.map((k,i)=>{const a=avg(rs12,k);return `<div class="sc" data-tip="${esc(q12lab[i])}: 평균 ${a.toFixed(2)}점"><span>${esc(q12lab[i])}</span><span class="tr"><i style="width:${(a-1)/4*100}%"></i></span><span class="v">${a.toFixed(1)}</span></div>`}).join('')}</div>`;
+const byWear = ['밖에 나갈 때','집에 있을 때','잘 때','운동하거나 일할 때','거의 입지 않음','지금은 갖고 있지 않음','기타'];
+const t12 = `<div class="scroll" style="margin-top:14px"><table><thead><tr><th>입는 때 (10번)</th><th>명</th>${['디자인','품질','몸에 맞음','어울림','마음 편함'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${byWear.map(w=>{const g=rs12.filter(r=>r[K.q10]===w);return g.length?`<tr><td>${esc(w)}</td><td>${g.length}</td>${q12keys.map(k=>{const a=avg(g,k);return `<td class="${a>=4?'hi':''}">${a.toFixed(1)}</td>`}).join('')}</tr>`:''}).join('')}</tbody></table></div><p class="n" style="margin-top:6px">1~2명뿐인 줄의 평균은 흔들림이 커서 참고만 해요.</p>`;
+const q13 = count('q13',['자주','가끔','거의 안 떠오른다','전혀 안 떠오른다','모르겠다']);
+const q14 = count('q14',['있다','없다','기억나지 않는다']);
+document.getElementById('secC').innerHTML = [
+  card('7. 여행지에서 옷을 산 적이 있나요', `${q7c.base}명 · 원형`, donut(q7c), ['50명 중 34명(68%)이 여행지에서 옷을 사 본 적이 있어요.','5번에서 "주로 산다"는 사람은 24%뿐이라, 자주 사지는 않아도 한 번쯤은 사 본 사람이 많다고 볼 수 있어요.']),
+  card('8. 사지 않은 이유 (주관식, 묶음)', `안 산 ${q8.base}명 · 비슷한 답끼리 묶음`, q8.html, ['"옷은 여행지에서 살 물건이 아니다"와 "쇼핑에 관심이 적다"가 5명씩으로 가장 많아요.','"살 만한 옷이 없다·안 입을 것 같다"는 4명이에요. 디자인을 바꿔서 설득할 수 있는 사람은 이 무리예요.']),
+  card('9. 가장 최근에 산 여행지 옷 (주관식, 장소별로 묶음)', `산 ${q9.base}명 · 비슷한 답끼리 묶음`, q9.html, ['제주에서 산 옷이 14명(41%)으로 가장 많고, 해외 12명, 국내 다른 여행지 8명이에요.','제주 옷 안에서도 공항 기념품, 시장의 귤 그림 티셔츠, 로컬 브랜드 맨투맨으로 종류가 다양해요.'], true),
+  card('10. 그 옷을 지금 주로 언제 입나요', `산 ${q10.base}명 · 가로 막대`, barsH(q10,false)+table(q10), ['밖에서 입는 사람은 11명(32%)이고, 집 10명·잘 때 6명·운동 3명이 뒤를 이어요.','나머지 23명(68%)은 집·잠옷·운동복으로 쓰거나 안 입어요. "여행지 옷은 잠옷이 된다"는 문제가 실제로 보여요.'], true),
+  card('11. 그렇게 입게 된 이유 (주관식, 묶음)', `산 ${q11.base}명 · 비슷한 답끼리 묶음`, q11.html, ['밖에서 입는 이유는 "평소 옷처럼 부담 없는 디자인"(10명)이에요. 못 입는 이유도 "색·글자·관광지 티" 같은 디자인(9명)이 가장 커요.','다만 "편해서 집에서 입는다"(8명)와 "늘어나서"(3명)도 있어서, 디자인만으로는 다 풀리지 않아요.'], true),
+  card('12. 그 옷에 대한 점수 (평균, 5점 만점)', `산 ${rs12.length}명 · 점수 막대 + 입는 때별 표`, scoresHTML+t12, ['전체 평균은 "내 옷과 어울림"(3.5)이 가장 높고 "몸에 잘 맞음"(2.9)이 가장 낮아요.','밖에서 입는 사람은 모든 항목이 3.9~4.6점으로, 잘 때 입는 사람(1.7~2.7점)보다 확실히 높아요. 만족한 옷이 밖으로 나간다는 뜻이에요.'], true),
+  card('13. 입거나 볼 때 여행이 떠오르나요', `산 ${q13.base}명 · 100% 누적 막대`, stack100(q13,['var(--neg2)','var(--neg1)','var(--pos1)','var(--pos2)','var(--mid)'],[0,1,0,0,1])+table(q13), ['"가끔" 떠오른다가 20명(59%)으로 가장 많고, "자주"는 2명(6%)뿐이에요.','"거의 안 떠오른다"도 10명(29%)이라, 옷이 여행을 떠올리게 하는 힘은 아직 약하게 나타났어요.']),
+  card('14. 그 옷 덕분에 여행 이야기를 한 적이 있나요', `산 ${q14.base}명 · 원형`, donut(q14), ['"있다" 15명(44%), "없다" 14명(41%)으로 거의 반반이에요.','옷이 대화의 계기가 되는 경우가 절반 가까이 된다는 점은 "제주를 알리는 옷"이라는 목표에 힘이 될 수 있어요.'])
+].join('');
+
+/* ── D ── */
+const q15 = count('q15',[1,2,3,4,5]); q15.items.forEach((x,i)=>x.label=['1 전혀 안 꺼려짐','2','3 보통','4','5 매우 꺼려짐'][i]);
+const q15avg = avg(D, K.q15);
+const q15r = groups('q15r', [
+  ['관광객·관광지 티가 나서 꺼려짐', ['관광객 티','관광지 느낌','기념품 옷은']],
+  ['디자인에 따라 다름', ['디자인에 따라','반반']],
+  ['글자가 크면 부담', ['글자']],
+  ['예쁘면 괜찮음', ['예쁘면','여행 좋아하는 티']],
+  ['입고 갈 장소가 신경 쓰임', ['회사']]
+]);
+const q16 = groups('q16', [
+  ['옷감 품질 (세탁해도 그대로, 두께감)', ['품질','원단','옷감']],
+  ['부담 없는 가격', ['가격','비싸지']],
+  ['기념품 같지 않은 디자인', ['기념품 같지','촌스럽지','내 스타일']],
+  ['지역이 잘 드러나는 것', ['확실히 보이는','그 지역만의','느낌이 확']],
+  ['지역이 드러나지 않는 것', ['아는 사람만','관광지 티가 안','지명이 안']],
+  ['핏과 사이즈', ['핏','사이즈']],
+  ['의미·이야기', ['의미']],
+  ['함께 맞춰 입기', ['맞춰 입']]
+]);
+const q18 = count('q18',['지명 글자','그 지역을 그린 그림','무늬로만 은근하게','지역 표시 없음','상관없다']);
+const q20 = groups('q20', [
+  ['예쁜 지역 옷이 더 많아지면 좋겠음', ['디자이너','예쁜 걸']],
+  ['공항 옷은 너무 비쌈', ['비싸']],
+  ['온라인으로도 사고 싶음', ['온라인']]
+]);
+document.getElementById('secD').innerHTML = [
+  card('15. 지역 이름·그림 옷을 밖에서 입는 것은 어떤가요', `${q15.base}명 · 100% 누적 막대 (왼쪽 안 꺼려짐 ↔ 오른쪽 꺼려짐) · 평균 ${q15avg.toFixed(2)}점`, stack100(q15,['var(--neg2)','var(--neg1)','var(--mid)','var(--pos1)','var(--pos2)'],[0,1,1,0,0])+table(q15), ['꺼려진다(4~5점)가 24명(48%)으로, 안 꺼려진다(1~2점) 15명(30%)보다 많아요.','지역이 드러나는 옷은 밖에서 입기 부담스럽다는 사람이 절반 가까이 된다는 뜻이에요.']),
+  card('15. 그렇게 고른 이유 (주관식, 묶음)', `이유를 적은 ${q15r.base}명 · 비슷한 답끼리 묶음`, q15r.html, ['"관광객·관광지 티가 나서"가 12명으로 가장 많아요.','"디자인에 따라 다르다"(10명)와 "글자가 크면 부담"(5명)을 보면, 표시 방식만 바꿔도 마음이 바뀔 사람이 꽤 있어요.']),
+  card('16. 밖에서도 입게 되려면 무엇이 중요할까요 (주관식, 묶음)', `${q16.base}명 · 비슷한 답끼리 묶음`, q16.html, ['직접 쓴 답에서도 옷감 품질(12명)과 가격(10명)이 디자인(9명)보다 앞서요.','지역이 "잘 드러나야" 한다(6명)와 "드러나지 않아야" 한다(5명)가 맞서 있어서, 지역 표시는 취향이 갈리는 부분이에요.'], true),
+  card('17. 가장 중요한 것 하나', `${q17.base}명 · 가로 막대 (많은 순)`, barsH(q17,true)+table(q17), ['옷감 품질(24%)이 1위, 가격(20%)이 2위, 디자인(18%)이 3위예요.','16번 주관식과 같은 순서라 답이 한결같아요. "디자인이 흔해서 안 입는다"는 기획서의 생각만으로는 부족할 수 있어요.']),
+  card('18. 밖에서 입기 가장 편한 지역 표시 방식', `${q18.base}명 · 가로 막대 (많은 순)`, barsH(q18,true)+table(q18), ['"그 지역을 그린 그림"(36%)과 "무늬로만 은근하게"(34%)가 비슷하게 많아요.','"지명 글자"는 12%뿐이에요. 글자 없이 그림과 무늬로 담는 방향과 잘 맞는 결과예요.']),
+  card('19. 티셔츠 한 장에 낼 수 있는 값', `${q19.base}명 · 세로 막대 (값 순서)`, colsV(q19)+table(q19), ['2만~3만 원(36%)이 가장 많고, 3만 원 이하가 27명(54%)이에요.','4만 원 이상을 내겠다는 사람은 8명(16%)이라, 티셔츠 39,000원은 많은 사람에게 비싸게 느껴질 수 있어요.']),
+  card('20. 더 하고 싶은 말 (주관식, 묶음)', `적은 ${q20.base}명 · 비슷한 답끼리 묶음`, q20.html, ['"예쁜 지역 옷이 더 많아지면 좋겠다"가 5명으로 가장 많아요.','"공항 옷은 비싸다", "온라인으로도 사고 싶다"는 가격과 파는 곳에 대한 바람이에요.'], true)
+].join('');
+
+/* ── E. 여행자 유형별 ── */
+const jejuT = r => r[K.q3]==='0번' ? '제주 안 가 봄' : r[K.q3]==='1번' ? '제주 한 번' : r[K.q3]==='제주에 산다' ? '제주 거주' : '제주 두 번 이상';
+const freqT = r => ['0번','1~2번'].includes(r[K.q2]) ? '적게 (0~2번)' : r[K.q2]==='3~5번' ? '보통 (3~5번)' : '자주 (6번 이상)';
+const ageT  = r => /^2/.test(r[K.q1]) ? '20대' : /^3/.test(r[K.q1]) ? '30대' : '그 외';
+const TOUR = /관광객 티|관광지 느낌|기념품 옷은/;
+function seg(fn, order){
+  return order.map(name => {
+    const rs = D.filter(r => fn(r) === name), b = rs.filter(r => r[K.q7] === '예');
+    const top17 = Object.entries(rs.reduce((m,r)=>(m[r[K.q17]]=(m[r[K.q17]]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0];
+    return { name, rs, n: rs.length, buy: b.length,
+      out: b.filter(r => r[K.q10] === '밖에 나갈 때').length,
+      hi: rs.filter(r => Number(r[K.q15]) >= 4).length,
+      u3: rs.filter(r => ['2만 원 미만','2만~3만 원'].includes(r[K.q19])).length,
+      tour: rs.filter(r => TOUR.test(String(r[K.q15r]))).length,
+      a15: avg(rs, K.q15), top17 };
+  });
+}
+function rateBars(items){
+  return `<div class="bars rate">${items.map(x=>`<div class="bar" data-tip="${esc(x.label)}: ${x.n}/${x.base}명 (${pct(x.n,x.base)}%)"><span class="lab">${esc(x.label)}</span><span class="tr"><i style="width:${pct(x.n,x.base)}%"></i></span><span class="v">${pct(x.n,x.base)}% <small>${x.n}/${x.base}명</small></span></div>`).join('')}</div>`;
+}
+function compare(gs){
+  const M = [['산 옷을 밖에서 입음 (산 사람 중)', g=>[g.out,g.buy]], ['지역 옷을 밖에서 입기 꺼려짐 (4~5점)', g=>[g.hi,g.n]], ['티셔츠에 3만 원 이하만 내겠음', g=>[g.u3,g.n]]];
+  const charts = `<div class="mini">${M.map(([t,f])=>`<div><h4>${t}</h4>${rateBars(gs.map(g=>{const [n,b]=f(g);return {label:`${g.name} (${g.n}명)`, n, base:b}}))}</div>`).join('')}</div>`;
+  const tbl = `<details class="tbl"><summary>표로 보기</summary><div class="scroll"><table><thead><tr><th>무리</th><th>명</th><th>옷 산 사람</th><th>밖에서 입음</th><th>꺼려짐 4~5점</th><th>꺼려짐 평균</th><th>3만 원 이하</th><th>가장 중요한 것 1위</th></tr></thead><tbody>${gs.map(g=>`<tr><td>${esc(g.name)}</td><td>${g.n}</td><td>${g.buy}</td><td>${g.out} (${pct(g.out,g.buy)}%)</td><td>${g.hi} (${pct(g.hi,g.n)}%)</td><td>${g.a15.toFixed(2)}</td><td>${g.u3} (${pct(g.u3,g.n)}%)</td><td>${esc(g.top17[0])} ${g.top17[1]}명</td></tr>`).join('')}</tbody></table></div></details>`;
+  return charts + tbl;
+}
+const Q15C = ['var(--neg2)','var(--neg1)','var(--mid)','var(--pos1)','var(--pos2)'], Q15DK = [0,1,1,0,0];
+function stackRows(gs){
+  return gs.map(g => { const items = [1,2,3,4,5].map(v=>({label:v+'점', n:g.rs.filter(r=>Number(r[K.q15])===v).length}));
+    return `<div class="srow"><span>${esc(g.name)} (${g.n}명)</span><div class="stack">${items.map((x,i)=>x.n?`<i class="${Q15DK[i]?'dk':''}" style="width:${x.n/g.n*100}%;background:${Q15C[i]}" data-tip="${esc(g.name)} · ${x.label}: ${x.n}명 (${pct(x.n,g.n)}%)">${pct(x.n,g.n)>=12?pct(x.n,g.n)+'%':''}</i>`:'').join('')}</div><span class="v" data-tip="평균 ${g.a15.toFixed(2)}점">${g.a15.toFixed(1)}점</span></div>`; }).join('')
+   + `<div class="skey">${['1 전혀 안 꺼려짐','2','3 보통','4','5 매우 꺼려짐'].map((l,i)=>`<span><i style="background:${Q15C[i]}"></i>${l}</span>`).join('')}<span>· 오른쪽 숫자는 평균 점수</span></div>`;
+}
+const gJeju = seg(jejuT, ['제주 안 가 봄','제주 한 번','제주 두 번 이상']);
+const gJejuAll = seg(jejuT, ['제주 안 가 봄','제주 한 번','제주 두 번 이상','제주 거주']);
+const gFreq = seg(freqT, ['적게 (0~2번)','보통 (3~5번)','자주 (6번 이상)']);
+const gAge  = seg(ageT, ['20대','30대']);
+const ageEtc = D.filter(r => ageT(r)==='그 외').length;
+document.getElementById('secE').innerHTML = [
+  card('제주에 가 본 횟수로 나눠 보기 (3번 문항 기준)', `제주 거주 ${gJejuAll[3].n}명은 너무 적어서 비교에서 뺐어요 · 막대: 0~100%`, compare(gJeju),
+    [`제주에 가 본 사람일수록 지역 옷을 밖에서 입기 꺼려요. 꺼린다(4~5점)는 사람이 안 가 본 사람은 ${pct(gJeju[0].hi,gJeju[0].n)}%, 가 본 사람은 ${pct(gJeju[2].hi,gJeju[2].n)}~${pct(gJeju[1].hi,gJeju[1].n)}%로 3배 넘게 차이 나요.`,
+     `그런데 산 옷을 밖에서 입는 비율은 두 번 이상 간 사람(${pct(gJeju[2].out,gJeju[2].buy)}%)이 가장 높아요. 제주를 잘 아는 사람은 "관광지 티 나는 옷"은 싫어하지만, 마음에 드는 옷은 밖에서 입는다는 뜻으로 읽을 수 있어요.`], true),
+  card('제주 경험별 "밖에서 입기 꺼려짐" 점수 분포 (15번)', '100% 누적 막대 · 왼쪽 파랑 = 안 꺼려짐, 오른쪽 빨강 = 꺼려짐', stackRows(gJeju),
+    [`안 가 본 사람의 평균은 ${gJeju[0].a15.toFixed(1)}점, 가 본 사람은 ${gJeju[1].a15.toFixed(1)}점·${gJeju[2].a15.toFixed(1)}점이에요.`,
+     `꺼리는 이유로 "관광객·관광지 티"를 적은 사람도 두 번 이상 간 사람 ${gJeju[2].tour}명(${pct(gJeju[2].tour,gJeju[2].n)}%), 한 번 ${gJeju[1].tour}명, 안 가 봄 ${gJeju[0].tour}명 순이에요.`], true),
+  card('여행을 얼마나 자주 가는지로 나눠 보기 (2번 문항 기준)', '최근 3년 국내 여행 횟수 · 막대: 0~100%', compare(gFreq),
+    [`여행을 자주 가든 적게 가든 산 옷을 밖에서 입는 비율은 ${pct(gFreq[2].out,gFreq[2].buy)}~${pct(gFreq[0].out,gFreq[0].buy)}%로 거의 같아요.`,
+     '꺼려짐과 3만 원 이하 비율은 자주 가는 사람일수록 조금씩 낮지만 차이가 10%p 안쪽이라 우연일 수 있어요. 여행 횟수보다 제주 경험이 생각을 더 크게 갈라요.'], true),
+  card('나이로 나눠 보기 (20대 vs 30대)', `19세 이하·40세 이상 ${ageEtc}명은 너무 적어서 뺐어요 · 막대: 0~100%`, compare(gAge),
+    [`30대는 지역 옷을 밖에서 입기 꺼린다는 사람이 ${pct(gAge[1].hi,gAge[1].n)}%로 20대(${pct(gAge[0].hi,gAge[0].n)}%)보다 많아요. 대신 20대는 3만 원 이하만 내겠다는 사람이 ${pct(gAge[0].u3,gAge[0].n)}%로 30대(${pct(gAge[1].u3,gAge[1].n)}%)보다 많아요.`,
+     `가장 중요한 것 1위도 20대는 ${gAge[0].top17[0]}(${gAge[0].top17[1]}명), 30대는 ${gAge[1].top17[0]}(${gAge[1].top17[1]}명)으로 달라요. 20대에게는 가격, 30대에게는 옷감 품질과 몸에 맞는 정도를 먼저 말하는 게 맞아 보여요.`], true)
+].join('');
+
+/* ── F. 문항을 엮어 보니 ── */
+const buyers = D.filter(r => r[K.q7]==='예');
+const placeT = r => /제주/.test(r[K.q9]) ? '제주에서 산 옷' : /오사카|방콕|하와이|다낭|도쿄/.test(r[K.q9]) ? '해외에서 산 옷' : '국내 다른 곳에서 산 옷';
+const places = ['국내 다른 곳에서 산 옷','해외에서 산 옷','제주에서 산 옷'].map(p => { const rs = buyers.filter(r=>placeT(r)===p); return {label:`${p} (${rs.length}명)`, n: rs.filter(r=>r[K.q10]==='밖에 나갈 때').length, base: rs.length, raw:p}; });
+const wearG = [['밖에서 입는 사람', r=>r[K.q10]==='밖에 나갈 때'], ['밖에서 안 입는 사람', r=>r[K.q10]!=='밖에 나갈 때']].map(([l,f]) => { const rs = buyers.filter(f); return {label:`${l} (${rs.length}명)`, n: rs.filter(r=>r[K.q14]==='있다').length, base: rs.length}; });
+const H_ROWS = ['디자인','가격','편안함','브랜드','옷감 품질'];
+const H_COLS = ['옷감 품질','가격','디자인','지역이 잘 드러나는 것','지역이 드러나지 않는 것','몸에 맞는 정도','옷에 담긴 이야기','기타'];
+const hcell = (a,b) => D.filter(r => r[K.q4]===a && r[K.q17]===b).length;
+const hmax = Math.max(...H_ROWS.flatMap(a => H_COLS.map(b => hcell(a,b))));
+const heat = `<div class="scroll"><table class="heat"><thead><tr><th>평소 기준 ↓<br>여행지 옷 →</th>${H_COLS.map(c=>`<th>${esc(c)}</th>`).join('')}<th>합</th></tr></thead><tbody>${H_ROWS.map(a=>{const tot=D.filter(r=>r[K.q4]===a).length;return `<tr><td>${esc(a)} (${tot}명)</td>${H_COLS.map(b=>{const v=hcell(a,b),p=v/hmax;return `<td class="c" style="background:${v?`color-mix(in srgb, var(--s1) ${Math.round(15+p*85)}%, var(--surface))`:'transparent'};color:${p>0.55?'#fff':'var(--ink)'}" data-tip="평소 ${esc(a)} → 여행지 옷은 ${esc(b)}: ${v}명">${v||'·'}</td>`}).join('')}<td>${tot}</td></tr>`}).join('')}</tbody></table></div><p class="n" style="margin-top:6px">줄은 평소 옷을 고를 때 먼저 보는 것(4번), 칸은 여행지 옷에서 가장 중요한 것(17번)이에요. 색이 진할수록 사람이 많아요. 같은 기준끼리 만나는 칸(디자인→디자인, 가격→가격, 옷감 품질→옷감 품질)의 숫자가 작아요.</p>`;
+const same = H_ROWS.reduce((s,a)=>s+hcell(a,a),0);
+const pri = D.filter(r=>r[K.q4]==='가격');
+document.getElementById('secF').innerHTML = [
+  card('어디서 산 옷이 밖에 나가나 (9번 × 10번)', `옷을 산 ${buyers.length}명 · 9번 주관식을 장소별로 묶어서 · 막대: 0~100%`, rateBars(places),
+    [`제주에서 산 옷은 ${places[2].base}벌 중 ${places[2].n}벌(${pct(places[2].n,places[2].base)}%)만 밖에서 입어요. 국내 다른 여행지(${pct(places[0].n,places[0].base)}%), 해외(${pct(places[1].n,places[1].base)}%)보다 훨씬 낮아요.`,
+     '여행지 옷 가운데서도 제주 옷이 가장 "잠옷이 되기 쉬운" 옷이라는 뜻이라, 이번 기획이 풀려는 문제와 바로 맞닿아 있어요.']),
+  card('밖에서 입어야 이야기가 생긴다 (10번 × 14번)', `옷을 산 ${buyers.length}명 · 옷 덕분에 여행 이야기를 해 본 비율 · 막대: 0~100%`, rateBars(wearG),
+    [`밖에서 입는 사람은 ${pct(wearG[0].n,wearG[0].base)}%가 그 옷 덕분에 여행 이야기를 해 봤어요. 안 입는 사람은 ${pct(wearG[1].n,wearG[1].base)}%예요.`,
+     '옷이 지역을 "알리려면" 먼저 밖에 나가야 한다는 걸 숫자로 보여 줘요. 밖에서 입게 만드는 것이 알리는 것의 첫 단계예요.']),
+  card('평소 옷 기준과 여행지 옷 기준은 다르다 (4번 × 17번)', `${N}명 · 칸 안의 숫자는 사람 수 (4번 "기타" 0명은 뺌)`, heat,
+    [`평소 고르는 기준과 여행지 옷에서 가장 중요하다고 한 것이 같은 사람은 ${N}명 중 ${same}명(${pct(same,N)}%)뿐이에요.`,
+     `특히 평소 가격을 먼저 보는 ${pri.length}명 중 여행지 옷에서 가격을 꼽은 사람은 ${hcell('가격','가격')}명이고, ${hcell('가격','옷감 품질')}명은 옷감 품질을 꼽았어요. 여행지 옷에는 "싸냐"보다 "그 값을 하냐"를 묻는다고 볼 수 있어요.`], true)
+].join('');
+
+/* ── G. 분석 결과 / H. 인사이트 ── */
+const gn = (g, name) => (g.top.find(x => x[0] === name) || [0, {n:0}])[1].n;
+const qi = (c, l) => c.items.find(x => String(x.label) === l).n;
+const wAvg = (w, i) => avg(rs12.filter(r => r[K.q10] === w), q12keys[i]);
+const notOut = bought - outside;
+const q15hi = q15.items[3].n + q15.items[4].n, q15lo = q15.items[0].n + q15.items[1].n;
+const over4 = q19.items[3].n + q19.items[4].n;
+const vis = { n: gJeju[1].n + gJeju[2].n, hi: gJeju[1].hi + gJeju[2].hi };
+const showNo = qi(q18,'그 지역을 그린 그림') + qi(q18,'무늬로만 은근하게');
+const priQ = hcell('가격','옷감 품질');
+const fit16 = gn(q16,'핏과 사이즈');
+const P = (n,b) => `${n}/${b}명 (${pct(n,b)}%)`;
+
+/* 작은 막대그래프: 강조할 막대(hi)는 진한 파랑, 비교 막대는 연한 파랑 */
+const mc = (rows, max, cap) => `<div class="mcw">${cap?`<div class="mcap">${cap}</div>`:''}<div class="bars mc">${rows.map(r=>`<div class="bar${r.hi?' top':''}" data-tip="${esc(r.l)}: ${esc(r.t)}"><span class="lab">${esc(r.l)}</span><span class="tr"><i style="width:${Math.max(0,r.v/max*100)}%;${r.hi?'':'background:var(--neg1)'}"></i></span><span class="v">${esc(r.t)}</span></div>`).join('')}</div></div>`;
+const R = (l, n, b, hi) => ({ l, v: pct(n,b), t: `${pct(n,b)}% · ${n}명`, hi });          // 비율 막대 (0~100%)
+const S = (l, s, hi) => ({ l, v: s, t: `${s.toFixed(1)}점`, hi });                         // 점수 막대 (0~5점)
+const C = (l, n, hi) => ({ l, v: n, t: `${n}명`, hi });                                    // 사람 수 막대
+const grpRows = (g, hiName, k) => g.top.slice(0, k || 5).map(([name, v]) => C(name, v.n, name === hiName));
+const gMax = (g) => Math.max(...g.top.map(x => x[1].n));
+
+/* 그래프 묶음 */
+const ch = {
+  wear: mc(q10.items.map(x => R(x.label, x.n, q10.base, x.label === '밖에 나갈 때')), 100, `산 ${bought}명이 지금 그 옷을 입는 때 (10번)`),
+  q17:  mc([...q17.items].sort((a,b)=>b.n-a.n).slice(0,5).map(x => R(x.label, x.n, N, ['옷감 품질','가격','디자인'].includes(x.label))), 100, '밖에서 입으려면 가장 중요한 것 하나 (17번, 상위 5개)'),
+  q16:  mc(grpRows(q16, '', 3).map(r => ({...r, hi:true})).concat(grpRows(q16,'',8).slice(3,5)), gMax(q16), '직접 쓴 답을 묶은 결과 (16번, 상위 5개)'),
+  fitScore: mc([['디자인',0],['옷감 품질',1],['몸에 맞음',2],['내 옷과 어울림',3],['마음 편함',4]].flatMap(([l,i]) => [S(`${l} · 밖`, wAvg('밖에 나갈 때',i), true), S(`${l} · 잘 때`, wAvg('잘 때',i), false)]), 5, '그 옷 점수: 밖에서 입는 사람(진한 막대) vs 잘 때 입는 사람(연한 막대), 5점 만점'),
+  q18:  mc([...q18.items].sort((a,b)=>b.n-a.n).map(x => R(x.label, x.n, N, x.label !== '지명 글자' && /그림|무늬/.test(x.label))), 100, '밖에서 입기 가장 편한 지역 표시 방식 (18번)'),
+  q15:  mc([R('꺼려짐 (4~5점)', q15hi, N, true), R('보통 (3점)', q15.items[2].n, N, false), R('안 꺼려짐 (1~2점)', q15lo, N, false)], 100, '지역 옷을 밖에서 입는 것 (15번)'),
+  q15r: mc(grpRows(q15r, '관광객·관광지 티가 나서 꺼려짐'), gMax(q15r), '그렇게 고른 이유를 묶은 결과 (15번 주관식)'),
+  q19:  mc([R('3만 원 이하', under3, N, true), R('3만~4만 원', q19.items[2].n, N, false), R('4만 원 이상', over4, N, false), R('모르겠다', q19.items[5].n, N, false)], 100, '티셔츠 한 장에 낼 수 있는 값 (19번) · 우리 티셔츠는 39,000원'),
+  q20:  mc(grpRows(q20, '공항 옷은 너무 비쌈'), gMax(q20), '더 하고 싶은 말을 묶은 결과 (20번)'),
+  q13:  mc(q13.items.map(x => R(x.label, x.n, q13.base, x.label === '자주')), 100, `산 ${q13.base}명: 입을 때 여행이 떠오르나 (13번)`),
+  q6:   mc([...q6.items].sort((a,b)=>b.n-a.n).slice(0,5).map(x => R(x.label, x.n, N, x.label === '사 온 물건')), 100, '여행이 가장 자주 떠오르는 것 (6번, 상위 5개)'),
+  place: mc([R('제주에서 산 옷', places[2].n, places[2].base, true), R('해외에서 산 옷', places[1].n, places[1].base, false), R('국내 다른 곳에서 산 옷', places[0].n, places[0].base, false)], 100, '산 옷을 밖에서 입는 비율, 산 곳별'),
+  jeju: mc([R('제주 가 본 사람', vis.hi, vis.n, true), R('제주 안 가 본 사람', gJeju[0].hi, gJeju[0].n, false)], 100, '지역 옷을 밖에서 입기 꺼림(4~5점) 비율'),
+  talk: mc([R('밖에서 입는 사람', wearG[0].n, wearG[0].base, true), R('밖에서 안 입는 사람', wearG[1].n, wearG[1].base, false)], 100, '그 옷 덕분에 여행 이야기를 해 본 비율 (14번)'),
+  same: mc([R('평소 기준 = 여행지 옷 기준', same, N, false), R('평소 기준 ≠ 여행지 옷 기준', N - same, N, true)], 100, '평소 먼저 보는 것(4번)과 여행지 옷에서 가장 중요한 것(17번)'),
+  priceToQ: mc(H_COLS.map(c => C(c, hcell('가격', c), c === '옷감 품질')).filter(r => r.v).sort((a,b)=>b.v-a.v), Math.max(...H_COLS.map(c=>hcell('가격',c))), `평소 가격을 먼저 보는 ${pri.length}명이 여행지 옷에서 가장 중요하다고 한 것`),
+  q12all: mc([['디자인',0],['옷감 품질',1],['몸에 잘 맞음',2],['내 옷과 어울림',3],['밖에서 마음 편함',4]].map(([l,i]) => S(l, avg(rs12, q12keys[i]), i === 2)), 5, `산 ${rs12.length}명 전체 평균 점수, 5점 만점 (12번)`),
+  fitGap: mc([S('밖에서 입는 사람', wAvg('밖에 나갈 때',2), true), S('잘 때 입는 사람', wAvg('잘 때',2), false)], 5, '"몸에 잘 맞음" 점수, 5점 만점'),
+  fitText: mc(grpRows(q16, '핏과 사이즈', 6), gMax(q16), '직접 쓴 답을 묶은 결과 (16번)'),
+  showVs: mc([R('그림 + 무늬', showNo, N, true), R('지명 글자', qi(q18,'지명 글자'), N, false)], 100, '밖에서 입기 편한 표시 방식 (18번)'),
+  fitWith: mc([S('밖에서 입는 사람', wAvg('밖에 나갈 때',3), true), S('잘 때 입는 사람', wAvg('잘 때',3), false)], 5, '"평소 내 옷과 어울림" 점수, 5점 만점')
+};
+
+const F = (no, title, chart, ev, plan) => `<div class="fi"><span class="no">${no}</span><div><h4>${title}</h4>${chart}<div class="row"><span class="tag">근거</span><ul>${ev.map(e=>`<li>${e}</li>`).join('')}</ul></div><div class="row"><span class="tag plan">기획서</span><span>${plan}</span></div></div></div>`;
+
+document.getElementById('secG').innerHTML = `
+<div class="tier"><h3>꼭 가져갈 결과 7가지</h3><p class="n">차이가 크고, 비교한 사람 수도 충분해요. 진한 막대가 이 결과에서 눈여겨볼 막대예요.</p>
+${F(1,'여행지 옷은 대부분 밖에 나가지 못해요', ch.wear,
+  [`여행지에서 옷을 산 ${bought}명 중 ${notOut}명(${pct(notOut,bought)}%)이 밖에서 입지 않아요`,
+   `집 ${qi(q10,'집에 있을 때')}명 · 잘 때 ${qi(q10,'잘 때')}명 · 운동 ${qi(q10,'운동하거나 일할 때')}명 · 거의 안 입음 ${qi(q10,'거의 입지 않음')}명 · 이제 없음 ${qi(q10,'지금은 갖고 있지 않음')}명 · 기타 ${qi(q10,'기타')}명`],
+  '"문제 정의"에 "여행지 옷의 3분의 2는 일상복이 되지 못한다"를 첫 근거로 넣어요.')}
+${F(2,'밖에서 못 입는 원인은 디자인만이 아니라 품질과 가격도 함께예요', ch.q17 + ch.q16,
+  [`가장 중요한 것 하나(17번): 옷감 품질 ${pct(q17.items[1].n,N)}% · 가격 ${pct(q17.items[3].n,N)}% · 디자인 ${pct(q17.items[0].n,N)}%`,
+   `직접 쓴 답(16번)도 같은 순서: 품질 ${gn(q16,'옷감 품질 (세탁해도 그대로, 두께감)')}명 · 가격 ${gn(q16,'부담 없는 가격')}명 · 디자인 ${gn(q16,'기념품 같지 않은 디자인')}명`],
+  '원인을 "흔한 디자인" 하나에서 "디자인·품질·가격 세 가지"로 넓히고, 상품 설명에 원단 두께와 세탁 후 변형 같은 품질 기준을 넣어요.')}
+${F(3,'만족한 옷이 밖으로 나가요. 가장 크게 갈리는 건 "평소 내 옷과 어울림"이에요', ch.fitScore,
+  [`5점 만점에서 밖에서 입는 사람은 모든 항목 ${Math.min(...[0,1,2,3,4].map(i=>wAvg('밖에 나갈 때',i))).toFixed(1)}~${Math.max(...[0,1,2,3,4].map(i=>wAvg('밖에 나갈 때',i))).toFixed(1)}점, 잘 때 입는 사람은 ${Math.min(...[0,1,2,3,4].map(i=>wAvg('잘 때',i))).toFixed(1)}~${Math.max(...[0,1,2,3,4].map(i=>wAvg('잘 때',i))).toFixed(1)}점`,
+   `평소 내 옷과 어울림: 밖 ${wAvg('밖에 나갈 때',3).toFixed(1)}점 vs 잘 때 ${wAvg('잘 때',3).toFixed(1)}점 · 몸에 잘 맞음: 밖 ${wAvg('밖에 나갈 때',2).toFixed(1)}점 vs 잘 때 ${wAvg('잘 때',2).toFixed(1)}점`],
+  '디자인 원칙에 "평소 옷과 섞어 입을 수 있는 색·무늬"를, 상품 기획에 "사이즈 범위와 핏"을 넣어요.')}
+${F(4,'지역 표시는 글자보다 그림이나 무늬가 편하대요', ch.q18,
+  [`밖에서 입기 편한 표시(18번): 지역을 그린 그림 ${pct(qi(q18,'그 지역을 그린 그림'),N)}% + 은근한 무늬 ${pct(qi(q18,'무늬로만 은근하게'),N)}% = ${pct(showNo,N)}%`,
+   `지명 글자는 ${pct(qi(q18,'지명 글자'),N)}%뿐이에요`],
+  '"옷에 글자를 넣지 않는다"는 디자인 원칙의 근거로 넣어요.')}
+${F(5,'지역이 드러나는 옷은 밖에서 입기 꺼려하는 사람이 더 많고, 가장 큰 이유는 "관광객 티"예요', ch.q15 + ch.q15r,
+  [`꺼려짐(4~5점) ${q15hi}명(${pct(q15hi,N)}%) vs 안 꺼려짐(1~2점) ${q15lo}명(${pct(q15lo,N)}%) · 평균 ${q15avg.toFixed(1)}점`,
+   `꺼리는 이유: "관광객·관광지 티" ${gn(q15r,'관광객·관광지 티가 나서 꺼려짐')}명, "글자가 크면 부담" ${gn(q15r,'글자가 크면 부담')}명`],
+  '디자인 목표를 "관광지 티가 나지 않는 제주"로 적어요.')}
+${F(6,'티셔츠 39,000원은 많은 사람에게 비싸게 느껴질 수 있어요', ch.q19,
+  [`3만 원 이하만 내겠다 ${under3}명(${pct(under3,N)}%) · 4만 원 이상도 내겠다 ${over4}명(${pct(over4,N)}%)`,
+   `직접 쓴 답에 "공항 옷은 너무 비싸요" ${gn(q20,'공항 옷은 너무 비쌈')}명`],
+  '가격 옆에 "왜 이 값인지"(원단, 날염 방식)를 보여 주는 칸을 넣고, "위험 요소"에 가격 저항을 적어요.')}
+${F(7,'옷이 여행을 떠올리게 하는 힘은 아직 약해요', ch.q13 + ch.q6,
+  [`입을 때 여행이 "자주" 떠오른다 ${pct(q13.items[0].n,q13.base)}% · "가끔" ${pct(q13.items[1].n,q13.base)}%`,
+   `여행이 가장 자주 떠오르는 것(6번): 사진 ${pct(qi(q6,'사진'),N)}% vs 사 온 물건 ${pct(qi(q6,'사 온 물건'),N)}%`],
+  '"옷을 입으면 제주가 떠오른다"를 사실이 아니라 목표로 고쳐 쓰고, 옷마다 제주 장소 이야기를 담은 태그처럼 방법을 함께 적어요.')}
+</div>
+<div class="tier"><h3>눈여겨볼 결과 4가지</h3><p class="n">차이는 크지만 비교한 무리가 8~25명으로 작아서, 실제 설문에서 다시 확인해야 해요.</p>
+${F(8,'제주에서 산 옷이 가장 밖에 안 나가요', ch.place,
+  [`밖에서 입는 비율: 제주에서 산 옷 ${P(places[2].n,places[2].base)} · 국내 다른 곳 ${P(places[0].n,places[0].base)} · 해외 ${P(places[1].n,places[1].base)}`],
+  '"시장 상황"에 "제주 기념품 옷은 특히 잠옷이 되기 쉽다"를 넣어 브랜드가 필요한 이유를 분명히 해요.')}
+${F(9,'제주를 가 본 사람일수록 "관광지 티"에 예민해요', ch.jeju,
+  [`지역 옷을 밖에서 입기 꺼림: 제주 가 본 사람 ${P(vis.hi,vis.n)} vs 안 가 본 사람 ${P(gJeju[0].hi,gJeju[0].n)}`],
+  '주 고객을 "제주를 다시 찾는 20~30대"로 좁히고, 이들에게 맞춘 은근한 디자인을 핵심으로 적어요.')}
+${F(10,'밖에서 입어야 여행 이야기가 생겨요', ch.talk,
+  [`옷 덕분에 여행 이야기를 해 봄: 밖에서 입는 사람 ${P(wearG[0].n,wearG[0].base)} vs 안 입는 사람 ${P(wearG[1].n,wearG[1].base)}`],
+  '"제주를 알린다" 앞에 "먼저 밖에서 입게 만든다"를 단계로 넣어, 목표를 "밖에서 입기 → 이야기 → 알리기" 순서로 적어요.')}
+${F(11,'여행지 옷을 고르는 기준은 평소 옷 기준과 달라요', ch.same + ch.priceToQ,
+  [`평소 기준과 여행지 옷 기준이 같은 사람: ${P(same,N)}`,
+   `평소 가격을 먼저 보는 ${pri.length}명 중 ${priQ}명이 여행지 옷에서는 옷감 품질을 꼽음`],
+  '홍보 문구를 "싸다"보다 "그 값을 한다" 쪽으로 잡아요.')}
+</div>
+<div class="tier"><h3>이번에 뺀 결과</h3><p class="n">틀린 결과는 아니지만 결론을 내리기엔 약해서 뺐어요. 그래프는 E. 여행자 유형별 비교에 있어요.</p>
+<div class="an" style="border:0;margin:0;padding:0">
+<p><b>여행을 얼마나 자주 가는지에 따른 차이</b>: 밖에서 입는 비율이 ${pct(gFreq[2].out,gFreq[2].buy)}~${pct(gFreq[0].out,gFreq[0].buy)}%로 거의 같아요. "여행 횟수로 고객을 나눌 필요는 없다" 정도만 참고해요.</p>
+<p><b>20대와 30대의 차이</b>: 30대가 더 꺼리고(${pct(gAge[1].hi,gAge[1].n)}% vs ${pct(gAge[0].hi,gAge[0].n)}%), 20대가 가격에 더 민감했어요(3만 원 이하 ${pct(gAge[0].u3,gAge[0].n)}% vs ${pct(gAge[1].u3,gAge[1].n)}%). 한 무리가 ${gAge[0].n}명뿐이라 확실하다고 보기 어려워요.</p>
+<p><b>"옷 덕분에 여행 이야기를 했다" 전체 비율</b>: 있다 ${pct(q14.items[0].n,q14.base)}%, 없다 ${pct(q14.items[1].n,q14.base)}%로 반반이라 한쪽으로 결론을 내기 어려워요.</p>
+<p><b>나이·여행 횟수·제주 방문 같은 기본 정보</b>: 누가 답했는지 보여 주는 정보라 결과 목록에서는 뺐어요.</p>
+</div></div>`;
+
+const I = (no, title, why, ev, todo) => `<div class="card"><div class="num">인사이트 ${no}</div><h3>${title}</h3><p class="why">${why}</p><ul class="ev">${ev.map(([b,s,e,c])=>`<li><b>${b}</b><span>${s}</span>${c||''}<em>${e}</em></li>`).join('')}</ul><p class="todo"><b>해야 할 일</b> · ${todo}</p></div>`;
+document.getElementById('secH').innerHTML = `<div class="ins">
+${I(1,'원인을 "디자인·품질·가격"으로 넓히고, 품질은 눈에 보이게 증명하자',
+  '사람들은 디자인보다 품질과 가격을 먼저 따져요. 평소 가격을 보는 사람도 여행지 옷에선 "그 값을 하냐"를 봐요. (결과 2, 6, 11)',
+  [[`품질 ${pct(q17.items[1].n,N)}% · 가격 ${pct(q17.items[3].n,N)}% · 디자인 ${pct(q17.items[0].n,N)}%`, '밖에서 입으려면 가장 중요한 것(17번)', '기획서 "문제 원인" 문단에 세 숫자를 나란히 넣어 디자인만의 문제가 아님을 보여 줘요.', ch.q17],
+   [`${priQ}/${pri.length}명`, '평소 가격을 보는 사람 중 여행지 옷에선 품질을 꼽은 사람', '"상품 전략"에 넣어, 품질 기준(원단 두께, 세탁 후 변형)을 상품 설명의 첫 줄로 두는 근거로 써요.', ch.priceToQ]],
+  '원단 사양과 세탁 테스트 결과를 상품 상세에 적을 항목으로 정해요.')}
+${I(2,'"평소 옷처럼" 입히자: 글자 없이 그림·무늬로, 평소 옷과 어울리는 색으로',
+  '밖에서 입는 옷은 평소 옷과 잘 어울리고 관광지 티가 안 나요. 표시 방식도 그림·무늬가 압도적이에요. (결과 3, 4, 5)',
+  [[`${pct(showNo,N)}% vs ${pct(qi(q18,'지명 글자'),N)}%`, '그림·무늬가 편하다 vs 지명 글자가 편하다(18번)', '"디자인 원칙: 글자 없음"의 근거로 원칙 바로 옆에 적어요.', ch.showVs],
+   [`${wAvg('밖에 나갈 때',3).toFixed(1)}점 vs ${wAvg('잘 때',3).toFixed(1)}점`, '"평소 내 옷과 어울림" 점수: 밖에서 입는 사람 vs 잘 때 입는 사람', '"디자인 원칙: 평소 옷과 섞어 입는 색"의 근거로 넣고, 색 팔레트 정할 때 기준으로 써요.', ch.fitWith],
+   [`${gn(q15r,'관광객·관광지 티가 나서 꺼려짐')}명`, '밖에서 꺼리는 이유 1위 "관광객 티"', '디자인 목표 문장 "관광지 티가 나지 않는 제주"의 근거로 넣어요.', ch.q15r]],
+  '네 라인(한라·바당·돌·동박) 디자인 시안마다 "글자 없음, 평소 옷과 어울림"을 체크 항목으로 둬요.')}
+${I(3,'핏과 사이즈를 상품 기획의 중심에 두자',
+  '"몸에 잘 맞음"은 다섯 항목 중 전체 점수가 가장 낮고, 밖에서 입는 사람과 잘 때 입는 사람 사이도 2점 넘게 벌어져요. (결과 3)',
+  [[`${avg(rs12,q12keys[2]).toFixed(1)}점`, '"몸에 잘 맞음" 전체 평균, 다섯 항목 중 가장 낮음', '"시장 상황"에 "기존 여행지 옷은 핏이 약하다"는 근거로 넣어요.', ch.q12all],
+   [`${wAvg('밖에 나갈 때',2).toFixed(1)}점 vs ${wAvg('잘 때',2).toFixed(1)}점`, '"몸에 잘 맞음": 밖에서 입는 사람 vs 잘 때 입는 사람', '"상품 기획"에 사이즈 범위·오버핏 여부를 정해야 하는 이유로 넣어요.', ch.fitGap],
+   [`${fit16}명`, '직접 쓴 답 중 "핏·사이즈"', '고객의 실제 말로 인용해 상품 기획 옆에 붙여요.', ch.fitText]],
+  '티셔츠·맨투맨·후디마다 사이즈 표와 핏(기본/오버핏)을 정해 기획서에 넣어요.')}
+${I(4,'39,000원이 왜 그 값인지 먼저 보여 주자',
+  '절반 넘게 3만 원 이하를 생각해요. 가격은 정해져 있으니, 값의 이유를 먼저 보여 줘야 해요. (결과 6, 11)',
+  [[`${pct(under3,N)}% vs ${pct(over4,N)}%`, '3만 원 이하만 vs 4만 원 이상도(19번)', '"위험 요소"에 가격 저항으로 적고, 대응으로 "값의 이유 보여 주기"를 바로 아래 적어요.', ch.q19],
+   [`${gn(q20,'공항 옷은 너무 비쌈')}명`, '"공항 옷은 너무 비싸요"(20번)', '"경쟁 상황"에 공항 기념품 옷과의 가격 비교 칸을 만드는 근거로 써요.', ch.q20]],
+  '상품 상세 첫 화면에 원단, 빈티지 날염, 제주 이야기를 "이 값의 이유"로 묶어 보여 줘요. 실제 설문에서 가격 문항을 꼭 다시 확인해요.')}
+${I(5,'목표를 "밖에서 입기 → 이야기 → 기억"으로 다시 세우고, 제주 재방문자부터 잡자',
+  '옷이 저절로 제주를 떠올리게 하진 않아요. 밖에 나가야 이야기가 생기고, 제주를 아는 사람일수록 은근한 옷을 원해요. (결과 7, 8, 9, 10)',
+  [[`${pct(q13.items[0].n,q13.base)}%`, '입을 때 여행이 "자주" 떠오른다', '"목표"에서 "입으면 떠오른다"를 사실처럼 쓰지 말고, 이루고 싶은 목표로 고쳐 쓰는 근거로 써요.', ch.q13],
+   [`${pct(wearG[0].n,wearG[0].base)}% vs ${pct(wearG[1].n,wearG[1].base)}%`, '여행 이야기를 해 본 비율: 밖에서 입는 사람 vs 안 입는 사람', '목표 단계 "밖에서 입기 → 이야기 → 알리기"의 근거로 단계 그림 옆에 넣어요.', ch.talk],
+   [`${pct(places[2].n,places[2].base)}% · ${pct(vis.hi,vis.n)}%`, '제주에서 산 옷을 밖에서 입는 비율 · 제주를 가 본 사람의 꺼림 비율', '"주 고객: 제주를 다시 찾는 20~30대"의 근거로 고객 정의 옆에 넣어요.', ch.place + ch.jeju]],
+  '성과 목표를 "판매량"만이 아니라 "밖에서 입었다는 후기 수"로도 정해요.')}
+</div>`;
+
+/* ── I. 대표 그룹 ── */
+{
+  const defs = [
+    ['밖에서 입는 그룹', r => r[K.q10] === '밖에 나갈 때', '우리 옷이 가야 할 모습', '하은 (31세, 디자이너)', '평소 옷처럼 생긴 여행지 옷을 골라 만족하며 밖에서 입어요. 그 옷 덕분에 여행 이야기도 해요.', '착용 사진과 후기를 모아 다른 두 그룹을 설득하는 자료로 써요.'],
+    ['집·잠옷 그룹', r => ['집에 있을 때','잘 때'].includes(r[K.q10]), '바꿔야 할 실패 경험', '지훈 (36세, 직장인)', '공항·시장 기념품 옷을 샀지만 색이 튀거나 늘어나서 집으로 갔어요. 가격에 가장 민감해요.', '차분한 색, 늘어나지 않는 원단, 그리고 값의 이유를 함께 보여 줘요.'],
+    ['안 사는 그룹', r => r[K.q7] === '아니오', '새로 열어야 할 고객', '서윤 (28세, 회사원)', '제주는 자주 가지만 옷을 기념품으로 떠올리지 않아요. 품질을 가장 중요하게 봐요.', '"기념품"이 아니라 "평소 옷"으로 소개하고 품질 근거를 먼저 보여 줘요.']
+  ];
+  const GR = defs.map(([name, f, role, per, desc, todo]) => {
+    const rs = D.filter(f), b = rs.filter(r => r[K.q12a] !== undefined);
+    const sc = rs.filter(r => r[q12keys[0]] !== '' && r[q12keys[0]] != null);
+    return { name, role, per, desc, todo, n: rs.length,
+      jeju: rs.filter(r => r[K.q3] !== '0번').length,
+      hi: rs.filter(r => Number(r[K.q15]) >= 4).length,
+      u3: rs.filter(r => ['2만 원 미만','2만~3만 원'].includes(r[K.q19])).length,
+      o4: rs.filter(r => ['4만~5만 원','5만 원 이상'].includes(r[K.q19])).length,
+      score: sc.length ? q12keys.reduce((s,k) => s + avg(sc,k), 0) / q12keys.length : null };
+  });
+  window.__groups = GR.map(g => ({ name: g.name, n: g.n, jeju: g.jeju, hi: g.hi, u3: g.u3, o4: g.o4, score: g.score }));
+  const M = [['티셔츠에 3만 원 이하만 내겠음', 'u3'], ['지역 옷을 밖에서 입기 꺼려짐 (4~5점)', 'hi'], ['제주에 가 본 적 있음', 'jeju']];
+  const chart = `<div class="mini">${M.map(([t,k]) => `<div><h4>${t}</h4>${rateBars(GR.map(g => ({ label: `${g.name} (${g.n}명)`, n: g[k], base: g.n })))}</div>`).join('')}</div>`;
+  document.getElementById('secI').innerHTML =
+    `<div class="cards"><div class="card wide"><h3>세 그룹 한눈에 비교</h3><p class="n">막대: 0~100% · 같은 눈금</p>${chart}
+     <div class="an"><p>집·잠옷 그룹은 가격에 가장 민감하고(3만 원 이하 ${pct(GR[1].u3,GR[1].n)}%), 안 사는 그룹은 제주를 가장 많이 가 봤지만(${pct(GR[2].jeju,GR[2].n)}%) 지역 옷을 밖에서 입기 가장 꺼려요(${pct(GR[2].hi,GR[2].n)}%).</p><p>밖에서 입는 그룹은 산 옷 점수가 ${GR[0].score.toFixed(1)}점으로, 집·잠옷 그룹(${GR[1].score.toFixed(1)}점)보다 확실히 높아요.</p></div></div></div>
+     <div class="ins" style="margin-top:16px">${GR.map(g => `<div class="card"><div class="num">${g.name} · ${g.n}명</div><h3>${g.role}</h3><p class="why">${g.desc}</p>
+       <ul class="ev"><li><b>${pct(g.u3,g.n)}%</b><span>티셔츠에 3만 원 이하만 내겠음</span></li><li><b>${pct(g.hi,g.n)}%</b><span>지역 옷을 밖에서 입기 꺼려짐</span></li>${g.score!=null?`<li><b>${g.score.toFixed(1)}점</b><span>산 옷 점수 평균 (5점 만점)</span></li>`:''}</ul>
+       <p class="todo"><b>페르소나</b> · ${g.per}<br><b>해야 할 일</b> · ${g.todo}</p></div>`).join('')}</div>`;
 }
 
-// ---------- 그래프 ----------
-function hbar(items, base, hi = []) {
-  const max = Math.max(...items.map(i => i.n), 1);
-  return `<div class="hbar">${items.map(i => `
-    <div class="lab">${esc(i.label)}</div>
-    <div class="trk" role="img" aria-label="${esc(i.label)} ${i.n}명"><div class="fil${hi.includes(i.label) ? " hi" : ""}" style="width:${i.n / max * 100}%"></div></div>
-    <div class="val"><b>${i.n}명</b> ${pct(i.n, base)}%</div>`).join("")}</div>`;
+/* ── 문항별 집계표 (Excel 파일을 만들 때 같은 숫자를 쓰려고 꺼내 둠) ── */
+window.__tally = (() => {
+  const cnt = c => c.items.map(x => [String(x.label), x.n]);
+  const grp = g => g.top.map(([k,v]) => [k, v.n]);
+  const T = (no, name, title, c, form, note) => ({ no, name, title, base: c.base, rows: c.rows || cnt(c), form, note: note || '' });
+  const G = (no, name, title, g, note) => ({ no, name, title, base: g.base, rows: grp(g), form: 'bar', note: '주관식 답을 비슷한 뜻끼리 묶어 많은 순서로 셌어요. ' + (note || '') });
+  const wear = ['밖에 나갈 때','집에 있을 때','잘 때'];
+  return [
+    T(1,'1 나이','1. 나이',q1,'col'), T(2,'2 국내 여행','2. 최근 3년 국내 여행 횟수',q2,'col'), T(3,'3 제주 방문','3. 제주 방문 횟수',q3,'col'),
+    T(4,'4 먼저 보는 것','4. 옷을 고를 때 가장 먼저 보는 것',q4,'bar'),
+    Object.assign(T(5,'5 여행지 구매(복수)','5. 여행지에서 주로 사는 것 (복수 선택)',q5,'bar','한 사람이 여러 개를 골라서 비율의 합이 100%를 넘어요.'), { multi: true, respondents: q5.base }),
+    T(6,'6 여행이 떠오름','6. 여행이 가장 자주 떠오르는 것',q6,'bar'), T(7,'7 옷 구매 경험','7. 여행지에서 옷을 산 적이 있나요',q7c,'pie'),
+    G(8,'8 사지 않은 이유','8. 사지 않은 이유',q8,'7번 "아니오"인 사람만 답했어요.'), G(9,'9 최근 산 옷','9. 가장 최근에 산 여행지 옷 (산 곳별)',q9,'7번 "예"인 사람만 답했어요.'),
+    T(10,'10 입는 때','10. 그 옷을 지금 주로 언제 입나요',q10,'bar','7번 "예"인 사람만 답했어요.'), G(11,'11 그렇게 입는 이유','11. 그렇게 입게 된 이유',q11),
+    { no: 12, name: '12 옷 점수', title: '12. 그 옷에 대한 점수 (평균, 5점 만점)', base: rs12.length, form: 'score',
+      cols: ['전체'].concat(wear), colN: [rs12.length].concat(wear.map(w => rs12.filter(r => r[K.q10] === w).length)),
+      rows: q12lab.map((l,i) => [l, avg(rs12, q12keys[i])].concat(wear.map(w => avg(rs12.filter(r => r[K.q10] === w), q12keys[i])))),
+      note: '평균 점수예요. 입는 때별 점수는 사람이 적은 줄(잘 때 6명)은 흔들림이 커요.' },
+    T(13,'13 여행이 떠오르나','13. 입거나 볼 때 여행이 떠오르나요',q13,'bar'), T(14,'14 여행 이야기','14. 그 옷 덕분에 여행 이야기를 한 적이 있나요',q14,'pie'),
+    Object.assign(T(15,'15 밖에서 입기','15. 지역 이름·그림 옷을 밖에서 입는 것 (1 전혀 안 꺼려짐 ~ 5 매우 꺼려짐)',q15,'col'), { scale: true }),
+    G(15.5,'15 이유','15. 그렇게 고른 이유',q15r), G(16,'16 중요한 것(직접)','16. 밖에서도 입게 되려면 무엇이 중요할까요',q16),
+    T(17,'17 가장 중요한 것','17. 가장 중요한 것 하나',q17,'bar'), T(18,'18 표시 방식','18. 밖에서 입기 가장 편한 지역 표시 방식',q18,'bar'),
+    T(19,'19 티셔츠 값','19. 티셔츠 한 장에 낼 수 있는 값',q19,'col'), G(20,'20 더 하고 싶은 말','20. 더 하고 싶은 말',q20)
+  ];
+})();
+
+/* ── 마우스를 올리면 설명 ── */
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+});
 }
-function col(items, base, hi = []) {
-  const max = Math.max(...items.map(i => i.n), 1);
-  return `<div class="col">${items.map(i => `
-    <div class="c" role="img" aria-label="${esc(i.label)} ${i.n}명"><div class="v">${i.n}명<small>${pct(i.n, base)}%</small></div>
-    <div class="bar${hi.includes(i.label) ? " hi" : ""}" style="height:${i.n / max * 78}%"></div></div>`).join("")}</div>
-    <div class="col-labels">${items.map(i => `<div>${esc(i.label)}</div>`).join("")}</div>`;
-}
-const PIE = ["var(--bar)", "var(--hi)", "var(--bar2)", "var(--ok)", "#9aa3a8"];
-function donut(items, base, center) {
-  let a = 0; const r = 70, C = 2 * Math.PI * r;
-  const segs = items.map((i, k) => {
-    const len = i.n / base * C;
-    const s = `<circle r="${r}" cx="85" cy="85" fill="none" stroke="${PIE[k % PIE.length]}" stroke-width="26" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-a}" transform="rotate(-90 85 85)"/>`;
-    a += len; return s;
-  }).join("");
-  return `<div class="donut"><svg viewBox="0 0 170 170" role="img" aria-label="${esc(items.map(i => i.label + " " + i.n + "명").join(", "))}">${segs}
-    <text x="85" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${center[0]}</text>
-    <text x="85" y="104" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${center[1]}</text></svg>
-    <ul class="legend">${items.map((i, k) => `<li><i style="background:${PIE[k % PIE.length]}"></i>${esc(i.label)}<span class="n">${i.n}명 · ${pct(i.n, base)}%</span></li>`).join("")}</ul></div>`;
-}
-// 주관식: 비슷한 답끼리 묶어 많은 순서로
-function groups(list, themes) {
-  const out = themes.map(t => ({ name: t.name, items: new Map() }));
-  const other = { name: "그 밖의 답", items: new Map() };
-  for (const v of list) {
-    const k = themes.findIndex(t => t.match.some(m => v.includes(m)));
-    const g = k < 0 ? other : out[k];
-    g.items.set(v, (g.items.get(v) || 0) + 1);
-  }
-  const res = [...out, other].map(g => ({ ...g, n: [...g.items.values()].reduce((a, b) => a + b, 0) }))
-    .filter(g => g.n > 0).sort((a, b) => b.n - a.n);
-  const max = Math.max(...res.map(g => g.n));
-  return `<div class="groups">${res.map((g, i) => `<div class="grp">
-    <div class="grp-head"><span class="grp-rank">${i + 1}</span><span class="grp-name">${esc(g.name)}</span><span class="grp-n"><b>${g.n}명</b> <small>${pct(g.n, list.length)}%</small></span></div>
-    <div class="trk"><div class="fil" style="width:${g.n / max * 100}%"></div></div>
-    <ul class="quotes">${[...g.items].sort((a, b) => b[1] - a[1]).map(([t, n]) => `<li>${esc(t)}<span class="x">${n > 1 ? "×" + n : ""}</span></li>`).join("")}</ul>
-  </div>`).join("")}</div>`;
-}
-function mean(list) { const a = list.map(Number).filter(n => !isNaN(n)); return a.reduce((x, y) => x + y, 0) / (a.length || 1); }
-
-// ---------- 문항 ----------
-const bought = rows.filter(r => r["7. 여행지 옷 구매 경험"] === "예");
-const NB = bought.length;
-const outside = bought.filter(r => r["10. 지금 주로 입는 때"] === "밖에 나갈 때");
-const inside = bought.filter(r => r["10. 지금 주로 입는 때"] !== "밖에 나갈 때");
-
-function card(no, title, meta, chart, analysis, note) {
-  return `<article class="card" id="q${no}"><span class="qno">${no}번</span><h3>${esc(title)}</h3><p class="meta">${meta}</p>${chart}
-    <div class="analysis">${analysis.map(t => `<p>${t}</p>`).join("")}</div>${note ? `<p class="note">${note}</p>` : ""}</article>`;
-}
-const all = `전체 응답자 ${N}명`;
-const buyers = `여행지에서 옷을 산 ${NB}명`;
-
-const S = [];
-S.push(`<h2 id="a">A. 누가 답했나</h2><p class="sec-note">20대 후반~30대 초반, 여행을 자주 다니는 사람이 많이 답했어요.</p>`);
-S.push(card(1, "나이", all,
-  col(countBy(vals("1. 나이"), ["19세 이하", "20~24세", "25~29세", "30~34세", "35~39세", "40세 이상"]), N, ["25~29세", "30~34세"]),
-  ["25~29세(30%)와 30~34세(26%)가 응답자의 절반을 넘어요.",
-   "19세 이하와 40세 이상은 합쳐서 6명뿐이라, 이 나이대만 따로 떼어 결론을 내리기는 어려워요."]));
-S.push(card(2, "최근 3년 동안 국내 여행을 몇 번 갔나요?", all,
-  col(countBy(vals("2. 3년간 국내 여행"), ["0번", "1~2번", "3~5번", "6번 이상"]), N, ["6번 이상"]),
-  ["'6번 이상'이 36%로 가장 많고, 3번 이상 다닌 사람이 66%예요.",
-   "여행을 자주 다니는 사람이 많아서, 여행지에서 물건을 사 본 경험도 넉넉히 들을 수 있었어요."]));
-S.push(card(3, "제주에 몇 번 가 봤나요?", all,
-  col(countBy(vals("3. 제주 방문"), ["0번", "1번", "2~3번", "4번 이상", "제주에 산다"]), N, ["2~3번"]),
-  ["'2~3번'이 38%로 가장 많아요. 제주에 가 본 적 없는 사람은 11명(22%)이에요.",
-   "제주에 사는 사람은 2명이라, 제주 사람의 생각은 이 설문으로 알기 어려워요."]));
-S.push(card(4, "옷을 고를 때 가장 먼저 보는 것은요?", all,
-  hbar(countBy(vals("4. 옷 고를 때 먼저 보는 것")), N, ["디자인"]),
-  ["평소 옷을 고를 때는 '디자인'(38%)과 '가격'(24%)을 먼저 봐요.",
-   "'옷감 품질'은 5명(10%)으로 가장 적었는데, 17번에서 '여행지 옷을 밖에서 입으려면'을 물으면 옷감 품질이 1위로 올라와요."]));
-
-S.push(`<h2 id="b">B. 여행과 기념품</h2><p class="sec-note">여행지에서는 주로 먹을거리를 사고, 여행은 사진으로 떠올려요.</p>`);
-const q5 = vals("5. 여행지에서 사는 것(복수)").flatMap(v => v.split(",").map(s => s.trim()));
-S.push(card(5, "여행지에서 주로 무엇을 사나요? (여러 개 선택)", `${all} · 고른 답 ${q5.length}개`,
-  hbar(countBy(q5), N, ["옷"]),
-  ["50명 중 44명(88%)이 먹을거리를 골랐어요. 옷은 12명(24%)으로 네 번째예요.",
-   "여행 기념품으로 옷을 떠올리는 사람은 아직 많지 않다는 뜻이에요."],
-  `'기타'에 적은 내용: ${countBy(vals("5. 기타 내용")).map(i => `${esc(i.label)} ${i.n}명`).join(", ")}`));
-S.push(card(6, "여행이 끝난 뒤, 무엇을 볼 때 그 여행이 가장 자주 떠오르나요?", all,
-  hbar(countBy(vals("6. 여행이 떠오르는 것")), N, ["사 온 물건"]),
-  ["'사진'이 40%로 압도적이에요. '사 온 물건'은 7명(14%)으로 음식, 함께 간 사람과의 대화와 같아요.",
-   "물건이 여행을 떠올리게 하려면, 자주 눈에 띄고 손이 가는 물건이어야 할 것 같아요."]));
-
-S.push(`<h2 id="c">C. 여행지에서 산 옷</h2><p class="sec-note">7번에 '예'라고 답한 ${NB}명은 9~14번, '아니오'라고 답한 ${N - NB}명은 8번에 답했어요.</p>`);
-const q7 = countBy(vals("7. 여행지 옷 구매 경험"), ["예", "아니오"]);
-S.push(card(7, "여행지(국내외 모두)에서 옷을 산 적이 있나요?", all,
-  donut(q7.map(i => ({ ...i, label: i.label === "예" ? "산 적 있다" : "산 적 없다" })), N, [`${pct(q7[0].n, N)}%`, "산 적 있다"]),
-  [`${N}명 중 ${q7[0].n}명(${pct(q7[0].n, N)}%)이 여행지에서 옷을 사 본 적이 있어요.`,
-   "5번에서 '옷'을 고른 사람(24%)보다 훨씬 많아요. '주로' 사지는 않아도 한 번쯤은 사 본다는 뜻이에요."]));
-S.push(card(8, "(안 산 사람) 사지 않은 이유", `옷을 산 적 없는 ${N - NB}명 · 직접 쓴 답을 비슷한 것끼리 묶음`,
-  groups(vals("8. 사지 않은 이유"), [
-    { name: "옷을 기념품으로 떠올리지 않음", match: ["기념품으로 생각", "관심이 없", "먹을거리 사는"] },
-    { name: "살 만한·입을 만한 옷이 없음", match: ["안 입을 것", "살 만한 옷", "품질이 별로"] },
-    { name: "여행 중엔 옷 쇼핑을 안 함", match: ["평소에 사는 곳", "쇼핑을 잘 안"] },
-    { name: "짐이 늘어나서", match: ["짐이"] },
-  ]),
-  ["가장 많은 이유는 옷을 아예 기념품 후보로 생각하지 않는 것이었어요(16명 중 7명).",
-   "'사도 안 입을 것 같다', '살 만한 옷이 없었다'처럼 옷 자체가 마음에 들지 않는다는 답도 4명 있어요."]));
-
-const q9 = vals("9. 최근 산 여행지 옷", bought);
-const place = v => v.startsWith("제주") ? "제주" : /다낭|오사카|도쿄|방콕|하와이/.test(v) ? "해외" : "제주 밖 국내";
-const kind = v => /바지/.test(v) ? "바지" : /맨투맨|후드/.test(v) ? "맨투맨·후드티" : /한복/.test(v) ? "생활한복" : /티셔츠|반팔 티/.test(v) ? "반팔 티셔츠" : /셔츠/.test(v) ? "셔츠" : "그 밖의 옷";
-S.push(card(9, "가장 최근에 산 여행지 옷은 어디서 산 어떤 옷이었나요?", `${buyers} · 직접 쓴 답을 산 곳과 옷 종류로 묶음`,
-  `<div class="two"><div><p class="sub">산 곳</p>${donut(countBy(q9.map(place)), q9.length, [q9.length + "벌", "최근 산 옷"])}</div>
-   <div><p class="sub">옷 종류</p>${hbar(countBy(q9.map(kind)), q9.length, ["반팔 티셔츠"])}</div></div>
-   <details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px">직접 쓴 답 모두 보기</summary>${groups(q9, [
-     { name: "제주", match: ["제주"] }, { name: "해외", match: ["다낭", "오사카", "도쿄", "방콕", "하와이"] },
-     { name: "제주 밖 국내", match: ["여수", "부산", "전주", "강릉", "경주"] }])}</details>`,
-  ["제주에서 산 옷이 14벌(41%)로 가장 많고, 해외 12벌, 제주 밖 국내 8벌이에요.",
-   "종류는 반팔 티셔츠가 절반(17벌)이에요. 공항·시장 기념품 가게에서 산 티셔츠가 많아요."]));
-
-S.push(card(10, "그 옷은 지금 주로 언제 입나요?", buyers,
-  hbar(countBy(vals("10. 지금 주로 입는 때", bought), ["밖에 나갈 때", "집에 있을 때", "잘 때", "운동하거나 일할 때", "거의 입지 않음", "지금은 갖고 있지 않음", "기타"]), NB, ["밖에 나갈 때"]),
-  [`밖에 입고 나가는 사람은 ${outside.length}명(${pct(outside.length, NB)}%)뿐이에요. 나머지 ${inside.length}명(${pct(inside.length, NB)}%)은 집·잠옷·운동복으로 입거나 입지 않아요.`,
-   "여행지 옷 3벌 중 2벌은 '밖에서 입는 옷'이 되지 못한 셈이에요."],
-  `'기타'에 적은 내용: ${vals("10. 기타 내용").map(esc).join(", ")}`));
-S.push(card(11, "그렇게 입게 된 이유", `${buyers} · 직접 쓴 답을 비슷한 것끼리 묶음`,
-  groups(vals("11. 그렇게 입게 된 이유", bought), [
-    { name: "평소 옷과 어울리고 기념품 티가 안 나서 (밖에서 입음)", match: ["평소 입는 옷", "기념품 느낌이 없", "지명이 작게"] },
-    { name: "관광지 티·큰 글자·튀는 색 때문에 밖에선 안 입음", match: ["색이 튀어", "글자가 너무", "관광지에서 산 티"] },
-    { name: "편해서 집옷·잠옷·운동복이 됨", match: ["막 입어도", "잠옷", "잘 때 좋아", "집에서만", "운동할 때"] },
-    { name: "빨고 나니 늘어나서 집에서 입음", match: ["늘어나서"] },
-    { name: "막상 입을 일이 없거나 남에게 줌", match: ["입을 일이 없", "막상 집에 오니", "동생 줬"] },
-    { name: "여행이 생각나서 일부러 입음", match: ["여행 생각나서", "여행 갈 때만"] },
-  ]),
-  ["밖에서 입는 이유는 대부분 '평소 옷과 어울리고 기념품 티가 안 나서'였어요(10명).",
-   "밖에서 안 입는 이유는 '관광지 티·큰 글자·튀는 색'(8명)과 '편해서 집옷이 됨'(8명)이 비슷하게 많고, 빨고 나니 늘어났다는 품질 문제도 3명 있어요."]));
-
-const items12 = ["12-1. 디자인 마음에 듦", "12-2. 옷감 품질 좋음", "12-3. 몸에 잘 맞음", "12-4. 내 옷과 어울림", "12-5. 밖에서 마음 편함"];
-const cmp = items12.map(c => ({ label: c.replace(/^12-\d\. /, ""), a: mean(vals(c, outside)), b: mean(vals(c, inside)), all: mean(vals(c, bought)) }));
-S.push(card(12, "그 옷에 대해 점수를 매겨 주세요 (1점 매우 그렇지 않다 ~ 5점 매우 그렇다)", `${buyers} · 평균 점수를 '밖에서 입는 사람'과 '그렇지 않은 사람'으로 나눠 비교`,
-  `<div class="keys"><span><i style="background:var(--hi)"></i>밖에서 입는 사람 (${outside.length}명)</span><span><i style="background:var(--bar2)"></i>집·잠옷 등으로 입거나 안 입는 사람 (${inside.length}명)</span></div>
-   <div class="cmp">${cmp.map(c => `<div class="lab">${esc(c.label)}<br><small style="color:var(--ink2)">전체 ${c.all.toFixed(1)}점</small></div>
-     <div class="row"><div class="trk"><div class="fil" style="width:${c.a / 5 * 100}%;background:var(--hi)"></div></div><span class="v">${c.a.toFixed(1)}</span></div>
-     <div class="row"><div class="trk"><div class="fil" style="width:${c.b / 5 * 100}%;background:var(--bar2)"></div></div><span class="v">${c.b.toFixed(1)}</span></div>
-     <div class="gap"></div>`).join("")}</div>`,
-  ["두 집단의 차이가 가장 큰 것은 '디자인이 마음에 든다'예요. 밖에서 입는 사람은 4.5점, 그렇지 않은 사람은 2.3점으로 2점 넘게 차이 나요.",
-   "'평소 내 옷과 어울린다'도 4.6점 대 2.9점으로 차이가 커요. 밖에서 입게 만드는 열쇠는 평소 옷과 어울리는 디자인이에요.",
-   "다만 밖에서 입는 사람이 11명뿐이라 숫자가 조금만 바뀌어도 평균이 크게 흔들릴 수 있어요."]));
-S.push(card(13, "그 옷을 입거나 볼 때 그 여행이 떠오르나요?", buyers,
-  hbar(countBy(vals("13. 입을 때 여행 떠오름", bought), ["자주", "가끔", "거의 안 떠오른다", "전혀 안 떠오른다", "모르겠다"]), NB, ["가끔"]),
-  ["'가끔' 떠오른다는 사람이 20명(59%)으로 가장 많고, '자주'는 2명(6%)뿐이에요.",
-   "옷이 여행을 떠올리게 하는 힘은 있지만 강하지는 않아요. 6번에서 '사 온 물건'이 14%에 그친 것과도 이어져요."]));
-const q14 = countBy(vals("14. 옷 덕분에 여행 이야기", bought), ["있다", "없다", "기억나지 않는다"]);
-S.push(card(14, "그 옷 덕분에 다른 사람과 여행 이야기를 한 적이 있나요?", buyers,
-  donut(q14, NB, [`${pct(q14[0].n, NB)}%`, "이야기한 적 있다"]),
-  ["15명(44%)이 그 옷 덕분에 여행 이야기를 해 본 적이 있어요. '없다'(14명)와 거의 같아요.",
-   "옷을 밖에서 입어야 남이 보고 말을 걸 수 있으니, 밖에서 입는 비율을 높이는 것이 먼저예요."]));
-
-S.push(`<h2 id="d">D. 밖에서 입으려면</h2><p class="sec-note">15~20번은 옷을 산 적이 없는 사람까지 50명 모두 답했어요.</p>`);
-const q15 = vals("15. 밖에서 입기 꺼려짐(1~5)");
-const q15c = countBy(q15, ["1", "2", "3", "4", "5"]).map(i => ({ ...i, label: i.label + "점" }));
-S.push(card(15, "지역 이름이나 그림이 들어간 옷을 밖에서 입는 것은 어떤가요? (1점 전혀 꺼려지지 않는다 ~ 5점 매우 꺼려진다)", `${all} · 평균 ${mean(q15).toFixed(1)}점`,
-  col(q15c, N, ["4점", "5점"]) +
-  `<p class="sub" style="margin-top:18px">그렇게 답한 이유 (직접 쓴 ${vals("15. 이유").length}명, 비슷한 것끼리 묶음)</p>` +
-  groups(vals("15. 이유"), [
-    { name: "관광객·관광지 티가 나서 꺼려짐", match: ["관광객 티", "관광지 느낌", "기념품 옷은", "회사에"] },
-    { name: "디자인에 따라 다름", match: ["디자인에 따라", "반반"] },
-    { name: "글자가 크면 부담됨", match: ["글자"] },
-    { name: "예쁘면 괜찮음·오히려 좋음", match: ["예쁘면", "여행 좋아하는 티"] },
-  ]),
-  ["평균 3.2점으로 조금 꺼려지는 쪽이에요. 4~5점(꺼려진다)이 24명(48%), 1~2점(꺼려지지 않는다)이 15명(30%)이에요.",
-   "가장 많은 이유는 '관광객 티가 나서'(14명)였고, '디자인에 따라 다르다'는 답도 10명이에요. 지역 표시 자체보다 드러나는 방식이 문제라는 뜻이에요.",
-   "옷을 산 사람(3.2점)과 안 산 사람(3.3점)의 평균은 거의 같아요."]));
-S.push(card(16, "여행지에서 산 옷을 밖에서도 입게 되려면 무엇이 가장 중요할까요?", `${all} · 직접 쓴 답을 비슷한 것끼리 묶음`,
-  groups(vals("16. 밖에서 입으려면 중요한 것(직접)"), [
-    { name: "빨아도 변하지 않는 옷감 품질", match: ["빨아도", "두께감", "옷감"] },
-    { name: "부담 없는 가격", match: ["가격", "비싸지 않은"] },
-    { name: "기념품·관광지 티가 안 나는 디자인", match: ["기념품 같지 않은", "관광지 티가 안", "아는 사람만", "지명이 안"] },
-    { name: "지역이 확실히 드러나는 것", match: ["어디 갔다 왔는지", "그 지역만의", "지역 느낌이 확"] },
-    { name: "예쁘고 내 스타일에 맞는 디자인", match: ["촌스럽지 않은", "내 스타일"] },
-    { name: "몸에 맞는 핏과 사이즈", match: ["핏", "사이즈"] },
-    { name: "의미가 있거나 함께 입을 수 있는 옷", match: ["의미가", "맞춰 입을"] },
-  ]),
-  ["가장 많이 나온 것은 '빨아도 변하지 않는 옷감 품질'(12명)과 '부담 없는 가격'(10명)이에요.",
-   "디자인에서는 '기념품 티가 안 나게'(9명)와 '지역이 확실히 드러나게'(6명)가 서로 반대 방향이라, 사람마다 원하는 것이 갈려요."]));
-S.push(card(17, "위 질문과 이어서, 가장 중요한 것 하나를 골라 주세요.", all,
-  hbar(countBy(vals("17. 가장 중요한 것 하나")), N, ["옷감 품질"]),
-  ["'옷감 품질'(24%), '가격'(20%), '디자인'(18%) 순이에요. 16번에 직접 쓴 답과 순서가 같아요.",
-   "'지역이 잘 드러나는 것'(6명)과 '드러나지 않는 것'(5명)은 거의 같아서, 지역 표시는 한쪽으로 정하기보다 고를 수 있게 하는 편이 나아 보여요."],
-  `'기타'에 적은 내용: ${vals("17. 기타 내용").map(esc).join(", ")}`));
-S.push(card(18, "여행지 옷에 지역을 나타내는 방식 중, 밖에서 입기 가장 편한 것은요?", all,
-  hbar(countBy(vals("18. 편한 지역 표시 방식")), N, ["그 지역을 그린 그림", "무늬로만 은근하게"]),
-  ["'그 지역을 그린 그림'(36%)과 '무늬로만 은근하게'(34%)를 합치면 70%예요.",
-   "'지명 글자'는 6명(12%)뿐이에요. 15번에서 '글자가 크면 민망하다'는 답과 같은 방향이에요."]));
-S.push(card(19, "여행지에서 반팔 티셔츠 한 장에 얼마까지 낼 수 있나요?", all,
-  col(countBy(vals("19. 티셔츠에 낼 수 있는 값"), ["2만 원 미만", "2만~3만 원", "3만~4만 원", "4만~5만 원", "5만 원 이상", "모르겠다"]), N, ["2만~3만 원"]),
-  ["'2만~3만 원'이 18명(36%)으로 가장 많고, 3만 원 미만이 27명(54%)으로 절반을 넘어요.",
-   "4만 원 이상 낼 수 있다는 사람은 8명(16%)이에요. 품질을 원하면서도 가격 부담은 크게 느껴요."]));
-S.push(card(20, "여행지에서 산 옷에 대해 더 하고 싶은 말", `직접 쓴 ${vals("20. 더 하고 싶은 말").length}명 · 비슷한 것끼리 묶음`,
-  groups(vals("20. 더 하고 싶은 말"), [
-    { name: "더 예쁜 옷, 지역 디자이너 옷이 많아졌으면", match: ["지역 디자이너", "예쁜 걸"] },
-    { name: "공항 옷은 너무 비쌈", match: ["비싸"] },
-    { name: "온라인으로도 사고 싶음", match: ["온라인"] },
-  ]),
-  ["9명 중 5명이 '더 예쁜 옷', '지역 디자이너 옷'을 바랐어요.",
-   "공항 옷이 비싸다는 답(2명)과 온라인으로도 사고 싶다는 답(2명)도 있어요."]));
-
-S.push(`<h2 id="e">정리</h2><div class="conclusion"><b>이 결과에서 기획서로 가져갈 질문 (가상 응답 기준)</b><ol>
-  <li><b>밖에서 입는 옷이 되려면 디자인이 먼저예요.</b> 밖에서 입는 사람은 '디자인이 마음에 든다'에 4.5점, 그렇지 않은 사람은 2.3점을 줬어요. 평소 옷과 어울리는 디자인을 어떻게 만들까요?</li>
-  <li><b>지역은 글자보다 그림·무늬로.</b> 70%가 그림이나 은근한 무늬를 편하게 느끼고, 지명 글자는 12%뿐이에요.</li>
-  <li><b>사게 만드는 조건은 옷감 품질과 가격.</b> 가장 중요한 것 1·2위가 품질(24%)과 가격(20%)이지만, 절반 이상은 3만 원 미만을 생각해요. 품질과 가격을 함께 맞출 방법이 필요해요.</li>
-  <li><b>실제 응답으로 다시 확인하기.</b> 이 리포트는 가상 응답 50건이에요. 실제 응답을 모은 뒤 같은 방법으로 다시 봐야 해요.</li>
-</ol></div>`);
-
-document.getElementById("main").innerHTML = S.join("");
-document.getElementById("kpis").innerHTML = [
-  [N + "명", "응답자 (가상)"],
-  [`${NB}명 · ${pct(NB, N)}%`, "여행지에서 옷을 산 적 있음"],
-  [`${pct(outside.length, NB)}%`, "그 옷을 밖에 입고 나감"],
-  [`${mean(q15).toFixed(1)} / 5`, "지역 옷을 밖에서 입기 꺼려지는 정도"],
-].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
 </script>
 </body>
 </html>
