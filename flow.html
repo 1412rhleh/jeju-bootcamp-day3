@@ -7,7 +7,7 @@
 <style>
 :root{
   --page:#f1f4ef; --ink:#1d2320; --ink2:#5f6a64; --line:#cfd8d1; --card:#fff;
-  --green:#2f6b4f; --green2:#e3efe8; --night:#2c3e66; --sky:#2b7bb9; --sky2:#e3f0fa; --amber:#c9781c; --amber2:#fdf0de;
+  --green:#2f6b4f; --green2:#e3efe8; --night:#2c3e66; --night2:#e8ecf6; --sky:#2b7bb9; --sky2:#e3f0fa; --amber:#c9781c; --amber2:#fdf0de;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
@@ -33,39 +33,42 @@ h1{font-size:27px;margin:0 0 4px}
 .why p{margin:3px 0;font-size:13.5px}
 .why p::before{content:"▸ ";color:var(--amber)}
 
-/* ── 구성 A: 여정 지도 + 나무 ── */
-.journey{position:relative;height:120px;background:linear-gradient(90deg,#26355a 0%,#3d5487 30%,#9fb6d6 52%,#f3d9a6 70%,#e9f2e3 100%)}
-.journey svg{position:absolute;inset:0;width:100%;height:100%}
-.stations{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr}
-.station{display:flex;flex-direction:column;align-items:center;padding-top:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);text-align:center}
-.station .t{font-size:12px;opacity:.9}
-.station .b{font-size:15px;font-weight:800}
-.station:nth-child(3){color:#1d2320;text-shadow:none}
-.root{display:flex;justify-content:center;margin:-22px 0 0;position:relative;z-index:2}
-.root div{background:var(--ink);color:#fff;border-radius:12px;padding:7px 18px;font-weight:800;font-size:15px;text-align:center}
-.root small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
-.branches{height:24px}
-.branches svg{width:100%;height:100%;display:block}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px 16px}
-.tab{border-radius:12px;padding:8px 10px;color:#fff;margin-bottom:6px}
-.tab b{font-size:14.5px;display:block}
-.tab small{font-size:11.5px;opacity:.9}
-.tab.t1{background:var(--night)}.tab.t2{background:var(--green)}.tab.t3{background:#6b7570}
-.who{font-size:11.5px;color:var(--ink2);margin:0 0 6px 2px;line-height:1.4}
-.tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{margin-left:8px;padding-left:10px;border-left:2px solid var(--line)}
-.tree li{position:relative;margin:5px 0}
-.tree ul > li::before{content:"";position:absolute;left:-10px;top:14px;width:8px;border-top:2px solid var(--line)}
-.tree ul > li.opt::before{border-top-style:dashed}
-.node{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:9px;padding:3px 8px;font-size:12.5px;line-height:1.35;max-width:100%}
-.node.main{font-weight:700}
-.node small{display:block;color:var(--ink2);font-size:11px;font-weight:400}
-li.opt > .node{border-style:dashed;border-color:#8a948e;color:#4d5651;background:transparent}
-.jump{display:inline-block;font-size:11px;font-weight:700;color:var(--green);margin-left:3px}
+/* ── 구성 A: 질문 선택형 ── */
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 18px 0;font-size:12.5px;color:var(--ink2)}
+.quick button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer}
+.quick button:hover{border-color:var(--ink)}
+.stage{margin:12px 18px 0;border-radius:14px;padding:10px 12px 12px}
+.stage.s1{background:var(--night2)}
+.stage.s2{background:var(--green2)}
+.stage-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}
+.stage-h b{font-size:15px}
+.stage-h span{font-size:12px;color:var(--ink2)}
+.q{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:start;margin:0 0 4px}
+.qn{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.qt{font-weight:700;font-size:14px;padding-top:2px}
+.opts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.opt{font:inherit;font-size:13px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;color:var(--ink);text-align:left;line-height:1.3}
+.opt small{display:block;font-size:11px;color:var(--ink2)}
+.opt:hover{border-color:#8a948e}
+.opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.opt.on small{color:#d5dbd7}
+.down{text-align:center;color:var(--ink2);font-size:18px;line-height:1;margin:2px 0}
+.result{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;margin-top:4px}
+.result .rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.result .rh b{font-size:15px}
+.result .who{font-size:12px;color:#fff;background:var(--green);border-radius:999px;padding:1px 9px}
+.result ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.result li{margin:2px 0}
+.result li.opt-line{list-style:none;margin-left:-18px;border:1.5px dashed #8a948e;border-radius:8px;padding:2px 8px;color:#4d5651;display:inline-block}
+.reco{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.reco span{font-size:12.5px;background:var(--green2);border-radius:8px;padding:2px 8px}
+.reco span.warn{background:var(--amber2)}
+.ex{font-size:11px;color:var(--ink2);margin-top:4px}
+.saved{margin:12px 18px 16px;font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
 
-/* ── 구성 B: 분화구 마인드맵 ── */
-.mind{padding:6px 8px 4px}
-.mind svg{width:100%;height:auto;display:block}
+/* ── 구성 B: 오름 모양 ── */
+.oreum{padding:6px 8px 0}
+.oreum svg{width:100%;height:auto;display:block}
 
 /* 비교 */
 h2.sec{font-size:21px;margin:34px 0 10px}
@@ -84,7 +87,7 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:16px}
 <body>
 <div class="wrap">
   <h1>오름 도우미 앱 — 메뉴 구조도 두 가지</h1>
-  <p class="lead">docs/기능목록.md의 '꼭 필요' 기능 3개를 두 가지 방식으로 묶어 봤어요. 왼쪽은 <b>쓰는 순간별 탭</b>, 오른쪽은 <b>지도 중심</b> 구성이에요.</p>
+  <p class="lead">docs/기능목록.md의 '꼭 필요' 기능 3개를 두 가지 방식으로 묶었어요. 왼쪽은 <b>질문에 답하며 따라가는 선택형</b>, 오른쪽은 <b>오름 모양의 지도 중심</b> 구성이에요.</p>
   <div class="legend">
     <span><i class="sw"></i>꼭 필요 기능 (첫 버전)</span>
     <span><i class="sw dash"></i>있으면 좋음 (다음 버전 자리)</span>
@@ -95,260 +98,252 @@ footer{color:var(--ink2);font-size:12.5px;margin-top:16px}
 
   <div class="pair">
     <!-- ───────── 구성 A ───────── -->
-    <article class="plan">
-      <div class="plan-head"><span class="k" style="background:var(--night)">구성 A</span><h2>쓰는 순간별 탭</h2>
-        <p>그림: 숙소에서 오름 입구까지 가는 <b>여정 지도</b> 위에 탭마다 메뉴를 나무처럼 펼침</p></div>
-      <div class="journey">
-        <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-          <circle cx="60" cy="26" r="11" fill="#f4e7b5" opacity=".9"/>
-          <circle cx="150" cy="20" r="1.6" fill="#fff"/><circle cx="230" cy="40" r="1.3" fill="#fff"/>
-          <path d="M740 120 C800 55 860 42 905 46 C950 52 975 90 1000 120 Z" fill="#9cc188"/>
-          <path d="M40 106 C250 90 420 112 600 94 S860 88 905 52" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".85"/>
-          <circle cx="905" cy="50" r="6" fill="#c9781c" stroke="#fff" stroke-width="2"/>
-        </svg>
-        <div class="stations">
-          <div class="station"><span class="t">🛏 전날 밤, 숙소</span><span class="b">무엇을 오를까</span></div>
-          <div class="station"><span class="t">🚗 출발 직전·이동 중</span><span class="b">어떻게 갈까</span></div>
-          <div class="station"><span class="t">⛰ 다음 날 아침</span><span class="b">다시 볼 것</span></div>
-        </div>
+    <article class="plan" id="planA">
+      <div class="plan-head"><span class="k" style="background:var(--night)">구성 A</span><h2>질문 선택형 · 고르면 길이 나와요</h2>
+        <p>그림: 성격 유형 검사처럼 <b>질문 → 선택 → 결과</b>로 이어지는 흐름. 선택지를 눌러 보세요.</p></div>
+
+      <div class="quick">페르소나로 해 보기:
+        <button data-pick="parents,walk,car">B 이준호</button>
+        <button data-pick="couple,sun,car">E 한소율</button>
+        <button data-pick="kids,walk,car">A 박지은</button>
+        <button data-pick="alone,walk,bus">D 최하은</button>
+        <button data-pick="alone,hike,car">C 정민호</button>
       </div>
-      <div class="root"><div>오름 도우미<small>하단 탭 3개</small></div></div>
-      <div class="branches"><svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0 L500 8 M170 24 L170 8 L830 8 L830 24 M500 8 L500 24" stroke="#cfd8d1" stroke-width="3" fill="none"/></svg></div>
-      <div class="cols">
-        <section>
-          <div class="tab t1"><b>🏠 내일 계획</b><small>첫 화면 · 고르고 비교</small></div>
-          <div class="who">B 8/12 · E 5/12가 전날 밤 숙소에서 열어요</div>
-          <ul class="tree">
-            <li><span class="node main">동행 고르기<small>부모님과 · 아이와 · 친구·연인 · 혼자</small></span><span class="tag f3">3</span></li>
-            <li><span class="node main">내일 오름 목록<small>카드마다 날씨·일출·난이도</small></span>
-              <ul>
-                <li><span class="node">쉬운 순<small>B 기본값</small></span><span class="tag f3">3</span></li>
-                <li><span class="node">일출 좋은 순<small>E 기본값</small></span><span class="tag f2">2</span></li>
-              </ul>
-            </li>
-            <li><span class="node main">오름 상세</span>
-              <ul>
-                <li><span class="node main">정상 날씨·일출</span><span class="tag f2">2</span>
-                  <ul>
-                    <li><span class="node">시간대별 시야·바람</span></li>
-                    <li><span class="node">출발 시각 계산</span></li>
-                    <li><span class="node">새벽 재확인 알림</span></li>
-                  </ul>
-                </li>
-                <li><span class="node main">난이도</span><span class="tag f3">3</span>
-                  <ul>
-                    <li><span class="node">시간·계단·가파른 곳</span></li>
-                    <li><span class="node">동행 맞춤 대안</span></li>
-                  </ul>
-                </li>
-                <li><span class="node main">입구로 길 안내</span><span class="tag f1">1</span><span class="jump">→ 길 찾기</span></li>
-                <li class="opt"><span class="node">사진 명당<small>E 8/12</small></span></li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-        <section>
-          <div class="tab t2"><b>🗺 길 찾기</b><small>정확한 입구까지</small></div>
-          <div class="who">불편 1위 '입구·주차장' 11/50 · 이동 중 16/50</div>
-          <ul class="tree">
-            <li><span class="node main">입구·주차장 지도</span><span class="tag f1">1</span>
-              <ul>
-                <li><span class="node">추천 입구<small>잘못된 입구 경고</small></span></li>
-                <li><span class="node">주차장→입구 걷는 길</span><span class="tag f3">3</span></li>
-                <li><span class="node">입구 사진</span></li>
-                <li><span class="node">지도 앱으로 길 안내</span></li>
-              </ul>
-            </li>
-            <li class="opt"><span class="node">화장실·쉼터<small>B 4/12</small></span></li>
-            <li class="opt"><span class="node">버스 정류장·막차<small>D 6/8</small></span></li>
-          </ul>
-        </section>
-        <section>
-          <div class="tab t3"><b>⭐ 저장</b><small>고른 오름 · 알림</small></div>
-          <div class="who">전날 밤 고른 오름을 아침에 바로 열기</div>
-          <ul class="tree">
-            <li><span class="node main">저장한 오름</span>
-              <ul><li><span class="node">→ 오름 상세로</span></li></ul>
-            </li>
-            <li><span class="node main">켜 둔 알림</span><span class="tag f2">2</span>
-              <ul><li><span class="node">새벽 날씨 재확인</span></li></ul>
-            </li>
-          </ul>
-        </section>
+
+      <div class="stage s1">
+        <div class="stage-h"><b>🏠 내일 계획 탭</b><span>🛏 전날 밤, 숙소에서</span></div>
+        <div class="q"><span class="qn">1</span><span class="qt">내일 누구와 오르나요?</span>
+          <div class="opts" data-q="with">
+            <button class="opt" data-v="parents">부모님과<small>무릎·경사 걱정</small></button>
+            <button class="opt" data-v="kids">아이와<small>계단·화장실 걱정</small></button>
+            <button class="opt" data-v="couple">친구·연인과</button>
+            <button class="opt" data-v="alone">혼자</button>
+          </div></div>
+        <div class="q"><span class="qn">2</span><span class="qt">오름에서 무엇을 하고 싶나요?</span>
+          <div class="opts" data-q="goal">
+            <button class="opt" data-v="sun">일출·일몰 보기</button>
+            <button class="opt" data-v="walk">풍경 보며 산책</button>
+            <button class="opt" data-v="hike">땀 나게 걷기</button>
+          </div></div>
+        <div class="down">↓</div>
+        <div class="result" id="r1"></div>
       </div>
+
+      <div class="down" style="margin-top:8px">↓ 오름을 고르면</div>
+
+      <div class="stage s2">
+        <div class="stage-h"><b>🗺 길 찾기 탭</b><span>🚗 출발 직전 · 이동 중</span></div>
+        <div class="q"><span class="qn">3</span><span class="qt">무엇을 타고 가나요?</span>
+          <div class="opts" data-q="move">
+            <button class="opt" data-v="car">렌터카</button>
+            <button class="opt" data-v="bus">버스</button>
+            <button class="opt" data-v="taxi">택시</button>
+          </div></div>
+        <div class="down">↓</div>
+        <div class="result" id="r2"></div>
+      </div>
+
+      <div class="saved">⭐ <b>저장 탭</b> — 고른 오름과 켜 둔 새벽 날씨 알림을 모아 두고, 다음 날 아침 바로 다시 열어요. <span class="tag f2">기능 2</span></div>
       <div class="why">
         <h3>왜 이렇게 구성했나</h3>
-        <p>B·E가 가장 많이 앱을 여는 '전날 밤 숙소'(18/50)를 첫 탭으로, 그다음 많은 '이동 중'(16/50)을 둘째 탭으로 두어 <b>탭 순서 = 여행 순서</b>가 되게 했어요.</p>
-        <p>B(쉬운 곳)와 E(일출)는 보는 기준이 달라도 둘 다 '여러 곳을 비교해 고르는' 사람이라, 목록 하나에 동행과 정렬만 바꾸게 했어요.</p>
+        <p>B·E는 보는 기준이 달라요(B: 부모님과 오르기 쉬운가 / E: 일출이 보이는가). 그래서 처음에 <b>"누구와, 무엇을"</b> 두 가지만 물어 그 사람에게 맞는 정렬과 정보 순서를 바로 보여 줘요.</p>
+        <p>길 찾기는 <b>교통수단</b>에 따라 출발점(주차장·정류장·택시 내릴 곳)이 달라서 한 번 더 물어요. 버스로 다니는 D 그룹(불편 1위 '버스 시간' 5/8)도 같은 흐름에 들어와요.</p>
       </div>
     </article>
 
     <!-- ───────── 구성 B ───────── -->
     <article class="plan">
       <div class="plan-head"><span class="k" style="background:var(--green)">구성 B</span><h2>지도 중심 · 오름 한 곳에 모두</h2>
-        <p>그림: <b>오름 분화구</b>를 가운데 두고 기능이 사방으로 뻗어 나가는 방사형(마인드맵)</p></div>
-      <div class="mind">
-        <svg viewBox="0 0 640 640" role="img" aria-label="지도 중심 메뉴 구성 마인드맵">
+        <p>그림: <b>오름 단면</b>. 정보가 있는 자리에 그대로 놓았어요 — 정상에는 정상 날씨, 탐방로에는 난이도, 기슭에는 입구.</p></div>
+      <div class="oreum">
+        <svg viewBox="0 0 640 600" role="img" aria-label="오름 모양 메뉴 구성: 기슭 입구·주차장, 탐방로 난이도, 정상 날씨·일출, 땅은 지도 첫 화면">
           <defs>
-            <radialGradient id="crater" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#7fae68"/><stop offset="60%" stop-color="#a8cc93"/><stop offset="100%" stop-color="#d7e8cb"/>
-            </radialGradient>
+            <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efdf"/><stop offset="1" stop-color="#fbfcfa"/></linearGradient>
+            <clipPath id="hill"><path d="M0 520 C70 505 110 330 165 190 C190 128 240 108 282 118 Q320 146 358 118 C400 108 450 128 475 190 C530 330 570 505 640 520 Z"/></clipPath>
           </defs>
-          <rect width="640" height="640" fill="#fbfcfa"/>
-          <!-- 등고선 -->
-          <circle cx="320" cy="320" r="300" fill="none" stroke="#e5ece1" stroke-width="1.5"/>
-          <circle cx="320" cy="320" r="240" fill="none" stroke="#e5ece1" stroke-width="1.5"/>
-          <circle cx="320" cy="320" r="180" fill="none" stroke="#e3eadf" stroke-width="1.5"/>
+          <rect width="640" height="600" fill="url(#skyg)"/>
+          <circle cx="560" cy="70" r="26" fill="#f3c67a" opacity=".85"/>
+          <!-- 오름 층 -->
+          <g clip-path="url(#hill)">
+            <rect x="0" y="0" width="640" height="232" fill="#8fbd78"/>
+            <rect x="0" y="232" width="640" height="150" fill="#a7cb91"/>
+            <rect x="0" y="382" width="640" height="140" fill="#c2dbb0"/>
+            <path d="M0 232 H640 M0 382 H640" stroke="#fff" stroke-width="2" stroke-dasharray="2 6" opacity=".9"/>
+            <!-- 탐방로 -->
+            <path d="M210 520 C250 470 400 455 380 405 C360 350 250 360 270 300 C285 255 340 255 320 200" stroke="#f4ead2" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
+          </g>
+          <path d="M0 520 C70 505 110 330 165 190 C190 128 240 108 282 118 Q320 146 358 118 C400 108 450 128 475 190 C530 330 570 505 640 520" fill="none" stroke="#2f6b4f" stroke-width="3"/>
 
-          <!-- 가지 선 -->
-          <g stroke="#2a2f2c" stroke-width="2.5" fill="none">
-            <path d="M320 260 L320 150"/>
-            <path d="M372 350 L470 420"/>
-            <path d="M268 350 L170 420"/>
-            <path d="M375 300 L470 230"/>
-            <path d="M265 300 L170 230"/>
-          </g>
-          <g stroke="#2a2f2c" stroke-width="1.6" fill="none">
-            <path d="M320 112 L230 60"/><path d="M320 112 L410 60"/><path d="M320 112 L320 50"/>
-            <path d="M520 438 L590 500"/><path d="M520 438 L520 520"/><path d="M520 438 L590 420"/>
-            <path d="M120 438 L50 500"/><path d="M120 438 L120 520"/>
-          </g>
-          <g stroke="#8a948e" stroke-width="1.6" fill="none" stroke-dasharray="6 5">
-            <path d="M120 438 L44 410"/>
-            <path d="M520 210 L600 150"/>
-            <path d="M120 210 L60 140"/>
+          <!-- 층 이름 -->
+          <g font-size="12" font-weight="700" fill="#2f6b4f">
+            <text x="22" y="200">⛰ 정상</text>
+            <text x="22" y="330">🥾 탐방로</text>
+            <text x="22" y="470">🚩 기슭·입구</text>
           </g>
 
-          <!-- 가운데: 분화구 = 오름 지도 -->
-          <circle cx="320" cy="320" r="72" fill="url(#crater)" stroke="#2f6b4f" stroke-width="3"/>
-          <circle cx="320" cy="320" r="38" fill="#eaf3e3" stroke="#6f9d5b" stroke-width="2"/>
-          <text x="320" y="312" text-anchor="middle" font-size="17" font-weight="800" fill="#1d2320">오름 지도</text>
-          <text x="320" y="332" text-anchor="middle" font-size="11.5" fill="#3f4a44">첫 화면 · 제주 지도</text>
-          <text x="320" y="348" text-anchor="middle" font-size="11.5" fill="#3f4a44">+ 오름 핀</text>
-
-          <!-- 위: 오름 카드(핀 누르기) 대신 → 정상 날씨 -->
+          <!-- 정상: 기능 2 -->
           <g>
-            <rect x="240" y="92" width="160" height="56" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
-            <text x="320" y="116" text-anchor="middle" font-size="14" font-weight="800">정상 날씨·일출</text>
-            <rect x="290" y="125" width="60" height="16" rx="4" fill="#fdf0de"/><text x="320" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7a4a0c">기능 2</text>
+            <rect x="215" y="150" width="210" height="66" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
+            <text x="320" y="174" text-anchor="middle" font-size="15" font-weight="800">정상 날씨·일출</text>
+            <rect x="290" y="181" width="60" height="16" rx="4" fill="#fdf0de"/><text x="320" y="193" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7a4a0c">기능 2</text>
+            <text x="320" y="210" text-anchor="middle" font-size="11" fill="#5f6a64">시간대별 시야·바람 · 출발 시각 · 새벽 알림</text>
           </g>
-          <g font-size="11.5" text-anchor="middle">
-            <rect x="170" y="38" width="120" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="230" y="55">시간대별 시야·바람</text>
-            <rect x="268" y="12" width="104" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="320" y="29">출발 시각 계산</text>
-            <rect x="352" y="38" width="116" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="410" y="55">새벽 재확인 알림</text>
+          <!-- 탐방로: 기능 3 -->
+          <g>
+            <rect x="185" y="275" width="270" height="70" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
+            <text x="320" y="299" text-anchor="middle" font-size="15" font-weight="800">난이도</text>
+            <rect x="290" y="306" width="60" height="16" rx="4" fill="#e3efe8"/><text x="320" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f4d38">기능 3</text>
+            <text x="320" y="337" text-anchor="middle" font-size="11" fill="#5f6a64">걸리는 시간 · 계단 수 · 가장 가파른 곳 · 동행 맞춤 대안</text>
+          </g>
+          <!-- 기슭: 기능 1 -->
+          <g>
+            <rect x="150" y="415" width="340" height="70" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
+            <text x="320" y="439" text-anchor="middle" font-size="15" font-weight="800">입구·주차장</text>
+            <rect x="290" y="446" width="60" height="16" rx="4" fill="#e3f0fa"/><text x="320" y="458" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17507d">기능 1</text>
+            <text x="320" y="477" text-anchor="middle" font-size="11" fill="#5f6a64">추천 입구 · 주차장→입구 걷는 길 · 입구 사진 · 지도 앱으로 안내</text>
+          </g>
+          <!-- 있으면 좋음: 오름 밖 하늘/옆에 -->
+          <g font-size="11.5" text-anchor="middle" fill="#4d5651">
+            <rect x="470" y="128" width="120" height="40" rx="9" fill="#fff" fill-opacity=".7" stroke="#8a948e" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <text x="530" y="145">사진 명당</text><text x="530" y="160" font-size="10.5">E 8/12</text>
           </g>
 
-          <!-- 오른쪽 아래: 입구·주차장 -->
+          <!-- 땅: 지도 첫 화면 -->
+          <rect x="0" y="520" width="640" height="80" fill="#e9eee6"/>
+          <path d="M0 520 H640" stroke="#2f6b4f" stroke-width="2"/>
           <g>
-            <rect x="440" y="410" width="160" height="56" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
-            <text x="520" y="434" text-anchor="middle" font-size="14" font-weight="800">입구·주차장</text>
-            <rect x="490" y="443" width="60" height="16" rx="4" fill="#e3f0fa"/><text x="520" y="455" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17507d">기능 1</text>
-          </g>
-          <g font-size="11.5" text-anchor="middle">
-            <rect x="540" y="488" width="96" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="588" y="505">입구 사진</text>
-            <rect x="450" y="520" width="140" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="520" y="537">지도 앱으로 길 안내</text>
-            <rect x="560" y="378" width="76" height="40" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="598" y="395">추천 입구</text><text x="598" y="410" font-size="10.5" fill="#5f6a64">걷는 길</text>
-          </g>
-
-          <!-- 왼쪽 아래: 난이도 -->
-          <g>
-            <rect x="40" y="410" width="160" height="56" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
-            <text x="120" y="434" text-anchor="middle" font-size="14" font-weight="800">난이도</text>
-            <rect x="90" y="443" width="60" height="16" rx="4" fill="#e3efe8"/><text x="120" y="455" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f4d38">기능 3</text>
-          </g>
-          <g font-size="11.5" text-anchor="middle">
-            <rect x="4" y="488" width="120" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="64" y="505">시간·계단·가파른 곳</text>
-            <rect x="70" y="520" width="104" height="26" rx="8" fill="#fff" stroke="#1d2320" stroke-width="1.6"/><text x="122" y="537">동행 맞춤 대안</text>
+            <rect x="200" y="534" width="240" height="52" rx="12" fill="#1d2320"/>
+            <text x="320" y="556" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">🗺 오름 지도 (첫 화면)</text>
+            <text x="320" y="575" text-anchor="middle" font-size="11" fill="#d5dbd7">동행 필터 · 날짜 · ☆ 저장 · 핀을 누르면 위 카드가 열림</text>
           </g>
           <g font-size="11.5" text-anchor="middle" fill="#4d5651">
-            <rect x="4" y="372" width="80" height="40" rx="8" fill="none" stroke="#8a948e" stroke-width="1.6" stroke-dasharray="6 5"/><text x="44" y="389">사진 명당</text><text x="44" y="404" font-size="10.5">E 8/12</text>
+            <rect x="20" y="540" width="160" height="40" rx="9" fill="none" stroke="#8a948e" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <text x="100" y="557">지도 레이어: 화장실·쉼터</text><text x="100" y="572" font-size="10.5">B 4/12</text>
+            <rect x="460" y="540" width="160" height="40" rx="9" fill="none" stroke="#8a948e" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <text x="540" y="557">지도 레이어: 버스 정류장</text><text x="540" y="572" font-size="10.5">D 6/8</text>
           </g>
-
-          <!-- 오른쪽 위: 지도 위 필터 -->
-          <g>
-            <rect x="440" y="196" width="160" height="56" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
-            <text x="520" y="219" text-anchor="middle" font-size="13.5" font-weight="800">동행 필터 · 날짜</text>
-            <text x="520" y="238" text-anchor="middle" font-size="11" fill="#5f6a64">핀 색 = 동행에 맞는지</text>
-          </g>
-          <g font-size="11.5" text-anchor="middle" fill="#4d5651">
-            <rect x="556" y="118" width="80" height="40" rx="8" fill="none" stroke="#8a948e" stroke-width="1.6" stroke-dasharray="6 5"/><text x="596" y="135">버스 정류장</text><text x="596" y="150" font-size="10.5">D 6/8</text>
-          </g>
-
-          <!-- 왼쪽 위: 지도 레이어 -->
-          <g>
-            <rect x="40" y="196" width="160" height="56" rx="12" fill="#fff" stroke="#1d2320" stroke-width="2.5"/>
-            <text x="120" y="219" text-anchor="middle" font-size="13.5" font-weight="800">지도 레이어 · 저장</text>
-            <text x="120" y="238" text-anchor="middle" font-size="11" fill="#5f6a64">☆ 저장한 오름만 보기</text>
-          </g>
-          <g font-size="11.5" text-anchor="middle" fill="#4d5651">
-            <rect x="4" y="104" width="104" height="40" rx="8" fill="none" stroke="#8a948e" stroke-width="1.6" stroke-dasharray="6 5"/><text x="56" y="121">화장실·쉼터</text><text x="56" y="136" font-size="10.5">B 4/12</text>
-          </g>
-          <g font-size="11" text-anchor="middle" fill="#4d5651">
-          </g>
-
-          <!-- 핀 누르기 표시 -->
-          <g>
-            <rect x="248" y="398" width="144" height="40" rx="20" fill="#2f6b4f"/>
-            <text x="320" y="415" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">오름 핀 누르기</text>
-            <text x="320" y="430" text-anchor="middle" font-size="10.5" fill="#e3efe8">→ 오름 카드에 1·2·3 모두</text>
-            <path d="M320 392 L320 395" stroke="#2f6b4f" stroke-width="2"/>
-          </g>
-          <text x="320" y="610" text-anchor="middle" font-size="12" fill="#5f6a64">가운데 지도에서 오름을 누르면 위·좌·우 세 기능이 한 장의 오름 카드로 열려요</text>
         </svg>
       </div>
       <div class="why">
         <h3>왜 이렇게 구성했나</h3>
-        <p>불편 1위가 '입구·주차장을 못 찾아 헤맴'(11/50)이라 <b>위치가 출발점</b>이 되게 지도를 첫 화면에 두고, 오름 핀 하나를 누르면 꼭 필요 기능 3개가 한 카드에 모이게 했어요.</p>
-        <p>탭을 오가지 않으니 메뉴 깊이가 얕고, 화장실·버스 같은 '있으면 좋음' 기능은 지도 레이어로 쉽게 붙일 수 있어요. 그림도 오름 분화구를 닮은 방사형으로 그렸어요.</p>
+        <p>불편 1위가 '입구·주차장을 못 찾아 헤맴'(11/50)이라 <b>지도를 첫 화면(땅)</b>에 두고, 오름 핀을 누르면 꼭 필요 기능 3개가 한 장의 오름 카드로 열려요.</p>
+        <p>카드 안 순서는 실제로 오르는 순서와 같아요: <b>기슭의 입구 → 탐방로의 난이도 → 정상의 날씨</b>. '있으면 좋음' 기능은 지도 레이어(땅)와 오름 옆에 점선으로 자리만 잡아 두었어요.</p>
       </div>
     </article>
   </div>
 
   <h2 class="sec">두 구성 비교</h2>
   <table>
-    <thead><tr><th></th><th>구성 A · 쓰는 순간별 탭 (목록 중심)</th><th>구성 B · 지도 중심 (오름 한 곳에 모두)</th></tr></thead>
+    <thead><tr><th></th><th>구성 A · 질문 선택형 (목록 중심)</th><th>구성 B · 지도 중심 (오름 한 곳에 모두)</th></tr></thead>
     <tbody>
       <tr><td>장점</td>
         <td><ul>
-          <li class="good">오름 여러 곳 비교가 쉬워요.</li>
-          <li>B는 '쉬운 순', E는 '일출 좋은 순'으로 한 목록을 정렬해 두세 곳을 한 화면에서 봐요.</li>
-          <li>탭이 앱을 쓰는 순간(전날 밤 18/50 → 이동 중 16/50)과 맞아서 언제 어느 탭을 열지 분명해요.</li>
-          <li>목록 위주라 입구 좌표 같은 지도 자료가 덜 갖춰져도 첫 버전을 만들 수 있어요.</li>
+          <li class="good">질문 두 개로 나에게 맞는 오름 목록이 나와요.</li>
+          <li>B는 쉬운 순, E는 일출 좋은 순으로 바로 정렬돼서 두세 곳을 한 화면에서 비교할 수 있어요.</li>
+          <li>제주가 처음인 사람(E 그룹 7/12)도 지명을 몰라도 고를 수 있어요.</li>
+          <li>교통수단을 고르면 주차장·정류장·택시 내릴 곳으로 출발점이 바뀌어서 D 뚜벅이까지 한 흐름에 담겨요.</li>
         </ul></td>
         <td><ul>
-          <li class="good">오름 하나에 필요한 정보가 한 카드에 다 모여요.</li>
-          <li>탭을 오갈 필요가 없어요.</li>
-          <li>숙소에서 얼마나 먼지, 입구와 주차장이 어디인지 위치로 바로 보여요. 불편 1위(입구·주차장 11/50)와 가장 잘 맞아요.</li>
-          <li>화장실·쉼터, 버스 정류장 같은 '있으면 좋음' 기능을 지도 레이어로 자연스럽게 붙일 수 있어요.</li>
+          <li class="good">오름 하나의 정보가 한 카드에 다 모여요.</li>
+          <li>입구 → 난이도 → 정상 날씨가 실제로 오르는 순서대로 놓여 한 번 누르면 끝나요.</li>
+          <li>숙소에서의 거리, 입구와 주차장 위치가 지도로 바로 보여요. 불편 1위(입구·주차장 11/50)와 잘 맞아요.</li>
+          <li>화장실·버스 같은 '있으면 좋음' 기능은 지도 레이어로 쉽게 붙어요.</li>
         </ul></td></tr>
       <tr><td>단점</td>
         <td><ul>
-          <li class="bad">같은 오름 정보가 두 탭에 나뉘어요.</li>
-          <li>입구 정보가 '오름 상세'와 '길 찾기' 두 군데에 있어서 탭을 한 번 넘어가야 해요.</li>
+          <li class="bad">첫 화면 전에 질문에 답하는 단계가 생겨요.</li>
+          <li>이미 갈 곳을 정한 사람(C 마니아)에게는 번거로워요. "건너뛰기"나 지난 선택 기억하기가 필요해요.</li>
+          <li>입구 정보가 '오름 상세'와 '길 찾기' 두 탭에 나뉘어요.</li>
           <li>오름 사이의 거리감은 목록의 '차로 ○분' 숫자로만 보여요.</li>
-          <li>탭이 3개라 메뉴가 한 단계 더 깊어요.</li>
         </ul></td>
         <td><ul>
           <li class="bad">여러 곳을 비교하기 어려워요.</li>
-          <li>핀을 하나씩 눌러 봐야 해서, 두세 곳을 비교하는 B와 '일출 좋은 순'으로 고르고 싶은 E에게 불편해요.</li>
-          <li>제주가 처음인 사람(E 그룹 7/12)은 지명을 몰라 지도에서 고르기 어려워요.</li>
+          <li>핀을 하나씩 눌러야 해서, 두세 곳을 비교하는 B와 일출 좋은 곳을 고르는 E에게 불편해요.</li>
+          <li>지명을 모르는 첫 방문자는 지도에서 고르기 어려워요.</li>
           <li>입구·주차장 좌표 같은 지도 자료를 먼저 갖춰야 해요. 작은 화면에서는 핀이 겹쳐요.</li>
         </ul></td></tr>
       <tr><td>잘 맞는 사람</td>
-        <td>전날 밤에 계획을 세우는 <b>B 이준호 · E 한소율</b> (핵심 페르소나)</td>
-        <td>이동 중에 바로 찾는 <b>D 최하은</b> (이동 중 5/8), 지역을 잘 아는 <b>C 정민호</b></td></tr>
+        <td>전날 밤에 계획을 세우는 <b>B 이준호 · E 한소율</b> (핵심 페르소나), 첫 방문자</td>
+        <td>갈 곳을 이미 알고 바로 찾는 <b>C 정민호</b>, 이동 중에 여는 <b>D 최하은</b> (이동 중 5/8)</td></tr>
       <tr><td>꼭 필요 기능까지</td>
-        <td>홈 → 오름 상세 → 기능 (2번 누르기). 입구는 길 찾기 탭으로 한 번 더</td>
+        <td>질문 2개 → 목록 → 오름 상세 (처음 한 번만 질문, 다음부터는 기억)</td>
         <td>지도 → 핀 → 오름 카드에서 세 기능 모두 (1번 누르기)</td></tr>
     </tbody>
   </table>
 
   <div class="pick">
-    <p><b>추천: 구성 A를 기본으로, B의 장점 하나를 빌려 오기.</b></p>
-    <p>핵심 페르소나 B·E는 둘 다 전날 밤 숙소에서 오름을 비교해 고르는 사람이라 목록 중심의 A가 더 잘 맞아요.</p>
-    <p>대신 '내일 계획' 목록 위에 <b>목록 ↔ 지도 바꾸기</b> 버튼을 두면 B의 장점(거리감, 입구 위치)도 챙길 수 있어요.</p>
+    <p><b>추천: 구성 A를 기본으로, B의 오름 카드를 빌려 오기.</b></p>
+    <p>핵심 페르소나 B·E는 둘 다 전날 밤 숙소에서 오름을 비교해 고르는 사람이라, 질문으로 목록을 맞춰 주는 A가 더 잘 맞아요.</p>
+    <p>대신 A의 '오름 상세'를 B처럼 <b>입구 → 난이도 → 정상 날씨 순서의 한 장 카드</b>로 만들고, 목록 위에 <b>목록 ↔ 지도 바꾸기</b>를 두면 두 구성의 장점을 함께 챙길 수 있어요.</p>
   </div>
-  <footer>근거: docs/기능목록.md, docs/페르소나.md, docs/오름설문_응답_가상50명.csv (가상 응답 50명)</footer>
+  <footer>근거: docs/기능목록.md, docs/페르소나.md, docs/오름설문_응답_가상50명.csv (가상 응답 50명) · 걷는 시간: 2일차 oreum.json · 추천 오름은 흐름을 보여 주기 위한 예시예요.</footer>
 </div>
+
+<script>
+// 구성 A: 고른 답에 따라 결과 바꾸기 (예시 규칙)
+const OREUM = {
+  sungsan: { name: "성산일출봉", note: "일출 · 계단길 · 왕복 50~60분" },
+  saebyeol: { name: "새별오름", note: "일몰·억새 · 가파름 · 왕복 30~40분" },
+  darangshi: { name: "다랑쉬오름", note: "오름의 여왕 · 왕복 60~90분" },
+  ttarabi: { name: "따라비오름", note: "분화구 세 개 · 20~60분" },
+};
+const state = { with: "parents", goal: "walk", move: "car" };
+const PERSONA = { "parents,walk": "B 이준호와 같은 유형", "couple,sun": "E 한소율과 같은 유형", "kids,walk": "A 박지은과 같은 유형", "alone,hike": "C 정민호와 같은 유형", "alone,walk": "D 최하은과 비슷한 유형" };
+
+function plan() {
+  const gentle = state.with === "parents" || state.with === "kids";
+  let sort, first, picks = [], warn = "";
+  if (state.goal === "sun") {
+    sort = "일출·일몰 보기 좋은 순"; first = ["정상 날씨·일출", "f2"];
+    picks = gentle ? ["sungsan"] : ["sungsan", "saebyeol"];
+    if (gentle) warn = "새별오름 일몰은 경사가 가팔라서 뺐어요";
+  } else if (state.goal === "walk") {
+    sort = "쉬운 순"; first = ["난이도", "f3"];
+    picks = ["ttarabi", "sungsan"];
+  } else {
+    sort = "오래 걷는 순"; first = ["난이도", "f3"];
+    picks = gentle ? ["ttarabi"] : ["darangshi", "ttarabi"];
+    if (gentle) warn = "다랑쉬오름은 가파른 구간이 길어 따라비오름을 먼저 보여 줘요";
+  }
+  const filter = gentle ? `난이도 '쉬움·보통'만 보기 (${state.with === "parents" ? "부모님" : "아이"} 기준 설명)` : "난이도 모두 보기";
+  const who = PERSONA[state.with + "," + state.goal];
+  document.getElementById("r1").innerHTML = `
+    <div class="rh"><b>내일 오름 목록 · ${sort}</b>${who ? `<span class="who">${who}</span>` : ""}</div>
+    <ul>
+      <li>${filter} <span class="tag f3">기능 3</span></li>
+      <li>카드마다 정상 날씨 · 일출·일몰 · 난이도를 나란히 <span class="tag f2">기능 2</span><span class="tag f3">기능 3</span></li>
+      <li>오름 상세를 열면 <b>${first[0]}</b>부터 보여 줘요 <span class="tag ${first[1]}">${first[1] === "f2" ? "기능 2" : "기능 3"}</span></li>
+      ${state.goal === "sun" ? `<li class="opt-line">사진 명당·좋은 시간대 (있으면 좋음)</li>` : ""}
+    </ul>
+    <div class="reco">${picks.map(k => `<span>📍 ${OREUM[k].name} · ${OREUM[k].note}</span>`).join("")}${warn ? `<span class="warn">⚠ ${warn}</span>` : ""}</div>
+    <div class="ex">추천 오름은 예시예요. 실제로는 내일 정상 날씨와 함께 순위를 매겨요.</div>`;
+
+  const R = {
+    car: { t: "주차장에서 입구까지", items: [
+      ["추천 입구와 그 앞 주차장 위치", "f1"], ["주차장 → 입구 걷는 거리·시간·길 상태", "f1"], ["입구 사진", "f1"], ["휴대폰 지도 앱으로 '입구'를 목적지로 길 안내", "f1"]],
+      opt: [], who: "B 이준호 · E 한소율 (렌터카 B 8/12 · E 11/12)" },
+    bus: { t: "정류장에서 입구까지", items: [
+      ["입구에서 가장 가까운 정류장", "f1"], ["정류장 → 입구 걷는 길 (위험한 갓길 피하기)", "f1"], ["입구 사진", "f1"]],
+      opt: ["다음 버스 · 돌아오는 막차 시각 (있으면 좋음 · D 6/8)"], who: "D 최하은 (버스 8/8)" },
+    taxi: { t: "택시 내릴 곳부터 입구까지", items: [
+      ["기사님께 보여 줄 '입구 정확한 위치' 카드", "f1"], ["내린 곳 → 입구 걷는 길", "f1"], ["입구 사진", "f1"]],
+      opt: ["돌아갈 때 택시가 잘 안 잡히면 가까운 정류장·막차 (있으면 좋음)"], who: "B 그룹 일부 (택시 3/12)" },
+  }[state.move];
+  document.getElementById("r2").innerHTML = `
+    <div class="rh"><b>${R.t}</b><span class="who">${R.who}</span></div>
+    <ul>${R.items.map(([t, f]) => `<li>${t} <span class="tag ${f}">기능 1</span></li>`).join("")}
+    ${R.opt.map(t => `<li class="opt-line">${t}</li>`).join("")}</ul>`;
+
+  document.querySelectorAll(".opts").forEach(g => g.querySelectorAll(".opt").forEach(b => b.classList.toggle("on", state[g.dataset.q] === b.dataset.v)));
+}
+document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  state[g.dataset.q] = b.dataset.v; plan();
+}));
+document.querySelectorAll(".quick button").forEach(b => b.addEventListener("click", () => {
+  [state.with, state.goal, state.move] = b.dataset.pick.split(","); plan();
+}));
+plan();
+</script>
 </body>
 </html>
