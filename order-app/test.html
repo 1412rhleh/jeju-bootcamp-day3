@@ -141,12 +141,20 @@ test("취향 추천: 질문 3개, 선택지마다 한 줄 설명이 있다", () 
   eq(L.PICK_Q.map(q => q.key), ["who", "color", "season"]);
   L.PICK_Q.forEach(q => q.opts.forEach(o => ok(o.t && o.s, q.key + o.v)));
 });
-test("취향 추천: 계절·색에 맞는 그림, 없으면 기본 그림", () => {
-  const r = L.recommend({ who: "me", color: "dark", season: "winter" }, 1); eq(r.design, "jusang"); eq(r.itemId, "hood"); eq(r.pid, "jusang-hood");
-  eq(L.recommend({ who: "me", color: "light", season: "spring" }, 1).design, "spring");
-  eq(L.recommend({ who: "pair", color: "point", season: "autumn" }, 1).itemId, "mtm");
-  eq(L.recommend({ who: "gift", color: "dark", season: "summer" }, 1).itemId, "tee");
-  eq(L.recommend({ who: "me", color: "natural", season: "all" }, 4).line, "spring");
+test("취향 추천: 점수가 높은 순서로 서로 다른 3곳", () => {
+  const rs = L.recommend({ who: "me", color: "dark", season: "winter" }, 1);
+  eq(rs.length, 3); eq(new Set(rs.map(r => r.design)).size, 3);
+  eq(rs[0].design, "jusang"); eq(rs[0].score, 3 + 2 + 1); eq(rs[0].pid, "jusang-hood");
+  ok(rs[0].score >= rs[1].score && rs[1].score >= rs[2].score);
+});
+test("취향 추천: 이유는 고른 답에 맞춰 한 줄", () => {
+  const r = L.recommend({ who: "gift", color: "light", season: "autumn" }, 1)[0];
+  eq(r.design, "autumn"); ok(r.reason.includes("가을 라인") && r.reason.includes("흰색·베이지 느낌") && r.reason.includes("대표 그림"), r.reason); ok(!r.reason.includes("\n"));
+});
+test("취향 추천: 사계절은 지금 계절을 먼저, 옷 종류는 입는 사람·여름 규칙", () => {
+  eq(L.recommend({ who: "me", color: "natural", season: "all" }, 4)[0].line, "spring");
+  eq(L.recommend({ who: "pair", color: "point", season: "autumn" }, 1)[0].itemId, "mtm");
+  eq(L.recommend({ who: "gift", color: "dark", season: "summer" }, 1)[0].itemId, "tee");
   L.DESIGN_LIST.forEach(d => ok(L.TONE[d.id], d.id));
 });
 const fails = results.filter(r => !r[0]).length;

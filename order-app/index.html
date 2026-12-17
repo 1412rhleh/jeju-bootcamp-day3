@@ -144,7 +144,7 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 .pickin{margin:0 18px 12px;padding:12px 14px;border-radius:16px;background:var(--soft);display:flex;align-items:center;gap:12px}
 .pickin p{margin:0;flex:1;font-size:14px;line-height:1.4}.pickin p small{display:block;opacity:.75}
 .pickin .btn{flex:none;min-height:44px;padding:0 16px;font-size:15px}
-.pk{padding:6px 18px 24px}.pk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pk{padding:6px 18px 110px}.pk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pk .step{font-weight:700;font-size:15px}.pk .skip{background:none;border:0;text-decoration:underline;font-size:14px;opacity:.8;min-height:44px}
 .pk .bar2{height:6px;border-radius:3px;background:var(--soft);margin:6px 0 18px;overflow:hidden}.pk .bar2 i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .pk h2{margin:0 0 4px;font-size:26px}.pk .hint{margin:0 0 14px;opacity:.8;font-size:15px}
@@ -155,6 +155,9 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 .pk .nav{display:flex;gap:10px;margin-top:18px}
 .pk .res{padding:14px;border-radius:18px;background:var(--soft);margin:6px 0 14px}.pk .res svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--card)}
 .pk .res h3{margin:10px 0 2px;font-size:20px}.pk .res p{margin:0 0 4px}
+.rcs{display:grid;gap:12px}.rc{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--soft)}
+.rc svg{width:100%;height:auto;border-radius:12px;background:var(--card)}.rc h3{margin:0 0 2px;font-size:17px;line-height:1.3}.rc p{margin:0 0 4px}
+.rc .rk{font-size:13px;font-weight:700;color:var(--acc)}.rc .why{font-size:14px}.rc .btn{min-height:44px;font-size:15px;width:100%;flex:none}
 </style>
 </head>
 <body>
@@ -553,13 +556,13 @@ function viewPick() {
   const p = st.pick, Q = L.PICK_Q, n = Q.length;
   const top = `<div class="top"><span class="step" aria-live="polite">${Math.min(p.step + 1, n)}/${n}</span><button type="button" class="skip" data-pickclose>그만 볼게요</button></div>`;
   if (p.step >= n) {
-    const r = L.recommend(p.ans, new Date().getMonth() + 1), dz = DESIGNS[r.design], it = L.item(r.itemId);
+    const rs = L.recommend(p.ans, new Date().getMonth() + 1, 3);
     return `<section class="pk">${top}<div class="bar2"><i style="width:100%"></i></div>
-<h2 class="serif">이 옷은 어때요?</h2><p class="hint">${r.reason}</p>
-<div class="res"><svg viewBox="0 0 120 100" role="img" aria-label="${dz.name} 그림"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
-<h3>${L.designLabel(r.design)} ${it.name}</h3><p>${dz.intro}</p><p><strong>${won(it.price)}</strong></p></div>
-<div class="nav"><button type="button" class="btn" data-pickretry>다시 고르기</button><button type="button" class="btn main" data-pickapply="${r.pid}">이 옷 보러 가기</button></div>
-<p class="hint" style="margin-top:12px">마음에 안 들면 옷 보기에서 다른 그림을 고르면 돼요.</p></section>`;
+<h2 class="serif">이런 옷은 어때요?</h2><p class="hint">고른 답에 맞는 순서로 3가지를 골랐어요. 마음에 안 들면 옷 보기에서 바꿀 수 있어요.</p>
+<div class="rcs">${rs.map((r, k) => { const dz = DESIGNS[r.design], it = L.item(r.itemId); return `<article class="rc"><svg viewBox="0 0 120 100" role="img" aria-label="${dz.name} 그림"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
+<div><p class="rk">${k + 1}순위 · ${r.score}점</p><h3>${L.designLabel(r.design)} ${it.name}</h3><p class="why">${r.reason}</p><p><strong>${won(it.price)}</strong></p>
+<button type="button" class="btn main" data-pickapply="${r.pid}">이 옷 보러 가기</button></div></article>`; }).join('')}</div>
+<div class="nav"><button type="button" class="btn" data-pickretry>다시 고르기</button></div></section>`;
   }
   const q = Q[p.step], cur = p.ans[q.key], last = p.step === n - 1;
   return `<section class="pk">${top}<div class="bar2"><i style="width:${(p.step + 1) / n * 100}%"></i></div>

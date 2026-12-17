@@ -159,17 +159,28 @@
   const TONE = { spring: 'natural', canola: 'point', pony: 'natural', pig: 'dark', summer: 'point', haenyeo: 'dark', dolphin: 'dark', biyang: 'light',
     autumn: 'light', chogajip: 'natural', gamgyul: 'point', winter: 'point', noru: 'light', jusang: 'dark' };
   const TONE_NAME = { dark: '검정·남색', light: '흰색·베이지', natural: '초록·갈색', point: '빨강·노랑' };
-  function recommend(a, month) {
-    const line = LINES[a.season] ? a.season : lineOfMonth(month);
-    const list = DESIGN_LIST.filter(d => d.line === line);
-    const hit = list.find(d => TONE[d.id] === a.color);
-    const design = hit || list.find(d => d.main);
-    const itemId = line === 'summer' ? 'tee' : a.who === 'pair' ? 'mtm' : a.who === 'gift' ? 'hood' : ({ spring: 'tee', autumn: 'mtm', winter: 'hood' })[line];
-    const reason = (hit ? `${TONE_NAME[a.color]} 느낌이 나는 그림이에요.` : `${LINES[line].line} 라인에는 ${TONE_NAME[a.color] || '그'} 색 그림이 없어서, 기본 그림으로 골랐어요.`);
-    return { line, design: design.id, itemId, pid: productId(design.id, itemId), reason };
+  /* 점수 규칙 (docs/추천규칙.md 와 같은 값): 계절 +3, 색 +2, 입는 사람 +1. 사계절을 골랐으면 지금 계절 +2, 나머지 +1 */
+  const SCORE = { season: 3, seasonNow: 2, seasonAll: 1, color: 2, who: 1 };
+  const CUTE = ['canola', 'pony', 'pig', 'dolphin', 'gamgyul'];
+  const WHO_FIT = { me: d => !d.main, pair: d => CUTE.includes(d.id), gift: d => d.main };
+  const WHO_WORD = { me: '남들과 다른 그림', pair: '같이 입기 좋은 귀여운 그림', gift: '알아보기 쉬운 대표 그림' };
+  function itemFor(a, line) { return line === 'summer' ? 'tee' : a.who === 'pair' ? 'mtm' : a.who === 'gift' ? 'hood' : ({ spring: 'tee', autumn: 'mtm', winter: 'hood' })[line]; }
+  function recommend(a, month, n) {
+    const now = lineOfMonth(month), all = !LINES[a.season];
+    const rows = DESIGN_LIST.map((d, i) => {
+      let score = 0; const why = [];
+      if (!all && d.line === a.season) { score += SCORE.season; why.push(LINES[d.line].name + ' 라인'); }
+      if (all) { if (d.line === now) { score += SCORE.seasonNow; why.push('지금 계절(' + LINES[now].name + ') 라인'); } else score += SCORE.seasonAll; }
+      if (TONE[d.id] === a.color) { score += SCORE.color; why.push(TONE_NAME[a.color] + ' 느낌'); }
+      if (WHO_FIT[a.who] && WHO_FIT[a.who](d)) { score += SCORE.who; why.push(WHO_WORD[a.who]); }
+      const itemId = itemFor(a, d.line);
+      return { design: d.id, line: d.line, itemId, pid: productId(d.id, itemId), score, i,
+        reason: why.length ? why.join(', ') + '이라서 골랐어요.' : '고른 답에 맞는 점은 적지만, 둘러보기 좋아서 골랐어요.' };
+    });
+    return rows.sort((x, y) => y.score - x.score || x.i - y.i).slice(0, n || 3);
   }
 
-  window.ModaLogic = { PICK_Q, TONE, recommend, LINES, LINE_ORDER, DESIGNS, DESIGN_LIST, designsOf, designLabel, ITEMS, SIZES, SIZE_TABLE, SHIP_FEE, FREE_SHIP, PAY, STATUS,
+  window.ModaLogic = { PICK_Q, TONE, SCORE, recommend, LINES, LINE_ORDER, DESIGNS, DESIGN_LIST, designsOf, designLabel, ITEMS, SIZES, SIZE_TABLE, SHIP_FEE, FREE_SHIP, PAY, STATUS,
     won, item, productId, parseProduct, lineOfMonth, totals, addToCart, recommendSize, checkOrder, orderNo, orderCode,
     statusOf, itemText, ORDER_HEAD, orderRows, ITEM_HEAD, itemRows, sellerSummary };
 })();
