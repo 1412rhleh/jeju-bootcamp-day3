@@ -157,6 +157,19 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 .pk .res h3{margin:10px 0 2px;font-size:20px}.pk .res p{margin:0 0 4px}
 .rcs{display:grid;gap:12px}.rc{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--soft)}
 .rc svg{width:100%;height:auto;border-radius:12px;background:var(--card)}.rc h3{margin:0 0 2px;font-size:17px;line-height:1.3}.rc p{margin:0 0 4px}
+.rc .course{font-size:14px;opacity:.85}
+.rcimg{margin:0}.rcimg img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--card)}
+.rcimg figcaption{margin-top:3px;font-size:11px;line-height:1.2;opacity:.7;text-align:center}
+.wait{text-align:center;padding:56px 10px}
+.wl{position:relative;height:64px;margin-bottom:6px}.wl span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Gowun Batang","Batang",serif;font-size:40px;font-weight:700;color:var(--acc);opacity:0;animation:wlf 6.4s ease-in-out infinite}
+.wl span:nth-child(2){animation-delay:1.6s}.wl span:nth-child(3){animation-delay:3.2s}.wl span:nth-child(4){animation-delay:4.8s}
+@keyframes wlf{0%{opacity:0;transform:translateY(10px)}6%,22%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.wl span{animation:none}.wl span:first-child{opacity:1}}
+.rc .meta{list-style:none;margin:6px 0;padding:0;font-size:13px;display:grid;gap:2px}.rc .meta b{font-weight:700;margin-right:6px;opacity:.75}
+.rc .more{margin:4px 0 8px;font-size:14px}.rc .more summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
+.pk .nav.col{flex-direction:column;align-items:stretch}.pk .nav .row2{display:flex;gap:10px}.pk .nav .row2 .btn{flex:1}
+.pk .copied{min-height:20px;margin:0;font-size:14px;text-align:center}.pk .share{width:100%;border-radius:12px;border:1px solid var(--ink);background:var(--card);padding:10px;font:inherit;font-size:14px}
+.none{text-align:center;padding:40px 10px;word-break:keep-all}.none h2{font-size:24px}.none svg{width:140px;height:auto;opacity:.6;margin-bottom:8px}
 .rc .rk{font-size:13px;font-weight:700;color:var(--acc)}.rc .why{font-size:14px}.rc .btn{min-height:44px;font-size:15px;width:100%;flex:none}
 </style>
 </head>
@@ -551,18 +564,63 @@ function mix(a, b, t) {
   return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
+/* ── AI 추천 (내 컴퓨터의 테스트 서버로만 보내요. 이 컴퓨터에서 열었을 때만 동작) ── */
+const AI_URL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:5630/api/recommend' : '';
+function askAI(p) {
+  if (!AI_URL) { p.ai = null; return; }
+  p.ai = 'wait';
+  const answers = {};
+  L.PICK_Q.forEach(q => { const o = q.opts.find(x => x.v === p.ans[q.key]); answers[q.key] = { question: q.title, value: p.ans[q.key], choice: o ? o.t : '' }; });
+  const m = new Date().getMonth() + 1;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 190000);
+  fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers, month: m, line: L.lineOfMonth(m) }), signal: ctl.signal })
+    .then(r => r.json())
+    .then(j => { p.ai = j && j.ok && Array.isArray(j.picks) ? { picks: j.picks } : 'fail'; })
+    .catch(() => { p.ai = 'fail'; })
+    .finally(() => { clearTimeout(timer); if (st.pick === p) render(); });
+}
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0;top:0';
+  document.body.appendChild(a); a.select(); let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  a.remove(); return ok;
+}
+
 /* ── 화면들 ── */
 function viewPick() {
   const p = st.pick, Q = L.PICK_Q, n = Q.length;
   const top = `<div class="top"><span class="step" aria-live="polite">${Math.min(p.step + 1, n)}/${n}</span><button type="button" class="skip" data-pickclose>그만 볼게요</button></div>`;
-  if (p.step >= n) {
-    const rs = L.recommend(p.ans, new Date().getMonth() + 1, 3);
+  if (p.step >= n && p.ai === 'wait') {
     return `<section class="pk">${top}<div class="bar2"><i style="width:100%"></i></div>
-<h2 class="serif">이런 옷은 어때요?</h2><p class="hint">고른 답에 맞는 순서로 3가지를 골랐어요. 마음에 안 들면 옷 보기에서 바꿀 수 있어요.</p>
-<div class="rcs">${rs.map((r, k) => { const dz = DESIGNS[r.design], it = L.item(r.itemId); return `<article class="rc"><svg viewBox="0 0 120 100" role="img" aria-label="${dz.name} 그림"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
-<div><p class="rk">${k + 1}순위 · ${r.score}점</p><h3>${L.designLabel(r.design)} ${it.name}</h3><p class="why">${r.reason}</p><p><strong>${won(it.price)}</strong></p>
+<div class="wait" role="status" aria-live="polite"><div class="wl" aria-hidden="true"><span>한라</span><span>바당</span><span>돌</span><span>동백</span></div><h2 class="serif">추천을 고르는 중…</h2><p class="hint">한라, 바당, 돌, 동백 라인을 걸으멍 둘러보고 있어요.</p></div></section>`;
+  }
+  if (p.step >= n) {
+    const month = new Date().getMonth() + 1;
+    const ai = p.ai && p.ai.picks ? p.ai.picks : null;
+    const rs = (ai ? ai.map(a => ({ design: a.design, itemId: a.item, pid: a.pid, reasonText: String(a.reason || ''), course: String(a.course || ''), score: null })) : L.recommend(p.ans, month, 3).map(r => ({ ...r, reasonText: r.reason })))
+      .filter(r => DESIGNS[r.design] && L.item(r.itemId));
+    if (!rs.length) {
+      return `<section class="pk">${top}<div class="bar2"><i style="width:100%"></i></div>
+<div class="none" role="status"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-spring" width="120" height="100"/></g></svg>
+<h2 class="serif">딱 맞는 옷을 아직 못 찾았어요</h2><p class="hint">고른 답에 맞는 옷이 지금은 없어요. 취향을 조금 바꾸면 찾을 수도 있어요. 옷을 직접 둘러봐도 좋아요.</p></div>
+<div class="nav"><button type="button" class="btn" data-pickedit>취향 바꾸기</button><button type="button" class="btn main" data-pickclose>옷 둘러보기</button></div></section>`;
+    }
+    const picked = Q.map(q => { const o = q.opts.find(x => x.v === p.ans[q.key]); return o ? o.t : ''; }).filter(Boolean).join(' · ');
+    p.share = L.shareText(rs, picked);
+    const note = ai ? 'AI 도우미가 고른 답에 맞춰 3가지를 골랐어요.' : (p.ai === 'fail' ? 'AI 도우미에 연결하지 못해서 점수 규칙으로 골랐어요.' : '고른 답에 맞는 순서로 3가지를 골랐어요.');
+    return `<section class="pk">${top}<div class="bar2"><i style="width:100%"></i></div>
+<h2 class="serif">이런 옷은 어때요?</h2><p class="hint">${note} 마음에 안 들면 옷 보기에서 바꿀 수 있어요.</p>
+<div class="rcs">${rs.map((r, k) => { const dz = DESIGNS[r.design], it = L.item(r.itemId); return `<article class="rc">${dz.img ? `<figure class="rcimg"><img src="${dz.img}" alt="${esc(dz.name)} 그림 (AI로 만든 이미지)" loading="lazy" width="506" height="506"><figcaption>AI로 만든 이미지</figcaption></figure>` : `<svg viewBox="0 0 120 100" role="img" aria-label="${dz.name} 그림"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>`}
+<div><p class="rk">${k + 1}순위${r.score == null ? '' : ' · ' + r.score + '점'}</p><h3>${L.designLabel(r.design)} ${it.name}</h3><p class="why">${esc(r.reasonText)}</p>
+<ul class="meta"><li><b>가격</b>${won(it.price)}</li><li><b>입기 좋은 때</b>${L.wearTime(dz.line)}</li><li><b>그림 자리</b>${it.place}</li></ul>
+${r.course ? `<details class="more"><summary>자세히 보기</summary><p class="course">${esc(r.course)}</p></details>` : ''}
 <button type="button" class="btn main" data-pickapply="${r.pid}">이 옷 보러 가기</button></div></article>`; }).join('')}</div>
-<div class="nav"><button type="button" class="btn" data-pickretry>다시 고르기</button></div></section>`;
+<div class="nav col"><button type="button" class="btn main" data-pickcopy>결과 복사하기</button>
+<p class="copied" role="status" aria-live="polite">${p.copied === 'ok' ? '복사했어요. 친구에게 붙여 넣어 보내 보세요.' : p.copied === 'fail' ? '복사하지 못했어요. 아래 글을 길게 눌러 복사해 주세요.' : ''}</p>
+${p.copied === 'fail' ? `<textarea class="share" readonly rows="8">${esc(p.share)}</textarea>` : ''}
+<div class="row2"><button type="button" class="btn" data-pickagain>다시 추천 받기</button><button type="button" class="btn" data-pickedit>취향 바꾸기</button></div></div></section>`;
   }
   const q = Q[p.step], cur = p.ans[q.key], last = p.step === n - 1;
   return `<section class="pk">${top}<div class="bar2"><i style="width:${(p.step + 1) / n * 100}%"></i></div>
@@ -744,9 +802,12 @@ document.addEventListener('click', e => {
   if ('pickopen' in d) { st.pick = { step: 0, ans: {} }; st.pid = null; go('shop'); return; }
   if ('pickclose' in d) { st.pick = null; render(); return; }
   if ('pickretry' in d) { st.pick = { step: 0, ans: {} }; render(); return; }
+  if ('pickagain' in d) { st.pick.copied = null; askAI(st.pick); render(); return; }
+  if ('pickedit' in d) { st.pick.step = 0; st.pick.ai = null; st.pick.copied = null; render(); return; }
+  if ('pickcopy' in d) { const p = st.pick; copyText(p.share || '').then(ok => { p.copied = ok ? 'ok' : 'fail'; if (st.pick === p) render(true); }); return; }
   if ('pickprev' in d) { st.pick.step = Math.max(0, st.pick.step - 1); render(true); return; }
   if (d.pickv) { st.pick.ans[L.PICK_Q[st.pick.step].key] = d.pickv; render(true); return; }
-  if ('picknext' in d) { if (st.pick.ans[L.PICK_Q[st.pick.step].key]) { st.pick.step++; render(); } return; }
+  if ('picknext' in d) { if (st.pick.ans[L.PICK_Q[st.pick.step].key]) { st.pick.step++; if (st.pick.step >= L.PICK_Q.length) askAI(st.pick); render(); } return; }
   if (d.pickapply) { const q = L.parseProduct(d.pickapply); st.line = q.line; st.design = q.design; st.pick = null; save(); render(); return; }
   if (d.line) { st.line = d.line; st.design = d.line; save(); render(true); return; }
   if (d.design) { st.design = d.design; save(); render(true); return; }
@@ -934,6 +995,16 @@ document.addEventListener('keydown', e => {
     if (next) { e.preventDefault(); next.focus(); next.scrollIntoView({ block: 'nearest', inline: 'start' }); }
   }
 });
+/* 주소에 ?pick 이 있으면 취향 입력 화면에서 바로 시작해요(랜딩페이지의 '지금 써 보기').
+   ?pick=me,dark,winter 처럼 답 3개까지 있으면 결과 화면을 바로 보여 줘요(AI 없이 점수 규칙으로). */
+(function () {
+  const m = location.search.match(/[?&]pick(?:=([^&]*))?/);
+  if (!m) return;
+  const vals = decodeURIComponent(m[1] || '').split(','), ans = {};
+  L.PICK_Q.forEach((q, i) => { if (q.opts.some(o => o.v === vals[i])) ans[q.key] = vals[i]; });
+  st.pick = Object.keys(ans).length === L.PICK_Q.length ? { step: L.PICK_Q.length, ans } : { step: 0, ans: {} };
+  st.pid = null;
+})();
 render();
 }
 </script>

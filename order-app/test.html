@@ -157,6 +157,21 @@ test("취향 추천: 사계절은 지금 계절을 먼저, 옷 종류는 입는 
   eq(L.recommend({ who: "gift", color: "dark", season: "summer" }, 1)[0].itemId, "tee");
   L.DESIGN_LIST.forEach(d => ok(L.TONE[d.id], d.id));
 });
+
+test("추천 화면: 입기 좋은 때와 친구에게 보낼 글", () => {
+  eq(L.wearTime("winter"), "겨울 (12~2월)");
+  eq(L.wearTime("summer"), "여름 (6~8월)");
+  const t = L.shareText([
+    { design: "jusang", itemId: "hood", reasonText: "겨울 라인 그림입니다." },
+    { design: "pig", itemId: "tee", reasonText: "검정·남색 계열입니다." },
+    { design: "noru", itemId: "mtm", reasonText: "겨울 라인입니다." }], "나 혼자 입어요 · 검정·남색 · 겨울");
+  ok(t.includes("고른 취향: 나 혼자 입어요 · 검정·남색 · 겨울"), "취향 줄");
+  ok(t.includes("1. 동백 대포 주상절리대 후디 (69,000원)\n   이유: 겨울 라인 그림입니다."), "1순위");
+  ok(t.includes("2. 한라 흑돼지 반팔 티셔츠 (39,000원)"), "2순위");
+  ok(t.includes("3. 동백 눈 덮인 한라산 맨투맨 (59,000원)"), "3순위");
+  ok(t.endsWith("모다들엉"), "끝 인사");
+  ok(!L.shareText([], "").includes("고른 취향"), "취향이 없으면 줄 없음");
+});
 const fails = results.filter(r => !r[0]).length;
 document.getElementById("sum").textContent = fails ? `${results.length}개 중 ${fails}개 실패` : `${results.length}개 모두 통과`;
 document.getElementById("sum").className = fails ? "fail" : "pass";
