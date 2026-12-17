@@ -2,6 +2,7 @@
 # 사용: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/serve-app.ps1 -Port 5600
 # 주소 / 로 들어오면 index.html을 보여 준다. 끝내려면 Ctrl+C.
 # 모다들엉 주문 앱: -Folder order-app -Port 5610
+# 오름 도우미 앱: -Folder app -Port 5600
 param(
     [int]$Port = 5600,
     [string]$Folder = 'order-app'

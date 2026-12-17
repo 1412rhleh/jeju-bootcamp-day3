@@ -2,6 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "oreum-app",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/serve-app.ps1", "-Folder", "app", "-Port", "5600"],
+      "port": 5600,
+      "url": "http://127.0.0.1:5600"
+    },
+    {
       "name": "moda-order",
       "runtimeExecutable": "powershell",
       "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/serve-app.ps1", "-Folder", "order-app", "-Port", "5610"],
