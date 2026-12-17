@@ -139,7 +139,37 @@
     return { count, sales, by };
   }
 
-  window.ModaLogic = { LINES, LINE_ORDER, DESIGNS, DESIGN_LIST, designsOf, designLabel, ITEMS, SIZES, SIZE_TABLE, SHIP_FEE, FREE_SHIP, PAY, STATUS,
+  /* ── 취향 입력 (선택 기능): 질문 3개 → 그림 하나 추천. 안 해도 주문할 수 있다. ── */
+  const PICK_Q = [
+    { key: 'who', title: '누가 입나요?', hint: '고르는 대로 옷 종류를 맞춰 드려요.', opts: [
+      { v: 'me', t: '나 혼자 입어요', s: '내가 편하게 입을 옷이 필요한 분께' },
+      { v: 'pair', t: '친구·연인과 같이 입어요', s: '같은 그림으로 맞춰 입고 싶은 분께' },
+      { v: 'gift', t: '가족에게 선물해요', s: '받는 분이 부담 없이 입을 옷을 찾는 분께' } ] },
+    { key: 'color', title: '무슨 색을 좋아하나요?', hint: '그림의 분위기 색이에요. 나중에 언제든 바꿀 수 있어요.', opts: [
+      { v: 'dark', t: '검정·남색', s: '차분하고 진한 색을 좋아하는 분께' },
+      { v: 'light', t: '흰색·베이지', s: '밝고 부드러운 색을 좋아하는 분께' },
+      { v: 'natural', t: '초록·갈색', s: '자연스러운 색을 좋아하는 분께' },
+      { v: 'point', t: '빨강·노랑', s: '눈에 띄는 색을 좋아하는 분께' } ] },
+    { key: 'season', title: '계절은 언제 입나요?', hint: '잘 모르겠으면 사계절을 골라도 괜찮아요.', opts: [
+      { v: 'spring', t: '봄', s: '한라 라인' }, { v: 'summer', t: '여름', s: '바당 라인' },
+      { v: 'autumn', t: '가을', s: '돌 라인' }, { v: 'winter', t: '겨울', s: '동백 라인' },
+      { v: 'all', t: '사계절 내내', s: '지금 계절 라인으로 골라 드려요' } ] }
+  ];
+  /* 그림마다 분위기 색 (그림의 큰 색을 보고 정한 값) */
+  const TONE = { spring: 'natural', canola: 'point', pony: 'natural', pig: 'dark', summer: 'point', haenyeo: 'dark', dolphin: 'dark', biyang: 'light',
+    autumn: 'light', chogajip: 'natural', gamgyul: 'point', winter: 'point', noru: 'light', jusang: 'dark' };
+  const TONE_NAME = { dark: '검정·남색', light: '흰색·베이지', natural: '초록·갈색', point: '빨강·노랑' };
+  function recommend(a, month) {
+    const line = LINES[a.season] ? a.season : lineOfMonth(month);
+    const list = DESIGN_LIST.filter(d => d.line === line);
+    const hit = list.find(d => TONE[d.id] === a.color);
+    const design = hit || list.find(d => d.main);
+    const itemId = line === 'summer' ? 'tee' : a.who === 'pair' ? 'mtm' : a.who === 'gift' ? 'hood' : ({ spring: 'tee', autumn: 'mtm', winter: 'hood' })[line];
+    const reason = (hit ? `${TONE_NAME[a.color]} 느낌이 나는 그림이에요.` : `${LINES[line].line} 라인에는 ${TONE_NAME[a.color] || '그'} 색 그림이 없어서, 기본 그림으로 골랐어요.`);
+    return { line, design: design.id, itemId, pid: productId(design.id, itemId), reason };
+  }
+
+  window.ModaLogic = { PICK_Q, TONE, recommend, LINES, LINE_ORDER, DESIGNS, DESIGN_LIST, designsOf, designLabel, ITEMS, SIZES, SIZE_TABLE, SHIP_FEE, FREE_SHIP, PAY, STATUS,
     won, item, productId, parseProduct, lineOfMonth, totals, addToCart, recommendSize, checkOrder, orderNo, orderCode,
     statusOf, itemText, ORDER_HEAD, orderRows, ITEM_HEAD, itemRows, sellerSummary };
 })();

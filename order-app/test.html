@@ -137,6 +137,18 @@ test("요약: 취소는 매출에서 뺀다", () => {
   eq([s.count, s.sales], [2, 239000]); eq(s.by, { "접수": 1, "상품 준비": 0, "발송": 1, "배송 완료": 0, "취소": 1 });
 });
 
+test("취향 추천: 질문 3개, 선택지마다 한 줄 설명이 있다", () => {
+  eq(L.PICK_Q.map(q => q.key), ["who", "color", "season"]);
+  L.PICK_Q.forEach(q => q.opts.forEach(o => ok(o.t && o.s, q.key + o.v)));
+});
+test("취향 추천: 계절·색에 맞는 그림, 없으면 기본 그림", () => {
+  const r = L.recommend({ who: "me", color: "dark", season: "winter" }, 1); eq(r.design, "jusang"); eq(r.itemId, "hood"); eq(r.pid, "jusang-hood");
+  eq(L.recommend({ who: "me", color: "light", season: "spring" }, 1).design, "spring");
+  eq(L.recommend({ who: "pair", color: "point", season: "autumn" }, 1).itemId, "mtm");
+  eq(L.recommend({ who: "gift", color: "dark", season: "summer" }, 1).itemId, "tee");
+  eq(L.recommend({ who: "me", color: "natural", season: "all" }, 4).line, "spring");
+  L.DESIGN_LIST.forEach(d => ok(L.TONE[d.id], d.id));
+});
 const fails = results.filter(r => !r[0]).length;
 document.getElementById("sum").textContent = fails ? `${results.length}개 중 ${fails}개 실패` : `${results.length}개 모두 통과`;
 document.getElementById("sum").className = fails ? "fail" : "pass";

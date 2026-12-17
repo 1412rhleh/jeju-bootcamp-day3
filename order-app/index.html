@@ -141,6 +141,20 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 .ask .btns{display:flex;gap:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:380px){.hero{grid-template-columns:1fr}.hero svg{max-width:240px;justify-self:center}.prod{grid-template-columns:96px 1fr}}
+.pickin{margin:0 18px 12px;padding:12px 14px;border-radius:16px;background:var(--soft);display:flex;align-items:center;gap:12px}
+.pickin p{margin:0;flex:1;font-size:14px;line-height:1.4}.pickin p small{display:block;opacity:.75}
+.pickin .btn{flex:none;min-height:44px;padding:0 16px;font-size:15px}
+.pk{padding:6px 18px 24px}.pk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pk .step{font-weight:700;font-size:15px}.pk .skip{background:none;border:0;text-decoration:underline;font-size:14px;opacity:.8;min-height:44px}
+.pk .bar2{height:6px;border-radius:3px;background:var(--soft);margin:6px 0 18px;overflow:hidden}.pk .bar2 i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.pk h2{margin:0 0 4px;font-size:26px}.pk .hint{margin:0 0 14px;opacity:.8;font-size:15px}
+.pk .opts{display:grid;gap:10px}
+.pk .opt{display:block;width:100%;text-align:left;min-height:64px;padding:10px 16px;border-radius:16px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:17px;line-height:1.3}
+.pk .opt small{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:2px}
+.pk .opt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pk .nav{display:flex;gap:10px;margin-top:18px}
+.pk .res{padding:14px;border-radius:18px;background:var(--soft);margin:6px 0 14px}.pk .res svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--card)}
+.pk .res h3{margin:10px 0 2px;font-size:20px}.pk .res p{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -490,7 +504,7 @@ const st = {
   cart: Array.isArray(saved.cart) ? saved.cart.filter(c => L.parseProduct(c.pid) && SIZES.includes(c.size) && c.qty > 0) : [],
   orders: Array.isArray(saved.orders) ? saved.orders : [],
   draft: saved.draft || {},
-  pid: null, size: null, qty: 1, chest: '', step: null, errs: {}, last: null
+  pick: null, pid: null, size: null, qty: 1, chest: '', step: null, errs: {}, last: null
 };
 st.design = DESIGNS[saved.design] && DESIGNS[saved.design].line === st.line ? saved.design : st.line;
 function save() { try { localStorage.setItem(KEY, JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {} }
@@ -535,9 +549,29 @@ function mix(a, b, t) {
 }
 
 /* ── 화면들 ── */
+function viewPick() {
+  const p = st.pick, Q = L.PICK_Q, n = Q.length;
+  const top = `<div class="top"><span class="step" aria-live="polite">${Math.min(p.step + 1, n)}/${n}</span><button type="button" class="skip" data-pickclose>그만 볼게요</button></div>`;
+  if (p.step >= n) {
+    const r = L.recommend(p.ans, new Date().getMonth() + 1), dz = DESIGNS[r.design], it = L.item(r.itemId);
+    return `<section class="pk">${top}<div class="bar2"><i style="width:100%"></i></div>
+<h2 class="serif">이 옷은 어때요?</h2><p class="hint">${r.reason}</p>
+<div class="res"><svg viewBox="0 0 120 100" role="img" aria-label="${dz.name} 그림"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
+<h3>${L.designLabel(r.design)} ${it.name}</h3><p>${dz.intro}</p><p><strong>${won(it.price)}</strong></p></div>
+<div class="nav"><button type="button" class="btn" data-pickretry>다시 고르기</button><button type="button" class="btn main" data-pickapply="${r.pid}">이 옷 보러 가기</button></div>
+<p class="hint" style="margin-top:12px">마음에 안 들면 옷 보기에서 다른 그림을 고르면 돼요.</p></section>`;
+  }
+  const q = Q[p.step], cur = p.ans[q.key], last = p.step === n - 1;
+  return `<section class="pk">${top}<div class="bar2"><i style="width:${(p.step + 1) / n * 100}%"></i></div>
+<h2 class="serif">${q.title}</h2><p class="hint">${q.hint}</p>
+<div class="opts" role="group" aria-label="${q.title}">${q.opts.map(o => `<button type="button" class="opt" data-pickv="${o.v}" aria-pressed="${cur === o.v}">${o.t}<small>${o.s}</small></button>`).join('')}</div>
+<div class="nav">${p.step ? '<button type="button" class="btn" data-pickprev>이전</button>' : ''}<button type="button" class="btn main" data-picknext ${cur ? '' : 'disabled'}>${last ? '추천 받기' : '다음'}</button></div></section>`;
+}
+
 function viewShop() {
   const s = LINES[st.line], dz = DESIGNS[st.design], list = L.designsOf(st.line);
-  return `<div class="chips" role="group" aria-label="계절 라인 고르기">${LINE_ORDER.map(k => `<button type="button" data-line="${k}" aria-pressed="${k === st.line}">${LINES[k].line}<small>${LINES[k].name}</small></button>`).join('')}</div>
+  return `<div class="pickin"><p>고르기 어려우면 질문 3개로 추천해 드려요.<small>안 해도 주문할 수 있어요.</small></p><button type="button" class="btn" data-pickopen>추천 받기</button></div>
+<div class="chips" role="group" aria-label="계절 라인 고르기">${LINE_ORDER.map(k => `<button type="button" data-line="${k}" aria-pressed="${k === st.line}">${LINES[k].line}<small>${LINES[k].name}</small></button>`).join('')}</div>
 <p class="dsgt">${s.line} 라인 그림 ${list.length}가지</p>
 <div class="dsg" role="group" aria-label="${s.line} 라인 그림 고르기">${list.map(d => `<button type="button" data-design="${d.id}" aria-pressed="${d.id === st.design}"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#${d.art}" width="120" height="100"/></g></svg>${d.name}</button>`).join('')}</div>
 <section class="hero">
@@ -676,7 +710,8 @@ function render(keepScroll) {
   $('#bar').hidden = true; document.body.classList.remove('has-bar');
   const tb = tab();
   let html;
-  if (tb === 'shop' && st.pid) html = viewDetail();
+  if (tb === 'shop' && st.pick && !st.pid) html = viewPick();
+  else if (tb === 'shop' && st.pid) html = viewDetail();
   else if (tb === 'cart' && st.step === 'checkout' && st.cart.length) html = viewCheckout();
   else if (tb === 'cart' && st.step === 'done' && st.last) html = viewDone();
   else html = { shop: viewShop, cart: viewCart, orders: viewOrders, guide: viewGuide, seller: viewSeller }[tb]();
@@ -702,10 +737,17 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-tab]'); if (!b) return;
   const d = b.dataset;
   if (b.id === 'cartTop') { st.step = null; go('cart'); return; }
-  if (d.tab) { st.pid = null; if (d.tab === 'cart' && st.step === 'done') st.step = null; if (d.tab === tab()) { e.preventDefault(); render(); } return; }
+  if (d.tab) { st.pid = null; st.pick = null; if (d.tab === 'cart' && st.step === 'done') st.step = null; if (d.tab === tab()) { e.preventDefault(); render(); } return; }
+  if ('pickopen' in d) { st.pick = { step: 0, ans: {} }; st.pid = null; go('shop'); return; }
+  if ('pickclose' in d) { st.pick = null; render(); return; }
+  if ('pickretry' in d) { st.pick = { step: 0, ans: {} }; render(); return; }
+  if ('pickprev' in d) { st.pick.step = Math.max(0, st.pick.step - 1); render(true); return; }
+  if (d.pickv) { st.pick.ans[L.PICK_Q[st.pick.step].key] = d.pickv; render(true); return; }
+  if ('picknext' in d) { if (st.pick.ans[L.PICK_Q[st.pick.step].key]) { st.pick.step++; render(); } return; }
+  if (d.pickapply) { const q = L.parseProduct(d.pickapply); st.line = q.line; st.design = q.design; st.pick = null; save(); render(); return; }
   if (d.line) { st.line = d.line; st.design = d.line; save(); render(true); return; }
   if (d.design) { st.design = d.design; save(); render(true); return; }
-  if ('home' in d) { st.pid = null; st.step = null; go('shop'); return; }
+  if ('home' in d) { st.pid = null; st.pick = null; st.step = null; go('shop'); return; }
   if (d.more) { const m = $('#more'); m.scrollBy({ left: Number(d.more) * m.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
   if (d.open) { st.pid = d.open; { const q = L.parseProduct(d.open); st.line = q.line; st.design = q.design; } st.size = null; st.qty = 1; st.chest = ''; save(); if (tab() !== 'shop') { location.hash = 'shop'; return; } render(); return; }
   if ('back' in d) { st.pid = null; render(); return; }
