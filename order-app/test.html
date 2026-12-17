@@ -51,7 +51,13 @@ test("그림 id, 이름, 그림 설명이 서로 겹치지 않는다", () => {
 });
 test("그림 설명에 글자를 넣는다는 말이 없고, 옷에 쓸 그림 이름이 붙는다", () => {
   L.DESIGN_LIST.forEach(d => { ok(!/글자/.test(d.intro), d.id); ok(d.art === "art-" + d.id); });
-  eq(L.designLabel("winter"), "동백"); eq(L.designLabel("canola"), "한라 유채꽃밭"); eq(L.designLabel("suseon"), "동백 수선화");
+  eq(L.designLabel("winter"), "동백"); eq(L.designLabel("canola"), "한라 유채꽃밭"); eq(L.designLabel("jusang"), "동백 대포 주상절리대");
+});
+test("확인이 필요한 그림에는 이유가 적혀 있고, 겹치지 않는 그림만 남았다", () => {
+  const chk = L.DESIGN_LIST.filter(d => d.check); eq(chk.map(d => d.id), []);
+  chk.forEach(d => ok(d.check.length > 15, d.id));
+  ok(!L.DESIGNS.pang && !L.DESIGNS.lighthouse && L.DESIGNS.pig && L.DESIGNS.biyang);
+  eq(L.designLabel("pig"), "한라 흑돼지"); eq(L.designLabel("biyang"), "바당 협재 비양도");
 });
 test("새 그림 옷도 가격이 같고 합계가 맞다", () => eq(L.totals([{ pid: "dolphin-mtm", size: "M", qty: 1 }, { pid: "gamgyul-tee", size: "L", qty: 1 }]), { goods: 98000, ship: 0, total: 98000, count: 2, toFree: 0 }));
 test("새 그림은 판매자 시트에 그림 이름이 나온다", () => {

@@ -19,17 +19,17 @@
     { id: 'spring', line: 'spring', name: '한라산', motif: '한라산 · 오름 · 억새', intro: '한라산과 오름, 억새를 그렸어요.' },
     { id: 'canola', line: 'spring', name: '유채꽃밭', motif: '유채꽃 · 노란 꽃밭', intro: '바람에 흔들리는 노란 유채꽃밭을 그렸어요.' },
     { id: 'pony', line: 'spring', name: '조랑말', motif: '제주 조랑말 · 초원', intro: '초원에서 풀을 뜯는 제주 조랑말을 그렸어요.' },
-    { id: 'pang', line: 'spring', name: '팽나무', motif: '팽나무 · 까치', intro: '마을을 지켜 온 큰 팽나무와 까치를 그렸어요.' },
+    { id: 'pig', line: 'spring', name: '흑돼지', motif: '제주 흑돼지 · 풀밭', intro: '풀밭에서 쉬는 통통한 제주 흑돼지를 귀엽게 그렸어요.' },
     { id: 'summer', line: 'summer', name: '성산일출봉', motif: '성산일출봉 · 해녀 · 파도', intro: '해 뜨는 성산과 물질하는 해녀를 그렸어요.' },
     { id: 'haenyeo', line: 'summer', name: '해녀 물질', motif: '해녀 · 테왁 · 망사리', intro: '바다 위 테왁과 물질하는 해녀를 그렸어요.' },
     { id: 'dolphin', line: 'summer', name: '남방큰돌고래', motif: '남방큰돌고래 · 파도', intro: '제주 바다를 뛰어오르는 남방큰돌고래를 그렸어요.' },
-    { id: 'lighthouse', line: 'summer', name: '등대', motif: '등대 · 갈매기 · 바다', intro: '바닷가 현무암 위에 선 등대와 갈매기를 그렸어요.' },
+    { id: 'biyang', line: 'summer', name: '협재 비양도', motif: '비양도 · 협재 바다', intro: '협재 바다 너머로 보이는 비양도를 그렸어요.' },
     { id: 'autumn', line: 'autumn', name: '돌하르방', motif: '돌하르방 · 돌담', intro: '돌담 앞에 선 돌하르방을 그렸어요.' },
     { id: 'chogajip', line: 'autumn', name: '초가집', motif: '초가집 · 정낭 · 돌담', intro: '돌담 마당에 정낭이 걸린 초가집을 그렸어요.' },
     { id: 'gamgyul', line: 'autumn', name: '감귤', motif: '감귤 · 귤나무 가지', intro: '가지마다 주렁주렁 열린 제주 감귤을 그렸어요.' },
     { id: 'winter', line: 'winter', name: '동백꽃', motif: '동백꽃 · 꽃잎', intro: '가지 위로 활짝 핀 동백을 그렸어요.' },
     { id: 'noru', line: 'winter', name: '눈 덮인 한라산', motif: '눈 덮인 한라산 · 노루', intro: '눈 덮인 한라산 아래 서 있는 노루를 그렸어요.' },
-    { id: 'suseon', line: 'winter', name: '수선화', motif: '제주 수선화 · 잎', intro: '한겨울 눈 속에서 피는 제주 수선화를 그렸어요.' }
+    { id: 'jusang', line: 'winter', name: '대포 주상절리대', motif: '대포 주상절리대 · 눈 · 파도', intro: '제주 해안의 육각 기둥 절벽 위에 눈이 쌓이고, 앞에서 파도가 치는 모습을 그렸어요.' }
   ].map(d => ({ ...d, art: 'art-' + d.id, main: d.id === d.line }));
   const DESIGNS = {}; DESIGN_LIST.forEach(d => DESIGNS[d.id] = d);
   const designsOf = line => DESIGN_LIST.filter(d => d.line === line);

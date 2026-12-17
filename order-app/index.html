@@ -40,6 +40,7 @@ header small{display:block;font-size:13px;opacity:.75;font-family:"IBM Plex Sans
 .dsg button{flex:none;scroll-snap-align:start;display:grid;justify-items:center;align-content:start;gap:2px;width:88px;padding:6px 4px 8px;border-radius:14px;border:2px solid transparent;background:var(--card);font-size:13px;font-weight:700;line-height:1.15;text-align:center}
 .dsg svg{width:64px;height:54px}
 .dsg button[aria-pressed=true]{border-color:var(--ink)}
+.chk{margin:8px 0 0;padding:6px 10px;border-radius:10px;background:light-dark(#fff4e5,#3a2a12);color:light-dark(#8a4b00,#f2c98a);font-size:13px;line-height:1.4}
 .dsgt{margin:0;padding:0 18px 6px;font-size:14px;font-weight:700}
 .hero{margin:0 18px;padding:18px;border-radius:22px;background:var(--softL);color:var(--inkL);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:8px}
 .hero p{margin:0}
@@ -303,20 +304,6 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <path d="M12 92 q2 -8 4 0 M20 94 q2 -9 5 0 M96 92 q2 -8 4 0 M104 94 q2 -9 5 0" stroke="#4f7326" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
 </symbol>
 
-<symbol id="art-pang" viewBox="0 0 120 100">
-<circle cx="100" cy="16" r="8" fill="#d9b23a"></circle>
-<path d="M0 90 Q30 82 60 88 Q90 82 120 90 V100 H0 Z" fill="#8ea35a"></path>
-<path d="M54 100 Q52 80 56 66 M56 68 Q50 60 38 56 M58 68 Q68 60 80 54 M60 82 Q70 76 84 76" stroke="#5a3a2a" stroke-width="5" fill="none" stroke-linecap="round"></path>
-<g fill="#4f7326"><circle cx="60" cy="34" r="17"></circle><circle cx="38" cy="42" r="13"></circle><circle cx="82" cy="40" r="14"></circle><circle cx="50" cy="22" r="11"></circle><circle cx="72" cy="22" r="11"></circle><circle cx="25" cy="54" r="9"></circle><circle cx="96" cy="52" r="9"></circle></g>
-<g fill="#6f8a3e"><circle cx="56" cy="30" r="8"></circle><circle cx="38" cy="40" r="6"></circle><circle cx="80" cy="36" r="7"></circle><circle cx="70" cy="46" r="6"></circle><circle cx="46" cy="50" r="5"></circle></g>
-<g fill="#8ea35a"><circle cx="62" cy="26" r="4"></circle><circle cx="34" cy="38" r="3"></circle><circle cx="84" cy="34" r="3.4"></circle></g>
-<ellipse cx="88" cy="63" rx="5" ry="3" fill="#23331f"></ellipse>
-<ellipse cx="88.4" cy="64" rx="2.6" ry="1.6" fill="#fbfaf3"></ellipse>
-<circle cx="93.5" cy="61" r="2.4" fill="#23331f"></circle>
-<path d="M84 62 L72 67" stroke="#23331f" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M95 61 L98 62" stroke="#c9b98a" stroke-width="1.2"></path>
-</symbol>
-
 <symbol id="art-haenyeo" viewBox="0 0 120 100">
 <circle cx="98" cy="16" r="7" fill="#e8833a"></circle>
 <circle cx="38" cy="46" r="7.4" fill="#e6c3a0"></circle>
@@ -348,21 +335,6 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <path d="M0 86 Q10 80 20 86 T40 86 T60 86 T80 86 T100 86 T120 86 V100 H0 Z" fill="#1f5f8b"></path>
 <path d="M10 80 q-2 -8 -6 -9 M16 80 q1 -9 5 -12 M24 80 q3 -6 8 -6" stroke="#cfe1e8" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
 <path d="M84 94 q6 -4 12 0 M104 92 q6 -4 12 0" stroke="#cfe1e8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
-</symbol>
-
-<symbol id="art-lighthouse" viewBox="0 0 120 100">
-<circle cx="96" cy="18" r="7" fill="#e8833a"></circle>
-<path d="M0 82 Q10 76 20 82 T40 82 T60 82 T80 82 T100 82 T120 82 V100 H0 Z" fill="#1f5f8b"></path>
-<path d="M55 21 L14 10 L14 32 Z M69 21 L110 10 L110 32 Z" fill="#e8b923" opacity=".35"></path>
-<path d="M16 100 Q20 82 40 80 Q52 72 70 78 Q92 76 104 100 Z" fill="#0f2f45"></path>
-<path d="M50 78 L54 30 H70 L74 78 Z" fill="#fbfbf8" stroke="#0f2f45" stroke-width="1"></path>
-<path d="M52.6 46 H71.4 L72.2 57 H51.8 Z M51 67 H73 L73.7 76 H50.3 Z" fill="#c4372f"></path>
-<rect x="48.5" y="27" width="27" height="3.6" fill="#0f2f45"></rect>
-<rect x="55" y="16" width="14" height="11" fill="#e8b923" stroke="#0f2f45" stroke-width="1"></rect>
-<path d="M52 16 L62 7 L72 16 Z" fill="#0f2f45"></path>
-<rect x="59" y="64" width="6" height="11" rx="3" fill="#0f2f45"></rect>
-<path d="M18 36 q4 -5 8 0 q4 -5 8 0 M88 44 q3 -4 6 0 q3 -4 6 0 M96 30 q2.5 -3 5 0 q2.5 -3 5 0" stroke="#0f2f45" stroke-width="1.4" fill="none" stroke-linecap="round"></path>
-<path d="M6 90 q6 -3 12 0 M96 92 q6 -3 12 0" stroke="#cfe1e8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
 </symbol>
 
 <symbol id="art-chogajip" viewBox="0 0 120 100">
@@ -414,14 +386,68 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <g fill="#b9c4cc"><circle cx="16" cy="16" r="2"></circle><circle cx="34" cy="26" r="1.6"></circle><circle cx="90" cy="18" r="2"></circle><circle cx="106" cy="30" r="1.6"></circle><circle cx="22" cy="40" r="1.4"></circle><circle cx="70" cy="10" r="1.6"></circle><circle cx="112" cy="12" r="1.4"></circle><circle cx="8" cy="30" r="1.4"></circle></g>
 </symbol>
 
-<symbol id="art-suseon" viewBox="0 0 120 100">
-<path d="M30 98 Q10 70 12 44 Q26 62 34 90 Z M64 98 Q46 74 48 52 Q60 68 68 94 Z M64 98 Q82 76 84 58 Q72 72 62 94 Z M94 98 Q108 76 108 56 Q98 70 90 94 Z" fill="#2f5d3a"></path>
-<path d="M34 50 Q36 72 30 98 M64 40 Q62 68 64 98 M92 56 Q88 78 94 98" stroke="#2f5d3a" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
-<use href="#nar" transform="translate(34 40) scale(1.15)"></use>
-<use href="#nar" transform="translate(64 28) scale(1.3)"></use>
-<use href="#nar" transform="translate(92 46) scale(1.05)"></use>
-<g fill="#b9c4cc"><circle cx="12" cy="14" r="1.6"></circle><circle cx="104" cy="18" r="1.8"></circle><circle cx="20" cy="30" r="1.3"></circle><circle cx="108" cy="32" r="1.3"></circle><circle cx="46" cy="10" r="1.4"></circle><circle cx="84" cy="8" r="1.5"></circle></g>
-<path d="M0 96 Q30 90 60 95 Q90 90 120 96 V100 H0 Z" fill="#e8dbd5"></path>
+<symbol id="art-jusang" viewBox="0 0 120 100">
+<rect x="0" y="0" width="120" height="52" fill="#dfe8ee"></rect>
+<circle cx="98" cy="16" r="7" fill="#f4efe2"></circle>
+<path d="M10 16 q4 -3 8 0 M30 10 q4 -3 8 0" stroke="#9fb2bf" stroke-width="1.4" fill="none" stroke-linecap="round"></path>
+<path d="M0 52 H120 V100 H0 Z" fill="#2b5a78"></path>
+<g fill="#4a4a52" stroke="#2b2b30" stroke-width="1">
+<path d="M8 62 L8 36 L22 32 L22 62 Z"></path><path d="M22 62 L22 30 L36 27 L36 62 Z"></path>
+<path d="M36 64 L36 25 L50 22 L50 64 Z"></path><path d="M50 64 L50 23 L64 25 L64 64 Z"></path>
+<path d="M64 64 L64 27 L78 31 L78 64 Z"></path><path d="M78 64 L78 32 L92 36 L92 64 Z"></path>
+<path d="M92 64 L92 38 L108 42 L108 64 Z"></path><path d="M0 64 L0 42 L8 38 L8 64 Z"></path>
+</g>
+<g stroke="#2b2b30" stroke-width=".8" opacity=".6"><path d="M15 36 V62 M29 33 V62 M43 28 V64 M57 27 V64 M71 30 V64 M85 34 V64 M100 40 V64"></path></g>
+<g fill="#fbfcfd" stroke="#b9c7d1" stroke-width=".8">
+<path d="M8 36 L22 32 L22 36 Q15 39 8 38 Z"></path><path d="M22 30 L36 27 L36 32 Q29 35 22 33 Z"></path>
+<path d="M36 25 L50 22 L50 28 Q43 31 36 29 Z"></path><path d="M50 23 L64 25 L64 30 Q57 32 50 28 Z"></path>
+<path d="M64 27 L78 31 L78 35 Q71 36 64 31 Z"></path><path d="M78 32 L92 36 L92 40 Q85 41 78 36 Z"></path>
+<path d="M92 38 L108 42 L108 46 Q100 47 92 42 Z"></path><path d="M0 42 L8 38 L8 41 Q4 43 0 44 Z"></path>
+</g>
+<path d="M0 66 Q10 60 22 64 Q34 58 46 64 Q58 58 70 64 Q82 58 94 64 Q106 58 120 64 V70 H0 Z" fill="#6da4c1"></path>
+<path d="M0 78 Q12 68 26 76 Q40 66 56 76 Q72 66 88 76 Q104 66 120 76 V100 H0 Z" fill="#3b7da3"></path>
+<path d="M-2 88 Q14 76 30 86 Q46 74 62 86 Q78 74 94 86 Q108 76 122 86 V100 H0 Z" fill="#2b6a90"></path>
+<g fill="#fbfcfd"><path d="M20 76 q-4 -8 2 -12 q-1 6 4 8 q4 -6 8 -2 q-6 2 -6 8 Z"></path>
+<path d="M62 78 q-5 -10 3 -14 q-2 7 5 9 q4 -7 9 -2 q-7 2 -7 9 Z"></path>
+<path d="M96 76 q-3 -7 3 -10 q-1 5 4 7 q3 -5 7 -1 q-5 2 -5 6 Z"></path></g>
+<path d="M4 94 q6 -5 12 0 M40 96 q6 -5 12 0 M78 95 q6 -5 12 0 M104 92 q6 -5 12 0" stroke="#d7ebf5" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+</symbol>
+
+<symbol id="art-pig" viewBox="0 0 120 100">
+<circle cx="98" cy="18" r="8" fill="#e8b23a"></circle>
+<path d="M0 84 Q30 76 60 82 Q90 76 120 84 V100 H0 Z" fill="#8ea35a"></path>
+<path d="M0 90 Q40 84 80 90 T120 88 V100 H0 Z" fill="#6f8a3e"></path>
+<path d="M14 82 h10 M100 80 h12" stroke="#5f7a34" stroke-width="2" stroke-linecap="round"></path>
+<ellipse cx="60" cy="84" rx="34" ry="3.5" fill="#000" opacity=".12"></ellipse>
+<g fill="#2b2b2e">
+<rect x="36" y="68" width="9" height="15" rx="4"></rect><rect x="52" y="70" width="9" height="13" rx="4"></rect>
+<rect x="68" y="70" width="9" height="13" rx="4"></rect><rect x="82" y="68" width="9" height="15" rx="4"></rect>
+<ellipse cx="62" cy="56" rx="34" ry="19"></ellipse>
+<path d="M92 50 q10 -6 12 2" stroke="#2b2b2e" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<circle cx="31" cy="50" r="19"></circle>
+<path d="M17 38 L14 22 L28 31 Z"></path><path d="M45 36 L50 21 L56 38 Z"></path>
+</g>
+<path d="M19 38 L17 27 L26 33 Z M46 36 L49 26 L53 37 Z" fill="#e9a3a8"></path>
+<ellipse cx="20" cy="57" rx="10" ry="8" fill="#e9a3a8"></ellipse>
+<ellipse cx="17" cy="57" rx="1.6" ry="2.4" fill="#7a3a42"></ellipse><ellipse cx="23" cy="57" rx="1.6" ry="2.4" fill="#7a3a42"></ellipse>
+<circle cx="30" cy="46" r="2.6" fill="#fff"></circle><circle cx="30.6" cy="46.4" r="1.4" fill="#111"></circle>
+<circle cx="40" cy="52" r="3.2" fill="#e9a3a8" opacity=".8"></circle>
+<path d="M24 64 q5 3 10 0" stroke="#e9a3a8" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<path d="M104 10 q3 -3 6 0" stroke="#2b2b2e" stroke-width="0" fill="none"></path>
+</symbol>
+
+<symbol id="art-biyang" viewBox="0 0 120 100">
+<circle cx="24" cy="20" r="8" fill="#e8833a"></circle>
+<path d="M0 50 H120 V64 H0 Z" fill="#1f5f8b"></path>
+<path d="M46 52 Q58 33 70 30 Q84 33 96 52 Z" fill="#2f6b4a"></path>
+<path d="M70 30 Q84 33 96 52 H82 Q80 41 70 30 Z" fill="#4f8a62"></path>
+<path d="M62 36 Q70 40 78 35" stroke="#2a4f38" stroke-width="1.4" fill="none"></path>
+<path d="M0 62 H120 V74 H0 Z" fill="#3a9bb0"></path>
+<path d="M0 72 H120 V84 H0 Z" fill="#7ed0cf"></path>
+<path d="M6 58 q6 -3 12 0 M40 57 q6 -3 12 0 M100 59 q6 -3 12 0 M14 68 q6 -3 12 0 M72 67 q6 -3 12 0 M52 78 q6 -3 12 0" stroke="#cfe1e8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+<path d="M0 86 Q30 78 60 84 Q90 78 120 86 V100 H0 Z" fill="#e3d3a4"></path>
+<path d="M0 90 Q8 84 18 88 Q22 96 14 100 H0 Z M100 94 Q108 88 120 92 V100 H98 Z" fill="#0f2f45"></path>
+<path d="M18 38 q4 -5 8 0 q4 -5 8 0 M92 22 q3 -4 6 0 q3 -4 6 0" stroke="#0f2f45" stroke-width="1.4" fill="none" stroke-linecap="round"></path>
 </symbol>
 </defs>
 </svg>
@@ -515,7 +541,7 @@ function viewShop() {
 <p class="dsgt">${s.line} 라인 그림 ${list.length}가지</p>
 <div class="dsg" role="group" aria-label="${s.line} 라인 그림 고르기">${list.map(d => `<button type="button" data-design="${d.id}" aria-pressed="${d.id === st.design}"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#${d.art}" width="120" height="100"/></g></svg>${d.name}</button>`).join('')}</div>
 <section class="hero">
-  <div><p class="k">${s.line} 라인 · ${s.word}</p><h2 class="serif">${dz.main ? s.name + '의 옷' : dz.name}</h2><p>${dz.intro}</p></div>
+  <div><p class="k">${s.line} 라인 · ${s.word}</p><h2 class="serif">${dz.main ? s.name + '의 옷' : dz.name}</h2><p>${dz.intro}</p>${dz.check ? `<p class="chk">확인 필요 · ${esc(dz.check)}</p>` : ''}</div>
   <svg viewBox="0 0 120 100" role="img" aria-label="${L.designLabel(st.design)} 그림: ${dz.motif}"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
 </section>
 <div class="list">${ITEMS.map(it => `<button class="prod" type="button" data-open="${L.productId(st.design, it.id)}">
@@ -540,6 +566,7 @@ function viewDetail() {
   <div class="box"><h3>이 값인 이유</h3><ul class="why">
     <li><b>원단</b><span>${it.fabric}. 빨아도 늘어나지 않게 두께감 있는 원단을 써요.</span></li>
     <li><b>그림</b><span>${dz.motif} 그림을 날염했어요 (${it.place}). ${s.detail}를 넣었어요. 글자는 넣지 않아요.</span></li>
+    ${dz.check ? `<li><b>확인</b><span class="chk">확인 필요 · ${esc(dz.check)}</span></li>` : ''}
     <li><b>출고</b><span>제주에서 직접 포장해 보내요.</span></li>
   </ul></div>
   <div class="box"><h3>사이즈</h3>
