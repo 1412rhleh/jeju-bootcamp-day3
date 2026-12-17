@@ -31,8 +31,33 @@ test("사이즈표가 홈페이지 시안과 같다", () => {
 });
 test("옷 설명과 라인 소개에 지명 글자를 넣는다는 말이 없다", () => L.ITEMS.forEach(i => ok(!/글자/.test(i.place), i.name)));
 test("상품 번호를 만들고 다시 읽을 수 있다", () => {
-  eq(L.parseProduct(L.productId("winter", "hood")), { line: "winter", itemId: "hood" });
+  eq(L.parseProduct(L.productId("winter", "hood")), { design: "winter", line: "winter", itemId: "hood" });
+  eq(L.parseProduct("canola-tee"), { design: "canola", line: "spring", itemId: "tee" });
   eq(L.parseProduct("winter-socks"), null); eq(L.parseProduct("moon-tee"), null);
+});
+
+// ── 디자인 ──
+test("그림이 14개다: 봄 4, 여름 4, 가을 3, 겨울 3 (라인마다 기본 그림 1개 + 새 그림 2~3개)", () => {
+  eq(L.DESIGN_LIST.length, 14);
+  eq(L.LINE_ORDER.map(k => L.designsOf(k).length), [4, 4, 3, 3]);
+  eq(L.LINE_ORDER.map(k => L.designsOf(k).filter(d => !d.main).length), [3, 3, 2, 2]);
+});
+test("라인마다 기본 그림이 맨 앞이고, id는 하이픈이 없다", () => {
+  L.LINE_ORDER.forEach(k => { eq(L.designsOf(k)[0].id, k); ok(L.designsOf(k)[0].main); });
+  L.DESIGN_LIST.forEach(d => ok(!d.id.includes("-"), d.id));
+});
+test("그림 id, 이름, 그림 설명이 서로 겹치지 않는다", () => {
+  ["id", "name", "motif", "intro"].forEach(f => eq(new Set(L.DESIGN_LIST.map(d => d[f])).size, 14, f));
+});
+test("그림 설명에 글자를 넣는다는 말이 없고, 옷에 쓸 그림 이름이 붙는다", () => {
+  L.DESIGN_LIST.forEach(d => { ok(!/글자/.test(d.intro), d.id); ok(d.art === "art-" + d.id); });
+  eq(L.designLabel("winter"), "동백"); eq(L.designLabel("canola"), "한라 유채꽃밭"); eq(L.designLabel("suseon"), "동백 수선화");
+});
+test("새 그림 옷도 가격이 같고 합계가 맞다", () => eq(L.totals([{ pid: "dolphin-mtm", size: "M", qty: 1 }, { pid: "gamgyul-tee", size: "L", qty: 1 }]), { goods: 98000, ship: 0, total: 98000, count: 2, toFree: 0 }));
+test("새 그림은 판매자 시트에 그림 이름이 나온다", () => {
+  const o = { no: "N", at: "a", ts: 1, items: [{ pid: "haenyeo-hood", size: "M", qty: 1 }, { pid: "summer-tee", size: "M", qty: 1 }] };
+  eq(L.itemText(o.items[0]), "바당 해녀 물질 후디 M × 1"); eq(L.itemText(o.items[1]), "바당 반팔 티셔츠 M × 1");
+  eq(L.itemRows([o], {}).map(r => r.slice(3, 5)), [["바당", "해녀 물질 후디"], ["바당", "반팔 티셔츠"]]);
 });
 
 // ── 계절 ──

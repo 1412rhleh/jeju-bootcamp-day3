@@ -13,6 +13,29 @@
   };
   const LINE_ORDER = ['spring', 'summer', 'autumn', 'winter'];
 
+  /* 디자인(그림) 14개: 라인마다 기본 그림 1개 + 새 그림 2~3개. id가 라인 이름과 같은 것이 기본 그림이다.
+     상품 번호는 '디자인id-옷id' (예: spring-tee, canola-hood). 디자인 id에는 하이픈을 쓰지 않는다. */
+  const DESIGN_LIST = [
+    { id: 'spring', line: 'spring', name: '한라산', motif: '한라산 · 오름 · 억새', intro: '한라산과 오름, 억새를 그렸어요.' },
+    { id: 'canola', line: 'spring', name: '유채꽃밭', motif: '유채꽃 · 노란 꽃밭', intro: '바람에 흔들리는 노란 유채꽃밭을 그렸어요.' },
+    { id: 'pony', line: 'spring', name: '조랑말', motif: '제주 조랑말 · 초원', intro: '초원에서 풀을 뜯는 제주 조랑말을 그렸어요.' },
+    { id: 'pang', line: 'spring', name: '팽나무', motif: '팽나무 · 까치', intro: '마을을 지켜 온 큰 팽나무와 까치를 그렸어요.' },
+    { id: 'summer', line: 'summer', name: '성산일출봉', motif: '성산일출봉 · 해녀 · 파도', intro: '해 뜨는 성산과 물질하는 해녀를 그렸어요.' },
+    { id: 'haenyeo', line: 'summer', name: '해녀 물질', motif: '해녀 · 테왁 · 망사리', intro: '바다 위 테왁과 물질하는 해녀를 그렸어요.' },
+    { id: 'dolphin', line: 'summer', name: '남방큰돌고래', motif: '남방큰돌고래 · 파도', intro: '제주 바다를 뛰어오르는 남방큰돌고래를 그렸어요.' },
+    { id: 'lighthouse', line: 'summer', name: '등대', motif: '등대 · 갈매기 · 바다', intro: '바닷가 현무암 위에 선 등대와 갈매기를 그렸어요.' },
+    { id: 'autumn', line: 'autumn', name: '돌하르방', motif: '돌하르방 · 돌담', intro: '돌담 앞에 선 돌하르방을 그렸어요.' },
+    { id: 'chogajip', line: 'autumn', name: '초가집', motif: '초가집 · 정낭 · 돌담', intro: '돌담 마당에 정낭이 걸린 초가집을 그렸어요.' },
+    { id: 'gamgyul', line: 'autumn', name: '감귤', motif: '감귤 · 귤나무 가지', intro: '가지마다 주렁주렁 열린 제주 감귤을 그렸어요.' },
+    { id: 'winter', line: 'winter', name: '동백꽃', motif: '동백꽃 · 꽃잎', intro: '가지 위로 활짝 핀 동백을 그렸어요.' },
+    { id: 'noru', line: 'winter', name: '눈 덮인 한라산', motif: '눈 덮인 한라산 · 노루', intro: '눈 덮인 한라산 아래 서 있는 노루를 그렸어요.' },
+    { id: 'suseon', line: 'winter', name: '수선화', motif: '제주 수선화 · 잎', intro: '한겨울 눈 속에서 피는 제주 수선화를 그렸어요.' }
+  ].map(d => ({ ...d, art: 'art-' + d.id, main: d.id === d.line }));
+  const DESIGNS = {}; DESIGN_LIST.forEach(d => DESIGNS[d.id] = d);
+  const designsOf = line => DESIGN_LIST.filter(d => d.line === line);
+  /* 옷 이름 앞에 붙는 말: 기본 그림은 라인 이름만 (한라), 새 그림은 라인 + 그림 이름 (한라 유채꽃밭) */
+  const designLabel = id => { const d = DESIGNS[id]; return d ? (d.main ? LINES[d.line].line : LINES[d.line].line + ' ' + d.name) : ''; };
+
   const ITEMS = [
     { id: 'tee', name: '반팔 티셔츠', price: 39000, fabric: '면 100%', place: '등에 큰 그림', view: '뒷모습' },
     { id: 'mtm', name: '맨투맨', price: 59000, fabric: '면 100%', place: '가슴에 작은 그림', view: '앞모습' },
@@ -29,8 +52,8 @@
 
   const won = n => Number(n).toLocaleString('ko-KR') + '원';
   const item = id => ITEMS.find(i => i.id === id);
-  const productId = (line, itemId) => line + '-' + itemId;
-  const parseProduct = pid => { const [line, itemId] = String(pid).split('-'); return LINES[line] && item(itemId) ? { line, itemId } : null; };
+  const productId = (designId, itemId) => designId + '-' + itemId;
+  const parseProduct = pid => { const [design, itemId] = String(pid).split('-'), d = DESIGNS[design]; return d && item(itemId) ? { design, line: d.line, itemId } : null; };
 
   /* 달로 계절 라인 고르기: 3~5 봄, 6~8 여름, 9~11 가을, 12~2 겨울 */
   const lineOfMonth = m => (m >= 3 && m <= 5) ? 'spring' : (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : 'winter';
@@ -88,7 +111,7 @@
   /* ── 판매자 시트 ── */
   const STATUS = ['접수', '상품 준비', '발송', '배송 완료', '취소'];
   const statusOf = (o, map) => o.cancel ? '취소' : (map && map[o.no]) || '접수';
-  const itemText = c => { const p = parseProduct(c.pid), it = p && item(p.itemId); return it ? LINES[p.line].line + ' ' + it.name + ' ' + c.size + ' × ' + c.qty : '알 수 없는 상품'; };
+  const itemText = c => { const p = parseProduct(c.pid), it = p && item(p.itemId); return it ? designLabel(p.design) + ' ' + it.name + ' ' + c.size + ' × ' + c.qty : '알 수 없는 상품'; };
 
   const ORDER_HEAD = ['주문 번호', '주문 시각', '상태', '받는 분', '휴대폰', '주소', '배송 요청', '주문 상품', '수량', '상품 금액', '배송비', '합계', '결제 방법'];
   /* 주문 하나 = 한 줄 (최근 주문이 위) */
@@ -104,7 +127,7 @@
     const rows = [];
     [...orders].sort((a, b) => (b.ts || 0) - (a.ts || 0)).forEach(o => (o.items || []).forEach(c => {
       const p = parseProduct(c.pid), it = p && item(p.itemId); if (!it) return;
-      rows.push([o.no, o.at, statusOf(o, map), LINES[p.line].line, it.name, c.size, c.qty, it.price, it.price * c.qty]);
+      rows.push([o.no, o.at, statusOf(o, map), LINES[p.line].line, DESIGNS[p.design].main ? it.name : DESIGNS[p.design].name + ' ' + it.name, c.size, c.qty, it.price, it.price * c.qty]);
     }));
     return rows;
   }
@@ -116,7 +139,7 @@
     return { count, sales, by };
   }
 
-  window.ModaLogic = { LINES, LINE_ORDER, ITEMS, SIZES, SIZE_TABLE, SHIP_FEE, FREE_SHIP, PAY, STATUS,
+  window.ModaLogic = { LINES, LINE_ORDER, DESIGNS, DESIGN_LIST, designsOf, designLabel, ITEMS, SIZES, SIZE_TABLE, SHIP_FEE, FREE_SHIP, PAY, STATUS,
     won, item, productId, parseProduct, lineOfMonth, totals, addToCart, recommendSize, checkOrder, orderNo, orderCode,
     statusOf, itemText, ORDER_HEAD, orderRows, ITEM_HEAD, itemRows, sellerSummary };
 })();

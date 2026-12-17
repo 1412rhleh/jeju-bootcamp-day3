@@ -36,6 +36,11 @@ header small{display:block;font-size:13px;opacity:.75;font-family:"IBM Plex Sans
 .chips button{min-height:52px;padding:4px 2px;border-radius:16px;border:2px solid var(--ink);background:transparent;font-weight:700;line-height:1.15}
 .chips small{display:block;font-weight:400;font-size:13px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dsg{display:flex;gap:8px;overflow-x:auto;padding:0 18px 12px;scroll-snap-type:x proximity}
+.dsg button{flex:none;scroll-snap-align:start;display:grid;justify-items:center;align-content:start;gap:2px;width:88px;padding:6px 4px 8px;border-radius:14px;border:2px solid transparent;background:var(--card);font-size:13px;font-weight:700;line-height:1.15;text-align:center}
+.dsg svg{width:64px;height:54px}
+.dsg button[aria-pressed=true]{border-color:var(--ink)}
+.dsgt{margin:0;padding:0 18px 6px;font-size:14px;font-weight:700}
 .hero{margin:0 18px;padding:18px;border-radius:22px;background:var(--softL);color:var(--inkL);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:8px}
 .hero p{margin:0}
 .hero .k{font-weight:700;color:var(--accL);font-size:14px}
@@ -257,6 +262,167 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <path d="M54 57 H66 M47 68 Q60 62 73 68 M49 78 Q60 74 71 78" stroke="#3d3835" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
 <g fill="#4a433e"><circle cx="48" cy="86" r="1.3"></circle><circle cx="72" cy="30" r="1.1"></circle><circle cx="70" cy="86" r="1.5"></circle><circle cx="46" cy="44" r="1"></circle></g>
 </symbol>
+<!-- ── 새 그림 10개 (봄 3, 여름 3, 가을 2, 겨울 2) ── -->
+<g id="gam"><ellipse rx="10" ry="8.8" fill="#e08a2a"></ellipse><path d="M-6.5 -2 Q-3 -7 3 -6.6" stroke="#f4b45e" stroke-width="1.8" fill="none" stroke-linecap="round"></path><circle cy="-8.2" r="1.7" fill="#4f6b2e"></circle><path d="M0 -8.4 Q5 -12 9 -9 Q5 -7 0 -8.4Z" fill="#4f6b2e"></path></g>
+<g id="nar"><g fill="#fbf7f3" stroke="#2a1715" stroke-width=".9"><ellipse cy="-7" rx="4.4" ry="7.2"></ellipse><ellipse cy="-7" rx="4.4" ry="7.2" transform="rotate(60)"></ellipse><ellipse cy="-7" rx="4.4" ry="7.2" transform="rotate(120)"></ellipse><ellipse cy="-7" rx="4.4" ry="7.2" transform="rotate(180)"></ellipse><ellipse cy="-7" rx="4.4" ry="7.2" transform="rotate(240)"></ellipse><ellipse cy="-7" rx="4.4" ry="7.2" transform="rotate(300)"></ellipse></g><circle r="4.4" fill="#e8a317" stroke="#b57a0c" stroke-width=".9"></circle><circle r="2" fill="#c9650a"></circle></g>
+
+<symbol id="art-canola" viewBox="0 0 120 100">
+<circle cx="98" cy="16" r="8" fill="#d9b23a"></circle>
+<path d="M0 52 Q30 38 60 48 Q90 38 120 50 V64 H0 Z" fill="#8ea35a"></path>
+<path d="M0 62 H120 V100 H0 Z" fill="#6f8a3e"></path>
+<path d="M12 100 V70 M26 100 V64 M40 100 V72 M54 100 V62 M68 100 V70 M82 100 V64 M96 100 V72 M108 100 V66 M19 100 V79 M47 100 V80 M75 100 V79 M102 100 V81" stroke="#4f7326" stroke-width="1.7" fill="none"></path>
+<g fill="#e8b923">
+<circle cx="12" cy="68" r="3.4"></circle><circle cx="8.5" cy="72" r="3.2"></circle><circle cx="15.5" cy="72" r="3.2"></circle>
+<circle cx="26" cy="62" r="3.4"></circle><circle cx="22.5" cy="66" r="3.2"></circle><circle cx="29.5" cy="66" r="3.2"></circle>
+<circle cx="40" cy="70" r="3.4"></circle><circle cx="36.5" cy="74" r="3.2"></circle><circle cx="43.5" cy="74" r="3.2"></circle>
+<circle cx="54" cy="60" r="3.4"></circle><circle cx="50.5" cy="64" r="3.2"></circle><circle cx="57.5" cy="64" r="3.2"></circle>
+<circle cx="68" cy="68" r="3.4"></circle><circle cx="64.5" cy="72" r="3.2"></circle><circle cx="71.5" cy="72" r="3.2"></circle>
+<circle cx="82" cy="62" r="3.4"></circle><circle cx="78.5" cy="66" r="3.2"></circle><circle cx="85.5" cy="66" r="3.2"></circle>
+<circle cx="96" cy="70" r="3.4"></circle><circle cx="92.5" cy="74" r="3.2"></circle><circle cx="99.5" cy="74" r="3.2"></circle>
+<circle cx="108" cy="64" r="3.4"></circle><circle cx="104.5" cy="68" r="3.2"></circle><circle cx="111.5" cy="68" r="3.2"></circle>
+<circle cx="19" cy="77" r="3.2"></circle><circle cx="15.5" cy="81" r="3"></circle><circle cx="22.5" cy="81" r="3"></circle>
+<circle cx="47" cy="78" r="3.2"></circle><circle cx="43.5" cy="82" r="3"></circle><circle cx="50.5" cy="82" r="3"></circle>
+<circle cx="75" cy="77" r="3.2"></circle><circle cx="71.5" cy="81" r="3"></circle><circle cx="78.5" cy="81" r="3"></circle>
+<circle cx="102" cy="79" r="3.2"></circle><circle cx="98.5" cy="83" r="3"></circle><circle cx="105.5" cy="83" r="3"></circle>
+</g>
+<path d="M30 20 q3 -3 6 0 q3 -3 6 0 M60 12 q2.5 -2.5 5 0 q2.5 -2.5 5 0" stroke="#23331f" stroke-width="1.3" fill="none"></path>
+</symbol>
+
+<symbol id="art-pony" viewBox="0 0 120 100">
+<circle cx="24" cy="18" r="8" fill="#d9b23a"></circle>
+<path d="M0 72 Q30 54 60 66 Q92 54 120 68 V100 H0 Z" fill="#8ea35a"></path>
+<path d="M0 86 Q40 74 80 84 Q104 78 120 84 V100 H0 Z" fill="#6f8a3e"></path>
+<path d="M34 58 Q20 60 22 82 Q27 70 37 66 Z" fill="#2b1a10"></path>
+<path d="M42 66 V88 M50 68 V90 M72 68 V90 M80 66 V88" stroke="#5a341c" stroke-width="4.6" stroke-linecap="round"></path>
+<ellipse cx="60" cy="60" rx="25" ry="12" fill="#7a4a2a"></ellipse>
+<path d="M76 54 Q82 38 90 32 L98 38 Q92 48 88 62 Z" fill="#7a4a2a"></path>
+<path d="M90 32 Q100 26 108 34 Q112 40 108 45 Q100 47 96 40 Z" fill="#7a4a2a"></path>
+<path d="M92 31 L93 23 L97 30 Z" fill="#5a341c"></path>
+<path d="M89 30 Q79 40 83 57 Q86 43 94 35 Z" fill="#2b1a10"></path>
+<circle cx="102" cy="35" r="1.3" fill="#23331f"></circle>
+<path d="M12 92 q2 -8 4 0 M20 94 q2 -9 5 0 M96 92 q2 -8 4 0 M104 94 q2 -9 5 0" stroke="#4f7326" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+</symbol>
+
+<symbol id="art-pang" viewBox="0 0 120 100">
+<circle cx="100" cy="16" r="8" fill="#d9b23a"></circle>
+<path d="M0 90 Q30 82 60 88 Q90 82 120 90 V100 H0 Z" fill="#8ea35a"></path>
+<path d="M54 100 Q52 80 56 66 M56 68 Q50 60 38 56 M58 68 Q68 60 80 54 M60 82 Q70 76 84 76" stroke="#5a3a2a" stroke-width="5" fill="none" stroke-linecap="round"></path>
+<g fill="#4f7326"><circle cx="60" cy="34" r="17"></circle><circle cx="38" cy="42" r="13"></circle><circle cx="82" cy="40" r="14"></circle><circle cx="50" cy="22" r="11"></circle><circle cx="72" cy="22" r="11"></circle><circle cx="25" cy="54" r="9"></circle><circle cx="96" cy="52" r="9"></circle></g>
+<g fill="#6f8a3e"><circle cx="56" cy="30" r="8"></circle><circle cx="38" cy="40" r="6"></circle><circle cx="80" cy="36" r="7"></circle><circle cx="70" cy="46" r="6"></circle><circle cx="46" cy="50" r="5"></circle></g>
+<g fill="#8ea35a"><circle cx="62" cy="26" r="4"></circle><circle cx="34" cy="38" r="3"></circle><circle cx="84" cy="34" r="3.4"></circle></g>
+<ellipse cx="88" cy="63" rx="5" ry="3" fill="#23331f"></ellipse>
+<ellipse cx="88.4" cy="64" rx="2.6" ry="1.6" fill="#fbfaf3"></ellipse>
+<circle cx="93.5" cy="61" r="2.4" fill="#23331f"></circle>
+<path d="M84 62 L72 67" stroke="#23331f" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M95 61 L98 62" stroke="#c9b98a" stroke-width="1.2"></path>
+</symbol>
+
+<symbol id="art-haenyeo" viewBox="0 0 120 100">
+<circle cx="98" cy="16" r="7" fill="#e8833a"></circle>
+<circle cx="38" cy="46" r="7.4" fill="#e6c3a0"></circle>
+<path d="M30.4 44 Q38 33 45.6 44 Z" fill="#fbfbf8"></path>
+<rect x="32.6" y="44" width="10.8" height="4.2" rx="2.1" fill="#0f2f45"></rect>
+<circle cx="84" cy="46" r="9.4" fill="#e8833a"></circle>
+<path d="M77 42 Q84 37 91 42" stroke="#fbfbf8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+<path d="M0 52 Q10 47 20 52 T40 52 T60 52 T80 52 T100 52 T120 52 V100 H0 Z" fill="#1f5f8b"></path>
+<path d="M0 74 Q10 69 20 74 T40 74 T60 74 T80 74 T100 74 T120 74 V100 H0 Z" fill="#0f2f45"></path>
+<path d="M36 55 Q41 72 52 84 L58 80 Q50 68 46 55 Z" fill="#0f2f45" stroke="#5d8fb3" stroke-width=".8"></path>
+<path d="M52 84 L50 94 M58 80 L66 90" stroke="#5d8fb3" stroke-width="3" stroke-linecap="round" fill="none"></path>
+<path d="M44 92 L56 97 L48 100 Z M62 88 L74 90 L66 95 Z" fill="#e8833a"></path>
+<path d="M76 56 Q84 84 92 56" fill="none" stroke="#cfe1e8" stroke-width="1.5"></path>
+<path d="M79 62 H89 M80.5 68 H87.5 M82.5 74 H85.5 M80 57 L84 77 M88 57 L84 77" stroke="#cfe1e8" stroke-width="1" fill="none"></path>
+<g fill="#cfe1e8"><circle cx="82" cy="70" r="2.2"></circle><circle cx="87" cy="66" r="2"></circle><circle cx="84" cy="74" r="1.8"></circle></g>
+<g fill="none" stroke="#cfe1e8" stroke-width="1.1"><circle cx="60" cy="62" r="2.6"></circle><circle cx="66" cy="54.5" r="1.8"></circle><circle cx="22" cy="84" r="2.4"></circle><circle cx="104" cy="66" r="2"></circle></g>
+</symbol>
+
+<symbol id="art-dolphin" viewBox="0 0 120 100">
+<circle cx="20" cy="20" r="9" fill="#e8833a"></circle>
+<path d="M0 76 Q10 70 20 76 T40 76 T60 76 T80 76 T100 76 T120 76 V100 H0 Z" fill="#5d8fb3"></path>
+<path d="M22 64 C30 34 66 22 92 42 C98 46 102 52 104 58 C90 50 74 48 60 52 C46 56 34 62 22 64 Z" fill="#1f5f8b"></path>
+<path d="M32 62 C46 52 68 47 90 49 C94 52 98 56 100 58 C86 53 70 53 58 57 C48 60 40 62 32 62 Z" fill="#cfe1e8"></path>
+<path d="M22 64 L8 57 L13 65.5 L7 74 Z" fill="#1f5f8b"></path>
+<path d="M54 29 Q62 19 68 34 Z" fill="#0f2f45"></path>
+<path d="M62 52 Q67 63 58 67 Q58 59 62 52 Z" fill="#0f2f45"></path>
+<path d="M92 42 Q104 40 111 46 Q104 51 96 50 Z" fill="#1f5f8b"></path>
+<circle cx="90" cy="44" r="1.9" fill="#cfe1e8"></circle><circle cx="90.3" cy="44" r=".9" fill="#0f2f45"></circle>
+<path d="M0 86 Q10 80 20 86 T40 86 T60 86 T80 86 T100 86 T120 86 V100 H0 Z" fill="#1f5f8b"></path>
+<path d="M10 80 q-2 -8 -6 -9 M16 80 q1 -9 5 -12 M24 80 q3 -6 8 -6" stroke="#cfe1e8" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<path d="M84 94 q6 -4 12 0 M104 92 q6 -4 12 0" stroke="#cfe1e8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+</symbol>
+
+<symbol id="art-lighthouse" viewBox="0 0 120 100">
+<circle cx="96" cy="18" r="7" fill="#e8833a"></circle>
+<path d="M0 82 Q10 76 20 82 T40 82 T60 82 T80 82 T100 82 T120 82 V100 H0 Z" fill="#1f5f8b"></path>
+<path d="M55 21 L14 10 L14 32 Z M69 21 L110 10 L110 32 Z" fill="#e8b923" opacity=".35"></path>
+<path d="M16 100 Q20 82 40 80 Q52 72 70 78 Q92 76 104 100 Z" fill="#0f2f45"></path>
+<path d="M50 78 L54 30 H70 L74 78 Z" fill="#fbfbf8" stroke="#0f2f45" stroke-width="1"></path>
+<path d="M52.6 46 H71.4 L72.2 57 H51.8 Z M51 67 H73 L73.7 76 H50.3 Z" fill="#c4372f"></path>
+<rect x="48.5" y="27" width="27" height="3.6" fill="#0f2f45"></rect>
+<rect x="55" y="16" width="14" height="11" fill="#e8b923" stroke="#0f2f45" stroke-width="1"></rect>
+<path d="M52 16 L62 7 L72 16 Z" fill="#0f2f45"></path>
+<rect x="59" y="64" width="6" height="11" rx="3" fill="#0f2f45"></rect>
+<path d="M18 36 q4 -5 8 0 q4 -5 8 0 M88 44 q3 -4 6 0 q3 -4 6 0 M96 30 q2.5 -3 5 0 q2.5 -3 5 0" stroke="#0f2f45" stroke-width="1.4" fill="none" stroke-linecap="round"></path>
+<path d="M6 90 q6 -3 12 0 M96 92 q6 -3 12 0" stroke="#cfe1e8" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+</symbol>
+
+<symbol id="art-chogajip" viewBox="0 0 120 100">
+<circle cx="98" cy="14" r="8" fill="#d8c7a6"></circle>
+<path d="M0 90 H120 V100 H0 Z" fill="#4a433e"></path>
+<rect x="26" y="52" width="68" height="28" fill="#6b625c"></rect>
+<path d="M14 58 Q40 22 60 22 Q80 22 106 58 Q60 47 14 58 Z" fill="#b08a4a"></path>
+<path d="M24 53 Q60 41 96 53 M31 46 Q60 35 89 46 M39 39 Q60 30 81 39" stroke="#7a5a2f" stroke-width="1.7" fill="none"></path>
+<path d="M42 31 V51 M60 25 V47 M78 31 V51" stroke="#7a5a2f" stroke-width="1.2" opacity=".8"></path>
+<rect x="52" y="60" width="16" height="20" fill="#3d3835"></rect>
+<rect x="30" y="62" width="9" height="9" fill="#3d3835"></rect><rect x="81" y="62" width="9" height="9" fill="#3d3835"></rect>
+<path d="M0 74 H36 V92 H0 Z M84 74 H120 V92 H84 Z" fill="#6b625c"></path>
+<path d="M0 83 H36 M84 83 H120 M10 74 V83 M24 74 V83 M96 74 V83 M110 74 V83 M17 83 V92 M31 83 V92 M89 83 V92 M103 83 V92" stroke="#3d3835" stroke-width="1.2"></path>
+<rect x="36" y="70" width="5" height="26" fill="#3d3835"></rect><rect x="79" y="70" width="5" height="26" fill="#3d3835"></rect>
+<path d="M34 77 H86 M34 84 H86" stroke="#7a5a2f" stroke-width="2.8" stroke-linecap="round"></path>
+<path d="M44 96 H76" stroke="#7a5a2f" stroke-width="2.8" stroke-linecap="round"></path>
+</symbol>
+
+<symbol id="art-gamgyul" viewBox="0 0 120 100">
+<path d="M0 22 Q30 30 60 44 Q86 54 120 50" stroke="#5a3a2a" stroke-width="3.4" fill="none" stroke-linecap="round"></path>
+<path d="M32 31 Q30 46 36 56 M62 45 Q64 62 58 72 M90 52 Q94 66 100 76 M16 24 Q12 36 16 46 M76 50 Q78 58 78 62" stroke="#5a3a2a" stroke-width="2" fill="none" stroke-linecap="round"></path>
+<g fill="#4f6b2e">
+<ellipse cx="22" cy="20" rx="10" ry="4.2" transform="rotate(-20 22 20)"></ellipse><ellipse cx="46" cy="30" rx="10" ry="4.2" transform="rotate(25 46 30)"></ellipse>
+<ellipse cx="72" cy="40" rx="10" ry="4.2" transform="rotate(-30 72 40)"></ellipse><ellipse cx="104" cy="44" rx="10" ry="4.2" transform="rotate(-15 104 44)"></ellipse>
+<ellipse cx="14" cy="38" rx="9" ry="3.8" transform="rotate(70 14 38)"></ellipse><ellipse cx="48" cy="58" rx="9" ry="3.8" transform="rotate(-50 48 58)"></ellipse>
+<ellipse cx="88" cy="64" rx="9" ry="3.8" transform="rotate(50 88 64)"></ellipse><ellipse cx="110" cy="62" rx="9" ry="3.8" transform="rotate(-60 110 62)"></ellipse>
+</g>
+<g fill="#6f8a3e"><ellipse cx="34" cy="24" rx="7" ry="3" transform="rotate(30 34 24)"></ellipse><ellipse cx="84" cy="46" rx="7" ry="3" transform="rotate(-25 84 46)"></ellipse><ellipse cx="60" cy="86" rx="7" ry="3" transform="rotate(-20 60 86)"></ellipse></g>
+<use href="#gam" transform="translate(36 63)"></use>
+<use href="#gam" transform="translate(58 80) scale(1.05)"></use>
+<use href="#gam" transform="translate(100 82) scale(.95)"></use>
+<use href="#gam" transform="translate(16 54) scale(.9)"></use>
+<use href="#gam" transform="translate(78 64) scale(.85)"></use>
+</symbol>
+
+<symbol id="art-noru" viewBox="0 0 120 100">
+<path d="M0 78 Q24 58 42 46 Q54 38 60 20 Q66 38 78 46 Q98 58 120 78 Z" fill="#7d6b66"></path>
+<path d="M47 36 Q54 30 60 20 Q66 30 73 36 Q66 41 60 35 Q54 42 47 36 Z" fill="#fbf7f3" stroke="#2a1715" stroke-width="1"></path>
+<path d="M78 46 Q86 50 93 55 Q87 58 82 55 Q80 51 78 46 Z M27 55 Q35 51 42 46 Q47 52 40 56 Q33 55 27 59 Z" fill="#fbf7f3" stroke="#2a1715" stroke-width="1"></path>
+<path d="M0 85 Q30 75 60 83 Q92 75 120 85 V100 H0 Z" fill="#fbf7f3" stroke="#2a1715" stroke-width="1"></path>
+<path d="M44 78 V93 M50 80 V95 M72 80 V95 M78 78 V93" stroke="#5a3a2a" stroke-width="3" stroke-linecap="round"></path>
+<ellipse cx="62" cy="73" rx="20" ry="10" fill="#8a5a3a"></ellipse>
+<ellipse cx="44.5" cy="73" rx="3.6" ry="6" fill="#fbf7f3"></ellipse>
+<path d="M76 67 Q82 55 88 49 L95 54 Q90 63 86 73 Z" fill="#8a5a3a"></path>
+<path d="M88 49 Q96 43 104 49 Q106 53 102 55 Q96 55 94 53 Z" fill="#8a5a3a"></path>
+<path d="M90 48 L86 42 L94 46 Z" fill="#5a3a2a"></path>
+<path d="M93 45 L92 35 M92 39 L96 35 M92 37 L88 33" stroke="#5a3a2a" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<circle cx="104" cy="50" r="1.4" fill="#2a1715"></circle><circle cx="97.5" cy="49" r="1.1" fill="#2a1715"></circle>
+<g fill="#b9c4cc"><circle cx="16" cy="16" r="2"></circle><circle cx="34" cy="26" r="1.6"></circle><circle cx="90" cy="18" r="2"></circle><circle cx="106" cy="30" r="1.6"></circle><circle cx="22" cy="40" r="1.4"></circle><circle cx="70" cy="10" r="1.6"></circle><circle cx="112" cy="12" r="1.4"></circle><circle cx="8" cy="30" r="1.4"></circle></g>
+</symbol>
+
+<symbol id="art-suseon" viewBox="0 0 120 100">
+<path d="M30 98 Q10 70 12 44 Q26 62 34 90 Z M64 98 Q46 74 48 52 Q60 68 68 94 Z M64 98 Q82 76 84 58 Q72 72 62 94 Z M94 98 Q108 76 108 56 Q98 70 90 94 Z" fill="#2f5d3a"></path>
+<path d="M34 50 Q36 72 30 98 M64 40 Q62 68 64 98 M92 56 Q88 78 94 98" stroke="#2f5d3a" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+<use href="#nar" transform="translate(34 40) scale(1.15)"></use>
+<use href="#nar" transform="translate(64 28) scale(1.3)"></use>
+<use href="#nar" transform="translate(92 46) scale(1.05)"></use>
+<g fill="#b9c4cc"><circle cx="12" cy="14" r="1.6"></circle><circle cx="104" cy="18" r="1.8"></circle><circle cx="20" cy="30" r="1.3"></circle><circle cx="108" cy="32" r="1.3"></circle><circle cx="46" cy="10" r="1.4"></circle><circle cx="84" cy="8" r="1.5"></circle></g>
+<path d="M0 96 Q30 90 60 95 Q90 90 120 96 V100 H0 Z" fill="#e8dbd5"></path>
+</symbol>
 </defs>
 </svg>
 <div id="app">
@@ -284,7 +450,7 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <script>
 {
 const L = window.ModaLogic;
-const { LINES, LINE_ORDER, ITEMS, SIZES, SIZE_TABLE, PAY, won } = L;
+const { LINES, LINE_ORDER, DESIGNS, ITEMS, SIZES, SIZE_TABLE, PAY, won } = L;
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -294,12 +460,14 @@ function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } ca
 const saved = load();
 const st = {
   line: LINES[saved.line] ? saved.line : L.lineOfMonth(new Date().getMonth() + 1),
+  design: null,
   cart: Array.isArray(saved.cart) ? saved.cart.filter(c => L.parseProduct(c.pid) && SIZES.includes(c.size) && c.qty > 0) : [],
   orders: Array.isArray(saved.orders) ? saved.orders : [],
   draft: saved.draft || {},
   pid: null, size: null, qty: 1, chest: '', step: null, errs: {}, last: null
 };
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ line: st.line, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {} }
+st.design = DESIGNS[saved.design] && DESIGNS[saved.design].line === st.line ? saved.design : st.line;
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {} }
 
 /* ── 옷 그림 (홈페이지 시안과 같은 모양) ── */
 const TEE = 'M62 28 L86 18 Q100 30 114 18 L138 28 L176 58 L158 84 L140 72 L140 182 L60 182 L60 72 L42 84 L24 58 Z';
@@ -312,9 +480,9 @@ const SHAPE = {
   mtm: { d: MTM, band: LONG_BAND, art: [70, 46, 60, 52], top: '', lines: 'M86 20 Q100 38 114 20 M89 22 Q100 34 111 22', seams: 'M62 30 Q58 60 54 90 M138 30 Q142 60 146 90', folds: 'M74 110 Q78 140 72 170 M126 112 Q122 140 128 170 M30 110 Q34 130 32 160 M170 110 Q166 130 168 160' },
   hood: { d: HOOD, band: LONG_BAND, art: [64, 66, 72, 62], top: 'M66 36 Q68 12 100 10 Q132 12 134 36 Q100 54 66 36 Z', lines: 'M100 10 L100 45', seams: 'M64 36 Q58 62 54 90 M136 36 Q142 62 146 90', folds: 'M74 136 Q78 154 72 174 M126 136 Q122 154 128 174 M30 110 Q34 130 32 160 M170 110 Q166 130 168 160' }
 };
-function garment(line, itemId, label) {
-  const s = LINES[line], p = SHAPE[itemId], it = L.item(itemId);
-  return `<svg class="gar" viewBox="0 0 200 200" role="img" aria-label="${esc(label || s.line + ' 라인 ' + it.name + ' ' + it.view)}">
+function garment(designId, itemId, label) {
+  const dz = DESIGNS[designId], line = dz.line, s = LINES[line], p = SHAPE[itemId], it = L.item(itemId);
+  return `<svg class="gar" viewBox="0 0 200 200" role="img" aria-label="${esc(label || L.designLabel(designId) + ' ' + it.name + ' ' + it.view)}">
 <ellipse cx="100" cy="189" rx="66" ry="5" fill="${s.ink}" opacity=".1"/>
 <path d="${p.d}" fill="${s.shirt}" stroke="${s.ink}" stroke-width="2" stroke-linejoin="round"/>
 <path d="${p.folds}" fill="none" stroke="${s.ink}" stroke-width="1.2" stroke-linecap="round" opacity=".12"/>
@@ -322,7 +490,7 @@ function garment(line, itemId, label) {
 <path d="${p.band}" fill="url(#p-${line})" stroke="${s.ink}" stroke-width="1.2"/>
 ${p.top ? `<path d="${p.top}" fill="${s.shirt}" stroke="${s.ink}" stroke-width="2" stroke-linejoin="round"/>` : ''}
 <path d="${p.lines}" fill="none" stroke="${s.ink}" stroke-width="1.6" stroke-linecap="round"/>
-<g filter="url(#ink)" opacity=".95"><use href="#art-${line}" x="${p.art[0]}" y="${p.art[1]}" width="${p.art[2]}" height="${p.art[3]}"/></g>
+<g filter="url(#ink)" opacity=".95"><use href="#${dz.art}" x="${p.art[0]}" y="${p.art[1]}" width="${p.art[2]}" height="${p.art[3]}"/></g>
 </svg>`;
 }
 
@@ -342,33 +510,36 @@ function mix(a, b, t) {
 
 /* ── 화면들 ── */
 function viewShop() {
-  const s = LINES[st.line];
+  const s = LINES[st.line], dz = DESIGNS[st.design], list = L.designsOf(st.line);
   return `<div class="chips" role="group" aria-label="계절 라인 고르기">${LINE_ORDER.map(k => `<button type="button" data-line="${k}" aria-pressed="${k === st.line}">${LINES[k].line}<small>${LINES[k].name}</small></button>`).join('')}</div>
+<p class="dsgt">${s.line} 라인 그림 ${list.length}가지</p>
+<div class="dsg" role="group" aria-label="${s.line} 라인 그림 고르기">${list.map(d => `<button type="button" data-design="${d.id}" aria-pressed="${d.id === st.design}"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#${d.art}" width="120" height="100"/></g></svg>${d.name}</button>`).join('')}</div>
 <section class="hero">
-  <div><p class="k">${s.line} 라인 · ${s.word}</p><h2 class="serif">${s.name}의 옷</h2><p>${s.intro}</p></div>
-  <svg viewBox="0 0 120 100" role="img" aria-label="${s.line} 라인 그림: ${s.motif}"><g filter="url(#ink)"><use href="#art-${st.line}" width="120" height="100"/></g></svg>
+  <div><p class="k">${s.line} 라인 · ${s.word}</p><h2 class="serif">${dz.main ? s.name + '의 옷' : dz.name}</h2><p>${dz.intro}</p></div>
+  <svg viewBox="0 0 120 100" role="img" aria-label="${L.designLabel(st.design)} 그림: ${dz.motif}"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
 </section>
-<div class="list">${ITEMS.map(it => `<button class="prod" type="button" data-open="${L.productId(st.line, it.id)}">
-  ${garment(st.line, it.id)}
-  <div><h3>${s.line} ${it.name}</h3><p>${it.place} · ${it.fabric}</p><strong>${won(it.price)}</strong></div>
+<div class="list">${ITEMS.map(it => `<button class="prod" type="button" data-open="${L.productId(st.design, it.id)}">
+  ${garment(st.design, it.id)}
+  <div><h3>${L.designLabel(st.design)} ${it.name}</h3><p>${it.place} · ${it.fabric}</p><strong>${won(it.price)}</strong></div>
 </button>`).join('')}</div>`;
 }
 
 function viewDetail() {
-  const { line, itemId } = L.parseProduct(st.pid), s = LINES[line], it = L.item(itemId), t = SIZE_TABLE[itemId];
+  const { design, line, itemId } = L.parseProduct(st.pid), s = LINES[line], dz = DESIGNS[design], it = L.item(itemId), t = SIZE_TABLE[itemId];
   const rec = st.chest ? L.recommendSize(itemId, st.chest) : null;
   const col = st.size ? SIZES.indexOf(st.size) : -1;
   bar(`<button class="btn" type="button" data-add ${st.size ? '' : 'disabled'}>장바구니 담기</button><button class="btn main" type="button" data-buynow ${st.size ? '' : 'disabled'}>${st.size ? won(it.price * st.qty) + ' 바로 주문' : '사이즈를 고르세요'}</button>`);
-  const others = [...LINE_ORDER.filter(k => k !== line).map(k => L.productId(k, itemId)),
-    ...ITEMS.filter(i => i.id !== itemId).flatMap(i => LINE_ORDER.map(k => L.productId(k, i.id)))];
+  /* 같은 옷의 다른 그림(다른 계절 라인 먼저), 그다음 같은 그림의 다른 옷 */
+  const others = [...L.DESIGN_LIST.filter(d => d.id !== design).sort((a, b) => (a.line === line) - (b.line === line)).map(d => L.productId(d.id, itemId)),
+    ...ITEMS.filter(i => i.id !== itemId).map(i => L.productId(design, i.id))];
   return `<div class="back"><button type="button" data-back>← ${s.line} 라인 옷 목록</button><button type="button" data-home>처음 화면</button></div>
 <div class="sec">
-  ${garment(line, itemId)}
-  <h2 class="serif" style="margin:16px 0 2px;font-size:28px;line-height:1.1">${s.line} ${it.name}</h2>
+  ${garment(design, itemId)}
+  <h2 class="serif" style="margin:16px 0 2px;font-size:28px;line-height:1.1">${L.designLabel(design)} ${it.name}</h2>
   <p style="margin:0 0 14px;font-size:20px;font-weight:700">${won(it.price)}</p>
   <div class="box"><h3>이 값인 이유</h3><ul class="why">
     <li><b>원단</b><span>${it.fabric}. 빨아도 늘어나지 않게 두께감 있는 원단을 써요.</span></li>
-    <li><b>그림</b><span>${s.motif}을(를) ${it.place.replace(' 그림', '')}에 날염하고, ${s.detail}를 넣었어요. 글자는 넣지 않아요.</span></li>
+    <li><b>그림</b><span>${dz.motif} 그림을 날염했어요 (${it.place}). ${s.detail}를 넣었어요. 글자는 넣지 않아요.</span></li>
     <li><b>출고</b><span>제주에서 직접 포장해 보내요.</span></li>
   </ul></div>
   <div class="box"><h3>사이즈</h3>
@@ -385,7 +556,7 @@ function viewDetail() {
   <h3 style="margin:20px 0 4px;font-size:18px">다른 디자인도 보기</h3>
   <p style="margin:0 0 10px;font-size:14px;opacity:.8">같은 옷의 다른 계절 라인부터 보여 줘요.</p>
   <div class="more" id="more">${others.map(pid => { const p = L.parseProduct(pid), o = L.item(p.itemId);
-    return `<button type="button" data-open="${pid}">${garment(p.line, p.itemId)}<b>${LINES[p.line].line} ${o.name}</b><span>${won(o.price)}</span></button>`; }).join('')}</div>
+    return `<button type="button" data-open="${pid}">${garment(p.design, p.itemId)}<b>${L.designLabel(p.design)} ${o.name}</b><span>${won(o.price)}</span></button>`; }).join('')}</div>
   <div class="morenav"><button type="button" data-more="-1" aria-label="이전 디자인">‹</button><button type="button" data-more="1" aria-label="다음 디자인">›</button></div>
 </div>`;
 }
@@ -396,8 +567,8 @@ function summary(t) {
 }
 
 function cartRows(cart, edit) {
-  return cart.map((c, i) => { const { line, itemId } = L.parseProduct(c.pid), it = L.item(itemId);
-    return `<div class="row">${garment(line, itemId)}<div><h4>${LINES[line].line} ${it.name}</h4><p>${c.size} · ${won(it.price)}</p>
+  return cart.map((c, i) => { const { design, itemId } = L.parseProduct(c.pid), it = L.item(itemId);
+    return `<div class="row">${garment(design, itemId)}<div><h4>${L.designLabel(design)} ${it.name}</h4><p>${c.size} · ${won(it.price)}</p>
 ${edit ? `<div class="qty" style="margin-top:6px"><button type="button" data-cq="${i}" data-d="-1" aria-label="하나 빼기">−</button><span>${c.qty}</span><button type="button" data-cq="${i}" data-d="1" aria-label="하나 더하기">+</button></div>` : `<p>${c.qty}장</p>`}</div>
 <div style="text-align:right"><b>${won(it.price * c.qty)}</b>${edit ? `<br><button class="del" type="button" data-rm="${i}">빼기</button>` : ''}</div></div>`; }).join('');
 }
@@ -433,7 +604,7 @@ function viewCheckout() {
 
 function viewDone() {
   const o = st.last;
-  return `<div class="done"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#art-${st.line}" width="120" height="100"/></g></svg>
+  return `<div class="done"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#${DESIGNS[st.design].art}" width="120" height="100"/></g></svg>
 <h2 class="serif" style="font-size:30px;line-height:1.1;margin:10px 0 6px">주문을 받았어요</h2>
 <p style="margin:0">주문 번호 <b>${esc(o.no)}</b></p>
 <p style="margin:6px 0 18px;font-size:15px">평일 오후 2시 전 주문은 그날 준비해서 2~4일 안에 제주에서 보내요.<br>(연습용이라 실제로 보내지는 않아요)</p>
@@ -505,10 +676,11 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (b.id === 'cartTop') { st.step = null; go('cart'); return; }
   if (d.tab) { st.pid = null; if (d.tab === 'cart' && st.step === 'done') st.step = null; if (d.tab === tab()) { e.preventDefault(); render(); } return; }
-  if (d.line) { st.line = d.line; save(); render(true); return; }
+  if (d.line) { st.line = d.line; st.design = d.line; save(); render(true); return; }
+  if (d.design) { st.design = d.design; save(); render(true); return; }
   if ('home' in d) { st.pid = null; st.step = null; go('shop'); return; }
   if (d.more) { const m = $('#more'); m.scrollBy({ left: Number(d.more) * m.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
-  if (d.open) { st.pid = d.open; st.line = L.parseProduct(d.open).line; st.size = null; st.qty = 1; st.chest = ''; save(); if (tab() !== 'shop') { location.hash = 'shop'; return; } render(); return; }
+  if (d.open) { st.pid = d.open; { const q = L.parseProduct(d.open); st.line = q.line; st.design = q.design; } st.size = null; st.qty = 1; st.chest = ''; save(); if (tab() !== 'shop') { location.hash = 'shop'; return; } render(); return; }
   if ('back' in d) { st.pid = null; render(); return; }
   if (d.size) { st.size = d.size; render(true); return; }
   if (d.q) { st.qty = Math.max(1, Math.min(9, st.qty + Number(d.q))); render(true); return; }
