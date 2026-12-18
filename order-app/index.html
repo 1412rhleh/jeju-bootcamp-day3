@@ -1260,6 +1260,27 @@ render();
   document.getElementById('chatClose').addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) setOpen(false); });
   const won = n => n.toLocaleString('ko-KR') + '원';
+  /* AI 서버가 없을 때(배포된 주소 등) 앱 안에 있는 정보만으로 답해요: 치수·가격·입는 시기·배송비·소재. 모르면 null */
+  function localAnswer(q) {
+    const L = window.ModaLogic, t = q.toLowerCase();
+    const it = /후디|후드|hood/.test(t) ? L.ITEMS.find(i => i.id === 'hood') : /맨투맨|mtm/.test(t) ? L.ITEMS.find(i => i.id === 'mtm') : /티셔츠|반팔|티/.test(t) ? L.ITEMS.find(i => i.id === 'tee') : null;
+    const sm = q.match(/(?:^|[^A-Za-z])(XL|S|M|L)(?![A-Za-z])/i), size = sm ? sm[1].toUpperCase() : null, si = size ? L.SIZES.indexOf(size) : -1;
+    const dz = L.DESIGN_LIST.find(d => q.includes(d.name));
+    const lineKey = dz ? dz.line : L.LINE_ORDER.find(k => q.includes(L.LINES[k].line) || q.includes(L.LINES[k].name));
+    const pre = dz ? L.designLabel(dz.id) + ' ' : (lineKey ? L.LINES[lineKey].line + ' ' : '');   // 옷 이름 앞에 붙는 말: 한라 유채꽃밭, 동백
+    const eun = w => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '은' : '는'); };   // 받침에 따라 은/는
+    if (/배송|택배|무료/.test(t)) return '배송비는 ' + won(L.SHIP_FEE) + '이고, ' + won(L.FREE_SHIP) + ' 이상 사면 무료예요.';
+    if (/치수|사이즈|크기|단면|총장|길이|가슴|어깨/.test(t) || si >= 0) {
+      if (!it) return '옷 종류(반팔 티셔츠, 맨투맨, 후디)를 같이 넣어서 물어봐 주세요.';
+      const s = L.SIZE_TABLE[it.id];
+      if (si >= 0) return pre + it.name + ' ' + size + ' 사이즈는 가슴 단면 ' + s.chest[si] + 'cm, 총장 ' + s.length[si] + 'cm예요.';
+      return pre + it.name + ' 치수예요. ' + L.SIZES.map((z, i) => z + ' 사이즈는 가슴 단면 ' + s.chest[i] + 'cm, 총장 ' + s.length[i] + 'cm').join(' / ') + '.';
+    }
+    if (/가격|얼마|값|원/.test(t)) return it ? eun(pre + it.name) + ' ' + won(it.price) + '이에요.' : L.ITEMS.map(i => i.name + ' ' + won(i.price)).join(', ') + '이에요.';
+    if (/언제|계절|시기|입을|입기/.test(t) && lineKey) return (dz ? eun(L.designLabel(dz.id) + ' 디자인') : L.LINES[lineKey].line + ' 라인은') + ' ' + L.wearTime(lineKey) + '에 입기 좋아요.';
+    if (/소재|원단|면|세탁|기모/.test(t) && it) return eun(it.name) + ' ' + it.fabric + ' 소재예요.';
+    return null;
+  }
   function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
   /* 앱 안의 버튼 누르기를 흉내 내요 (앱의 누르기 처리를 그대로 써서 화면이 어긋나지 않아요) */
   function appClick(attr, val) {
@@ -1306,14 +1327,14 @@ render();
     inp.value = ''; add('me', q); busy = true; send.disabled = true;
     const wait = add('bot think', '생각하는 중');
     let ans = '', okj = null;
-    if (!CHAT_URL) ans = '이 대화는 테스트 서버가 켜진 내 컴퓨터에서만 답해요.';
+    if (!CHAT_URL) ans = localAnswer(q) || '저장된 정보에는 없어요. 치수, 가격, 입는 계절, 배송비, 소재를 물어봐 주세요. (옷 추천 같은 대화는 AI 도우미가 켜진 내 컴퓨터에서만 돼요.)';
     else {
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 70000);
       try {
         const r = await fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history: hist.slice(-6) }), signal: ctl.signal });
         const j = await r.json();
-        ans = j.ok ? j.answer : (j.error === 'agent-offline' ? '도우미가 지금 쉬고 있어요. 테스트 서버의 AI 에이전트가 꺼져 있어서 답할 수 없어요.' : '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'); if (j.ok) okj = j;
-      } catch (err) { ans = '테스트 서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.'; }
+        ans = j.ok ? j.answer : (localAnswer(q) || (j.error === 'agent-offline' ? '도우미가 지금 쉬고 있어요. 테스트 서버의 AI 에이전트가 꺼져 있어서 답할 수 없어요.' : '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.')); if (j.ok) okj = j;
+      } catch (err) { ans = localAnswer(q) || '테스트 서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.'; }
       clearTimeout(t);
     }
     wait.remove();
