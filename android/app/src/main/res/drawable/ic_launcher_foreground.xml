@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 동백꽃: 빨간 꽃잎 다섯 장, 노란 꽃술, 초록 잎 두 장. 가운데 66dp 안에 그렸어요. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#2F6B4F" android:pathData="M54,62 C40,64 32,74 34,82 C46,84 54,76 54,62z" />
+    <path android:fillColor="#2F6B4F" android:pathData="M54,62 C68,64 76,74 74,82 C62,84 54,76 54,62z" />
+    <path android:fillColor="#B7202E" android:pathData="M54,31 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path android:fillColor="#B7202E" android:pathData="M37,45 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path android:fillColor="#B7202E" android:pathData="M71,45 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path android:fillColor="#B7202E" android:pathData="M44,62 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path android:fillColor="#B7202E" android:pathData="M64,62 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path android:fillColor="#B7202E" android:pathData="M54,50 m-13,0 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0" />
+    <path android:fillColor="#F2B632" android:pathData="M54,50 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

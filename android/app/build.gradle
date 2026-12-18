@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 정보는 파일이 아니라 환경 변수로만 받아요(GitHub Secrets → 빌드 중에만 존재).
+// 값이 없으면 연습용 디버그 키로 서명해서 설치해 볼 수 있는 APK를 만들어요.
+def ksPath = System.getenv('MODA_KEYSTORE_PATH')
+
+android {
+    namespace 'kr.modadreong.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'kr.modadreong.app'
+        minSdk 26   // 안드로이드 8.0 이상
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // 앱이 보여 줄 배포 주소 (서버와 DB는 이 사이트가 그대로 써요)
+        buildConfigField 'String', 'START_URL', '"https://jeju-bootcamp-day3.vercel.app/order-app/index.html"'
+        buildConfigField 'String', 'HOST', '"jeju-bootcamp-day3.vercel.app"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (ksPath) {
+            release {
+                storeFile file(ksPath)
+                storePassword System.getenv('MODA_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('MODA_KEY_ALIAS')
+                keyPassword System.getenv('MODA_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
