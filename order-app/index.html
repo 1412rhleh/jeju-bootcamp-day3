@@ -109,8 +109,8 @@ body.has-bar #app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .row h4{margin:0;font-size:15px}
 .row p{margin:0;font-size:13px;opacity:.8}
 .del{border:0;background:transparent;font-size:13px;text-decoration:underline;min-height:44px;padding:0 4px}
-.sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}
-.sum dd{margin:0;text-align:right}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 0;margin:0}
+.sum dd{margin:0;text-align:right;padding-left:12px}
 .sum .tot{font-weight:700;font-size:19px;padding-top:8px;border-top:1.5px solid var(--ink)}
 .meter{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:10px 0 4px}
 .meter i{display:block;height:100%;background:var(--acc)}
@@ -125,7 +125,7 @@ legend{font-size:14px;font-weight:500;margin-bottom:6px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .agree input{width:22px;height:22px;margin-top:2px;flex:none}
 .done{text-align:center;padding:24px 18px}
-.done svg{width:160px;height:auto}
+.done>svg{width:160px;height:auto}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .big div{background:var(--soft);border-radius:16px;padding:14px}
 .big b{display:block;font-size:24px;line-height:1.1;color:var(--acc)}
@@ -134,6 +134,29 @@ legend{font-size:14px;font-weight:500;margin-bottom:6px}
 details{margin-top:10px}
 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 ol.how{margin:0;padding-left:20px;font-size:15px}
+.acct{margin:0 18px 10px;display:flex;align-items:center;gap:8px;font-size:13px}
+.acct span{flex:1;min-width:0}.acct button{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px;cursor:pointer}
+.gate{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--ink);overflow-y:auto;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.gate[hidden]{display:none}
+.gate>div{width:100%;max-width:420px}
+.gate h2{margin:0;font-size:34px;line-height:1.05}
+.gate .sub{margin:4px 0 22px;opacity:.75;font-size:14px}
+.gate .big{display:block;width:100%;text-align:left;border:2px solid var(--ink);border-radius:20px;background:transparent;color:var(--ink);padding:16px 18px;margin-bottom:12px;font:inherit;cursor:pointer;min-height:76px}
+.gate .big b{display:block;font-size:19px;color:inherit}.gate .big small{display:block;margin-top:3px;font-size:14px;opacity:.78;line-height:1.4}
+.gate .big.main{background:var(--ink);color:var(--bg)}
+.gate .tabs2{display:flex;gap:8px;margin:0 0 14px}
+.gate .tabs2 button{flex:1;min-height:46px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.gate .tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gate label{display:block;font-weight:700;margin:12px 0 4px}
+.gate .hint{font-weight:400;font-size:13px;opacity:.7;margin-left:6px}
+.gate input{width:100%;box-sizing:border-box;min-height:50px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+.gate .go{display:block;width:100%;min-height:54px;margin-top:18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.gate .go:disabled{opacity:.5}
+.gate .back{border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;min-height:44px;margin-top:6px;cursor:pointer}
+.gate .msg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.5}
+.gate .msg.err{background:#a3222a22;color:var(--ink);border:1px solid var(--acc)}
+.gate .fine{font-size:13px;opacity:.7;margin:14px 0 0;line-height:1.5}
+.idlewarn{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:40;width:min(92vw,460px);box-sizing:border-box;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 6px 20px #0006}
 .chatfab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px #0004;cursor:pointer}
 #bar:not([hidden])~.chatfab{bottom:calc(140px + env(safe-area-inset-bottom))}
 .chatfab .i-x,.chatfab[aria-expanded=true] .i-chat{display:none}.chatfab[aria-expanded=true] .i-x{display:block}
@@ -524,7 +547,8 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
       <b id="cartCount" hidden>0</b>
     </button>
   </header>
-  <p class="note">연습용 주문 앱이에요. 실제 결제와 배송은 되지 않고, 적은 내용은 이 핸드폰 안에만 남아요.</p>
+  <p class="note">연습용 주문 앱이에요. 실제 결제와 배송은 되지 않아요.</p>
+  <div class="acct" id="acct" hidden><span id="acctTxt"></span><button type="button" id="acctBtn"></button></div>
   <main id="view" aria-live="polite"></main>
 </div>
 <nav class="tabs" id="tabs" aria-label="메뉴"><div>
@@ -546,7 +570,124 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
   <div id="chatLog" class="ch-log" role="log" aria-live="polite"></div>
   <form id="chatForm" class="ch-form" autocomplete="off"><input id="chatIn" type="text" maxlength="300" placeholder="궁금한 것을 적어 주세요" aria-label="질문 입력"><button id="chatSend" type="submit">보내기</button></form>
 </section>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div id="gateIn"></div></div>
 <script src="logic.js"></script>
+<script>
+/* 처음 화면: 로그인 없이 쓰기 / 로그인하고 쓰기. 이 파일은 앱 본문보다 먼저 실행돼요. */
+{
+  const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:5630/api' : '';
+  let auth = null; try { auth = JSON.parse(sessionStorage.getItem('moda-auth')); } catch (e) {}
+  window.modaAuth = auth; window.modaApi = API;
+  const gate = document.getElementById('gate'), box = document.getElementById('gateIn');
+  const acct = document.getElementById('acct'), acctTxt = document.getElementById('acctTxt'), acctBtn = document.getElementById('acctBtn');
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const behind = () => ['app', 'tabs', 'bar', 'chatFab', 'chatBox'].map(i => document.getElementById(i)).filter(Boolean);
+  let view = 'choose', tab = 'login', msg = '', busy = false;
+
+  window.modaLogout = note => {   // 로그인 표를 버리고 처음 화면으로
+    const a = window.modaAuth;
+    if (a && a.mode === 'user' && API) fetch(API + '/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + a.token }, keepalive: true }).catch(() => {});
+    sessionStorage.removeItem('moda-auth'); sessionStorage.removeItem('moda-rec');
+    if (note) sessionStorage.setItem('moda-gate-note', note);
+    location.reload();
+  };
+  function showAcct() {
+    const a = window.modaAuth; if (!a) { acct.hidden = true; return; }
+    acct.hidden = false;
+    if (a.mode === 'user') { acctTxt.textContent = a.id + ' 님으로 로그인했어요. 장바구니와 주문 기록은 내 계정에 남아요.'; acctBtn.textContent = '로그아웃'; acctBtn.onclick = () => window.modaLogout(); }
+    else { acctTxt.textContent = '로그인 없이 쓰는 중이에요. 장바구니와 주문 기록은 남기지 않아요.'; acctBtn.textContent = '로그인하기'; acctBtn.onclick = () => window.modaLogout(); }
+  }
+  function open() { gate.hidden = false; behind().forEach(x => x.inert = true); document.body.style.overflow = 'hidden'; draw(); }
+  function close() { gate.hidden = true; behind().forEach(x => x.inert = false); document.body.style.overflow = ''; showAcct(); }
+
+  function draw() {
+    if (view === 'choose') {
+      box.innerHTML = '<h2 class="serif" id="gateT">모다들엉</h2><p class="sub">제주를 입다, 제주를 기억하다</p>'
+        + '<button type="button" class="big" data-g="guest"><b>로그인 없이 쓰기</b><small>지금처럼 쓸 수 있어요. 장바구니와 주문 기록은 남기지 않아요.</small></button>'
+        + '<button type="button" class="big main" data-g="login"><b>로그인하고 쓰기</b><small>장바구니와 주문 기록을 내 계정에 남겨요.</small></button>'
+        + (msg ? '<p class="msg err" role="alert">' + esc(msg) + '</p>' : '')
+        + '<p class="fine">연습용 앱이에요. 실제 결제와 배송은 되지 않아요.</p>';
+      const first = box.querySelector('button'); if (first) first.focus();
+    } else {
+      const su = tab === 'signup';
+      box.innerHTML = '<h2 class="serif" id="gateT">' + (su ? '가입하기' : '로그인') + '</h2><p class="sub">아이디와 비밀번호만 있으면 돼요.</p>'
+        + '<div class="tabs2"><button type="button" data-t="login" aria-pressed="' + !su + '">로그인</button><button type="button" data-t="signup" aria-pressed="' + su + '">가입하기</button></div>'
+        + '<form id="gateForm" novalidate>'
+        + '<label for="gId">아이디<span class="hint">영어 소문자, 숫자, _ · 4~20자</span></label><input id="gId" name="id" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">'
+        + '<label for="gPw">비밀번호<span class="hint">8자 이상</span></label><input id="gPw" name="pw" type="password" autocomplete="' + (su ? 'new-password' : 'current-password') + '" maxlength="64">'
+        + (su ? '<label for="gPw2">비밀번호 한 번 더</label><input id="gPw2" name="pw2" type="password" autocomplete="new-password" maxlength="64">' : '')
+        + '<p class="msg err" id="gMsg" role="alert"' + (msg ? '' : ' hidden') + '>' + esc(msg) + '</p>'
+        + '<button class="go" type="submit"' + (API ? '' : ' disabled') + '>' + (su ? '가입하고 시작하기' : '로그인하고 시작하기') + '</button></form>'
+        + '<p class="fine">이름, 전화번호, 이메일은 받지 않아요. 비밀번호는 그대로 저장하지 않고, 되돌릴 수 없게 바꿔서 저장해요. 연습용이니 실제로 쓰는 비밀번호는 넣지 마세요.</p>'
+        + '<button type="button" class="back" data-g="back">← 처음으로</button>';
+      document.getElementById('gId').focus();
+    }
+  }
+  const setMsg = t => { msg = t; const m = document.getElementById('gMsg'); if (m) { m.textContent = t; m.hidden = !t; } };
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || busy) return;
+    if (b.dataset.g === 'guest') {
+      sessionStorage.setItem('moda-auth', JSON.stringify({ mode: 'guest' })); sessionStorage.removeItem('moda-rec');
+      window.modaAuth = { mode: 'guest' }; close();
+    } else if (b.dataset.g === 'login') {
+      if (!API) { msg = '로그인은 서버가 필요해요. 이 사이트에서는 아직 쓸 수 없고, 내 컴퓨터의 테스트 서버에서만 돼요. "로그인 없이 쓰기"를 눌러 주세요.'; draw(); return; }
+      view = 'form'; msg = ''; draw();
+    } else if (b.dataset.g === 'back') { view = 'choose'; msg = ''; draw(); }
+    else if (b.dataset.t) { tab = b.dataset.t; msg = ''; draw(); }
+  });
+  box.addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return;
+    const su = tab === 'signup', f = e.target, id = f.id.value.trim().toLowerCase(), pw = f.pw.value;
+    if (!/^[a-z0-9_]{4,20}$/.test(id)) return setMsg('아이디는 영어 소문자, 숫자, _ 로 4~20자로 적어 주세요.');
+    if (pw.length < 8) return setMsg('비밀번호는 8자 이상으로 적어 주세요.');
+    if (su && pw !== f.pw2.value) return setMsg('비밀번호 두 칸이 서로 달라요.');
+    busy = true; const go = f.querySelector('.go'); go.disabled = true; setMsg('');
+    try {
+      const r = await fetch(API + (su ? '/signup' : '/login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, pw }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) { setMsg(j.error || '지금은 할 수 없어요. 잠시 뒤에 다시 해 주세요.'); busy = false; go.disabled = false; return; }
+      sessionStorage.setItem('moda-auth', JSON.stringify({ mode: 'user', id: j.id, token: j.token }));
+      sessionStorage.setItem('moda-rec', JSON.stringify(j.records || {}));
+      location.reload();
+    } catch (err) { setMsg('서버에 연결하지 못했어요. 테스트 서버가 켜져 있는지 확인해 주세요.'); busy = false; go.disabled = false; }
+  });
+
+  /* 자동 로그아웃: 로그인한 채로 5분 동안 움직임이 없으면 보안을 위해 로그아웃해요. 끝나기 30초 전에 미리 알려 줘요.
+     움직임 = 누르기, 움직이기, 글자 입력, 스크롤, 화면 터치. 서버에도 1분마다 "쓰는 중"이라고 알려요. (서버는 6분 뒤에도 한 번 더 막아요) */
+  function watchIdle() {
+    const testMs = Number(sessionStorage.getItem('moda-idle-test'));   // 시험용: 이 컴퓨터(localhost)에서만 시간을 줄여 볼 수 있어요
+    const IDLE = (API && testMs >= 5000) ? testMs : 5 * 60 * 1000, WARN = Math.max(IDLE - 30000, IDLE * 0.9);
+    let last = Date.now(), lastPing = Date.now(), warn = null;
+    const hideWarn = () => { if (warn) { warn.remove(); warn = null; } };
+    function showWarn(left) {
+      if (!warn) { warn = document.createElement('div'); warn.className = 'idlewarn'; warn.setAttribute('role', 'alert'); document.body.appendChild(warn); }
+      warn.textContent = '움직임이 없어서 ' + left + '초 뒤에 자동으로 로그아웃돼요. 계속 쓰려면 화면을 눌러 주세요.';
+    }
+    function ping() {
+      lastPing = Date.now();
+      fetch(API + '/ping', { method: 'POST', headers: { Authorization: 'Bearer ' + window.modaAuth.token } })
+        .then(r => { if (r.status === 401) window.modaLogout('로그인 시간이 끝나서 로그아웃했어요. 다시 로그인해 주세요.'); }).catch(() => {});
+    }
+    const touch = () => {
+      const now = Date.now(); if (now - last >= IDLE) return;   // 이미 시간이 지났으면 아래 확인이 로그아웃해요
+      last = now; hideWarn();
+      if (now - lastPing > Math.min(60000, IDLE / 3)) ping();
+    };
+    ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, touch, { passive: true, capture: true }));
+    function check() {
+      const idle = Date.now() - last;
+      if (idle >= IDLE) { window.modaLogout('5분 동안 움직임이 없어서 안전을 위해 자동으로 로그아웃했어요. 다시 로그인해 주세요.'); return; }
+      if (idle >= WARN) showWarn(Math.max(1, Math.ceil((IDLE - idle) / 1000))); else hideWarn();
+    }
+    setInterval(check, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });   // 컴퓨터를 덮었다 열었을 때도 바로 확인
+  }
+
+  const note = sessionStorage.getItem('moda-gate-note'); if (note) { msg = note; sessionStorage.removeItem('moda-gate-note'); }
+  if (auth) { showAcct(); if (auth.mode === 'user') watchIdle(); } else open();
+}
+</script>
 <script>
 {
 const L = window.ModaLogic;
@@ -554,9 +695,9 @@ const { LINES, LINE_ORDER, DESIGNS, ITEMS, SIZES, SIZE_TABLE, PAY, won } = L;
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* ── 저장 (이 핸드폰 브라우저 안에만) ── */
-const KEY = 'moda-order-v1';
-function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+/* ── 저장: 로그인 없이 쓰면 아무것도 저장하지 않아요. 로그인하면 서버(내 컴퓨터 테스트 서버)의 JSON 파일에 저장해요 ── */
+const authNow = () => window.modaAuth;
+function load() { const a = authNow(); if (!a || a.mode !== 'user') return {}; try { return JSON.parse(sessionStorage.getItem('moda-rec')) || {}; } catch (e) { return {}; } }
 const saved = load();
 const st = {
   line: LINES[saved.line] ? saved.line : L.lineOfMonth(new Date().getMonth() + 1),
@@ -567,7 +708,18 @@ const st = {
   pick: null, pid: null, size: null, qty: 1, chest: '', step: null, errs: {}, last: null
 };
 st.design = DESIGNS[saved.design] && DESIGNS[saved.design].line === st.line ? saved.design : st.line;
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {} }
+let saveTimer = null;
+function pushRecords() {
+  const a = authNow(); if (!a || a.mode !== 'user' || !window.modaApi) return; saveTimer = null;
+  fetch(window.modaApi + '/records', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.token }, body: sessionStorage.getItem('moda-rec') || '{}', keepalive: true })
+    .then(r => { if (r.status === 401 && window.modaLogout) window.modaLogout('로그인이 끝났어요. 다시 로그인해 주세요.'); }).catch(() => {});
+}
+function save() {
+  const a = authNow(); if (!a || a.mode !== 'user') return;   // 로그인 없이 쓰는 중이면 남기지 않아요
+  try { sessionStorage.setItem('moda-rec', JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {}
+  clearTimeout(saveTimer); saveTimer = setTimeout(pushRecords, 500);
+}
+addEventListener('pagehide', () => { if (saveTimer) { clearTimeout(saveTimer); pushRecords(); } });
 
 /* ── 옷 그림 (홈페이지 시안과 같은 모양) ── */
 const TEE = 'M62 28 L86 18 Q100 30 114 18 L138 28 L176 58 L158 84 L140 72 L140 182 L60 182 L60 72 L42 84 L24 58 Z';
@@ -621,7 +773,8 @@ function askAI(p) {
   const answers = {};
   L.PICK_Q.forEach(q => { const o = q.opts.find(x => x.v === p.ans[q.key]); answers[q.key] = { question: q.title, value: p.ans[q.key], choice: o ? o.t : '' }; });
   const m = new Date().getMonth() + 1;
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 190000);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 50000);   // 50초 안에 답이 없으면 점수 규칙으로 넘어가요
+  p.ctl = ctl;
   fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers, month: m, line: L.lineOfMonth(m) }), signal: ctl.signal })
     .then(r => r.json())
     .then(j => { p.ai = j && j.ok && Array.isArray(j.picks) ? { picks: j.picks } : 'fail'; })
@@ -643,7 +796,8 @@ function viewPick() {
   const top = `<div class="top"><span class="step" aria-live="polite">${Math.min(p.step + 1, n)}/${n}</span><button type="button" class="skip" data-pickclose>그만 볼게요</button></div>`;
   if (p.step >= n && p.ai === 'wait') {
     return `<section class="pk">${top}<div class="bar2"><i style="width:100%"></i></div>
-<div class="wait" role="status" aria-live="polite"><div class="wl" aria-hidden="true"><span>한라</span><span>바당</span><span>돌</span><span>동백</span></div><h2 class="serif">추천을 고르는 중…</h2><p class="hint">한라, 바당, 돌, 동백 라인을 걸으멍 둘러보고 있어요.</p></div></section>`;
+<div class="wait" role="status" aria-live="polite"><div class="wl" aria-hidden="true"><span>한라</span><span>바당</span><span>돌</span><span>동백</span></div><h2 class="serif">추천을 고르는 중…</h2><p class="hint">한라, 바당, 돌, 동백 라인을 걸으멍 둘러보고 있어요. 길어도 1분 안에 끝나요.</p></div>
+<div class="nav"><button type="button" class="btn" data-pickskip>기다리지 않고 바로 보기</button></div></section>`;
   }
   if (p.step >= n) {
     const month = new Date().getMonth() + 1;
@@ -851,6 +1005,7 @@ document.addEventListener('click', e => {
   if ('pickopen' in d) { st.pick = { step: 0, ans: {} }; st.pid = null; go('shop'); return; }
   if ('pickclose' in d) { st.pick = null; render(); return; }
   if ('pickretry' in d) { st.pick = { step: 0, ans: {} }; render(); return; }
+  if ('pickskip' in d) { const p = st.pick; if (p && p.ctl) p.ctl.abort(); if (p) p.ai = 'fail'; render(); return; }
   if ('pickagain' in d) { st.pick.copied = null; askAI(st.pick); render(); return; }
   if ('pickedit' in d) { st.pick.step = 0; st.pick.ai = null; st.pick.copied = null; render(); return; }
   if ('pickcopy' in d) { const p = st.pick; copyText(p.share || '').then(ok => { p.copied = ok ? 'ok' : 'fail'; if (st.pick === p) render(true); }); return; }
@@ -1127,11 +1282,11 @@ render();
     let ans = '', okj = null;
     if (!CHAT_URL) ans = '이 대화는 테스트 서버가 켜진 내 컴퓨터에서만 답해요.';
     else {
-      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 170000);
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 70000);
       try {
         const r = await fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history: hist.slice(-6) }), signal: ctl.signal });
         const j = await r.json();
-        ans = j.ok ? j.answer : '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'; if (j.ok) okj = j;
+        ans = j.ok ? j.answer : (j.error === 'agent-offline' ? '도우미가 지금 쉬고 있어요. 테스트 서버의 AI 에이전트가 꺼져 있어서 답할 수 없어요.' : '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'); if (j.ok) okj = j;
       } catch (err) { ans = '테스트 서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.'; }
       clearTimeout(t);
     }

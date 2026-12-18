@@ -1,3 +1,8 @@
 ﻿# 엑셀·워드가 파일을 열어 둔 동안 만드는 임시 잠금 파일
 ~$*
 ai-test/queue/
+
+# 가입자·기록 파일 (비밀번호 해시가 들어 있어서 절대 올리지 않아요)
+ai-test/data/
+ai-test/server.log
+ai-test/server.err
