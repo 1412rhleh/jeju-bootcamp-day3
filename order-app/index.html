@@ -634,7 +634,7 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
         + (su ? '<label for="gPw2">비밀번호 한 번 더</label><input id="gPw2" name="pw2" type="password" autocomplete="new-password" maxlength="64">' : '')
         + '<p class="msg err" id="gMsg" role="alert"' + (msg ? '' : ' hidden') + '>' + esc(msg) + '</p>'
         + '<button class="go" type="submit">' + (su ? '가입하고 시작하기' : '로그인하고 시작하기') + '</button></form>'
-        + '<p class="fine">이름, 전화번호, 이메일은 받지 않아요. 비밀번호는 그대로 저장하지 않고, 되돌릴 수 없게 바꿔서 저장해요. 연습용이니 실제로 쓰는 비밀번호는 넣지 마세요.</p>'
+        + '<p class="fine">이름, 전화번호, 이메일은 받지 않아요. 주문서에 적은 이름·전화번호·주소도 계정에 저장하지 않아요. 비밀번호는 그대로 저장하지 않고, 되돌릴 수 없게 바꿔서 저장해요. 연습용이니 실제로 쓰는 비밀번호는 넣지 마세요.</p>'
         + '<button type="button" class="back" data-g="back">← 처음으로</button>';
       document.getElementById('gId').focus();
     }
@@ -717,6 +717,8 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 /* ── 저장: 로그인 없이 쓰면 아무것도 저장하지 않아요. 로그인하면 Supabase 데이터베이스의 records 표에 내 줄 하나로 저장해요 ── */
 const authNow = () => window.modaAuth;
+const isUser = () => !!(authNow() && authNow().mode === 'user');
+const where = () => isUser() ? '내 계정에 저장했어요' : '이 화면을 닫으면 사라져요';   // 주문 내역이 어디에 남는지
 function load() { const a = authNow(); if (!a || a.mode !== 'user') return {}; try { return JSON.parse(sessionStorage.getItem('moda-rec')) || {}; } catch (e) { return {}; } }
 const saved = load();
 const st = {
@@ -742,7 +744,9 @@ function pushRecords(leaving) {   // 저장은 한 번에 하나씩 순서대로
 }
 function save() {
   const a = authNow(); if (!a || a.mode !== 'user') return;   // 로그인 없이 쓰는 중이면 남기지 않아요
-  try { sessionStorage.setItem('moda-rec', JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {}
+  /* 개인정보는 계정에 저장하지 않아요: 이름·전화번호·주소·메모(주문서 임시 저장과 주문의 full)는 뺍니다. 주문 번호·옷·치수·금액·결제 방법만 남아요 */
+  const orders = st.orders.map(o => { const { full, ...rest } = o; return rest; }), draft = st.draft && st.draft.pay ? { pay: st.draft.pay } : {};
+  try { sessionStorage.setItem('moda-rec', JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders, draft })); } catch (e) {}
   clearTimeout(saveTimer); saveTimer = setTimeout(pushRecords, 500);
 }
 addEventListener('pagehide', () => { if (saveTimer || pushAgain) { clearTimeout(saveTimer); pushRecords(true); } });
@@ -967,11 +971,11 @@ function viewOrders() {
   if (!st.orders.length) return `<h2 class="t serif">주문 내역</h2><div class="empty"><p>아직 주문한 옷이 없어요.</p></div>`;
   return `<h2 class="t serif">주문 내역</h2><div class="sec">${st.orders.map((o, i) => { const t = L.totals(o.items);
     return `<div class="box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(o.no)}</b><span style="font-size:14px">${esc(o.date)}</span></div>
-<p style="margin:4px 0 0;font-size:14px;font-weight:700;color:var(--acc)">${o.cancel ? '주문 취소됨' : esc(cloud.status[o.no] || '접수')} <span style="font-weight:400;color:var(--ink);opacity:.8">· ${{ yes: '판매자에게 보냈어요', wait: '판매자에게 보내는 중…', fail: '판매자에게 보내지 못했어요', local: '이 핸드폰에만 있어요' }[o.sent] || '이 핸드폰에만 있어요'}</span></p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:700;color:var(--acc)">${o.cancel ? '주문 취소됨' : esc(cloud.status[o.no] || '접수')} <span style="font-weight:400;color:var(--ink);opacity:.8">· ${{ yes: '판매자에게 보냈어요', wait: '판매자에게 보내는 중…', fail: '판매자에게 보내지 못했어요', local: where() }[o.sent] || where()}</span></p>
 ${cartRows(o.items, false)}<dl class="sum"><dt class="tot">합계 · ${esc(PAY[o.pay] || '')}</dt><dd class="tot">${won(t.total)}</dd></dl>
 ${o.sent === 'fail' && o.full && cloud.on ? `<button class="del" type="button" data-resend="${i}">다시 보내기</button>` : ''}
 ${o.cancel || ['발송', '배송 완료'].includes(cloud.status[o.no]) ? '' : `<button class="del" type="button" data-cancel="${i}">주문 취소</button>`}</div>`; }).join('')}
-<button class="del" type="button" data-wipe>이 핸드폰에 남은 주문 내역 모두 지우기</button></div>`;
+<button class="del" type="button" data-wipe>${isUser() ? '내 계정의 주문 내역 모두 지우기' : '이 화면의 주문 내역 모두 지우기'}</button></div>`;
 }
 
 function viewGuide() {
@@ -1057,7 +1061,7 @@ document.addEventListener('click', e => {
   if (d.resend !== undefined) { const o = st.orders[d.resend]; if (o.full) { o.sent = 'wait'; render(true); sendOrder(o, o.full); } return; }
   if (d.filter) { cloud.filter = d.filter; render(true); return; }
   if ('xlsx' in d) { downloadXlsx(b); return; }
-  if ('wipe' in d) { ask('이 핸드폰에 남은 주문 내역을 모두 지울까요? 되돌릴 수 없어요.', () => { st.orders = []; save(); render(); }); return; }
+  if ('wipe' in d) { ask((isUser() ? '내 계정에 저장된 주문 내역을' : '이 화면의 주문 내역을') + ' 모두 지울까요? 되돌릴 수 없어요.', () => { st.orders = []; save(); render(); }); return; }
 });
 
 document.addEventListener('input', e => {
