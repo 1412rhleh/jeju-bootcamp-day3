@@ -16,14 +16,14 @@
   /* 디자인(그림) 14개: 라인마다 기본 그림 1개 + 새 그림 2~3개. id가 라인 이름과 같은 것이 기본 그림이다.
      상품 번호는 '디자인id-옷id' (예: spring-tee, canola-hood). 디자인 id에는 하이픈을 쓰지 않는다. */
   const DESIGN_LIST = [
-    { id: 'spring', img: 'images/spring-modadreong.png', line: 'spring', name: '한라산', motif: '한라산 · 오름 · 억새', intro: '한라산과 오름, 억새를 그렸어요.' },
-    { id: 'canola', img: 'images/canola-modadreong.png', line: 'spring', name: '유채꽃밭', motif: '유채꽃 · 노란 꽃밭', intro: '바람에 흔들리는 노란 유채꽃밭을 그렸어요.' },
-    { id: 'pony', img: 'images/pony-modadreong.png', line: 'spring', name: '조랑말', motif: '제주 조랑말 · 초원', intro: '초원에서 풀을 뜯는 제주 조랑말을 그렸어요.' },
-    { id: 'pig', img: 'images/pig-modadreong.png', line: 'spring', name: '흑돼지', motif: '제주 흑돼지 · 풀밭', intro: '풀밭에서 쉬는 통통한 제주 흑돼지를 귀엽게 그렸어요.' },
-    { id: 'summer', img: 'images/summer-modadreong.png', line: 'summer', name: '성산일출봉', motif: '성산일출봉 · 해녀 · 파도', intro: '해 뜨는 성산과 물질하는 해녀를 그렸어요.' },
-    { id: 'haenyeo', img: 'images/haenyeo-modadreong.png', line: 'summer', name: '해녀 물질', motif: '해녀 · 테왁 · 망사리', intro: '바다 위 테왁과 물질하는 해녀를 그렸어요.' },
-    { id: 'dolphin', img: 'images/dolphin-modadreong.png', line: 'summer', name: '남방큰돌고래', motif: '남방큰돌고래 · 파도', intro: '제주 바다를 뛰어오르는 남방큰돌고래를 그렸어요.' },
-    { id: 'biyang', img: 'images/biyang-modadreong.png', line: 'summer', name: '협재 비양도', motif: '비양도 · 협재 바다', intro: '협재 바다 너머로 보이는 비양도를 그렸어요.' },
+    { id: 'spring', img: 'images/spring-modadreong.jpg', line: 'spring', name: '한라산', motif: '한라산 · 오름 · 억새', intro: '한라산과 오름, 억새를 그렸어요.' },
+    { id: 'canola', img: 'images/canola-modadreong.jpg', line: 'spring', name: '유채꽃밭', motif: '유채꽃 · 노란 꽃밭', intro: '바람에 흔들리는 노란 유채꽃밭을 그렸어요.' },
+    { id: 'pony', img: 'images/pony-modadreong.jpg', line: 'spring', name: '조랑말', motif: '제주 조랑말 · 초원', intro: '초원에서 풀을 뜯는 제주 조랑말을 그렸어요.' },
+    { id: 'pig', img: 'images/pig-modadreong.jpg', line: 'spring', name: '흑돼지', motif: '제주 흑돼지 · 풀밭', intro: '풀밭에서 쉬는 통통한 제주 흑돼지를 귀엽게 그렸어요.' },
+    { id: 'summer', img: 'images/summer-modadreong.jpg', line: 'summer', name: '성산일출봉', motif: '성산일출봉 · 해녀 · 파도', intro: '해 뜨는 성산과 물질하는 해녀를 그렸어요.' },
+    { id: 'haenyeo', img: 'images/haenyeo-modadreong.jpg', line: 'summer', name: '해녀 물질', motif: '해녀 · 테왁 · 망사리', intro: '바다 위 테왁과 물질하는 해녀를 그렸어요.' },
+    { id: 'dolphin', img: 'images/dolphin-modadreong.jpg', line: 'summer', name: '남방큰돌고래', motif: '남방큰돌고래 · 파도', intro: '제주 바다를 뛰어오르는 남방큰돌고래를 그렸어요.' },
+    { id: 'biyang', img: 'images/biyang-modadreong.jpg', line: 'summer', name: '협재 비양도', motif: '비양도 · 협재 바다', intro: '협재 바다 너머로 보이는 비양도를 그렸어요.' },
     { id: 'autumn', line: 'autumn', name: '돌하르방', motif: '돌하르방 · 돌담', intro: '돌담 앞에 선 돌하르방을 그렸어요.' },
     { id: 'chogajip', line: 'autumn', name: '초가집', motif: '초가집 · 정낭 · 돌담', intro: '돌담 마당에 정낭이 걸린 초가집을 그렸어요.' },
     { id: 'gamgyul', line: 'autumn', name: '감귤', motif: '감귤 · 귤나무 가지', intro: '가지마다 주렁주렁 열린 제주 감귤을 그렸어요.' },
