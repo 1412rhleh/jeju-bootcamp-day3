@@ -13,11 +13,21 @@
     { "id": "winter", "season": "겨울", "name": "동백", "word": "혼저옵서예", "intro": "가지 위로 활짝 핀 동백을 그렸어요.", "detail": "소매·밑단에 꽃잎 무늬" }
   ],
   "items": [
-    { "id": "tee", "name": "반팔 티셔츠", "price": 39000, "fabric": "면 100%", "place": "등에 큰 그림" },
-    { "id": "mtm", "name": "맨투맨", "price": 59000, "fabric": "면 100%", "place": "가슴에 작은 그림" },
-    { "id": "hood", "name": "후디", "price": 69000, "fabric": "면 80%, 폴리 20% 기모", "place": "등에 그림" }
+    { "id": "tee", "name": "반팔 티셔츠", "price": 39000, "fabric": "면 100%", "place": "등에 큰 디자인" },
+    { "id": "mtm", "name": "맨투맨", "price": 59000, "fabric": "면 100%", "place": "가슴에 작은 디자인" },
+    { "id": "hood", "name": "후디", "price": 69000, "fabric": "면 80%, 폴리 20% 기모", "place": "등에 디자인" }
   ],
   "sizes": ["S", "M", "L", "XL"],
+  "size_table_cm": {
+    "note": "가슴 단면과 총장, 단위 cm. 값은 S, M, L, XL 순서이고 시안 값이에요.",
+    "tee": { "chest": [50, 53, 56, 59], "length": [68, 71, 74, 77] },
+    "mtm": { "chest": [56, 59, 62, 65], "length": [66, 69, 72, 75] },
+    "hood": { "chest": [58, 61, 64, 67], "length": [68, 71, 74, 77] }
+  },
+  "shipping": { "fee": 3000, "free_over": 50000, "note": "5만 원 이상이면 배송비 없음, 그보다 적으면 3,000원 (연습용 기준)" },
+  "line_months": { "spring": "3~5월", "summer": "6~8월", "autumn": "9~11월", "winter": "12~2월" },
+  "tone_names": { "dark": "검정·남색", "light": "흰색·베이지", "natural": "초록·갈색", "point": "빨강·노랑" },
+  "fit_guide": { "main": "계절을 상징하는 대표 디자인이에요. 누구나 알아보기 쉬워서 선물용으로 무난해요", "cute": "귀여운 디자인이라 둘이 같이 입기 좋아요", "not_main": "계절을 상징하는 대표 디자인은 아니에요" },
   "designs": [
     { "id": "spring", "line": "spring", "name": "한라산", "motif": "한라산 · 오름 · 억새", "intro": "한라산과 오름, 억새를 그렸어요.", "image": "images/spring-modadreong.png", "image_note": "AI로 만든 이미지", "main": true, "tone": "natural", "cute": false },
     { "id": "canola", "line": "spring", "name": "유채꽃밭", "motif": "유채꽃 · 노란 꽃밭", "intro": "바람에 흔들리는 노란 유채꽃밭을 그렸어요.", "image": "images/canola-modadreong.png", "image_note": "AI로 만든 이미지", "main": false, "tone": "point", "cute": true },
@@ -35,5 +45,5 @@
     { "id": "jusang", "line": "winter", "name": "대포 주상절리대", "motif": "대포 주상절리대 · 눈 · 파도", "intro": "제주 해안의 육각 기둥 절벽 위에 눈이 쌓이고, 앞에서 파도가 치는 모습을 그렸어요.", "main": false, "tone": "dark", "cute": false }
   ],
   "recommend": { "score": { "season": 3, "season_all_now": 2, "season_all_other": 1, "color": 2, "who": 1 }, "note": "자세한 규칙은 docs/추천규칙.md" },
-  "note_products": "상품 번호는 '그림id-옷id' (예: canola-hood). 그림 14개 × 옷 3종 = 42개"
+  "note_products": "상품 번호는 '디자인id-옷id' (예: canola-hood). 디자인 14개 × 옷 3종 = 42개"
 }

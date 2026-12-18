@@ -62,10 +62,24 @@ while ($true) {
         $sr = New-Object IO.StreamReader($ctx.Request.InputStream, $utf8)
         $body = $sr.ReadToEnd() | ConvertFrom-Json
         $id = [guid]::NewGuid().ToString('N').Substring(0, 8)
-        $req = @{ id = $id; answers = $body.answers; month = $body.month; line = $body.line }
+        $req = @{ id = $id; type = 'recommend'; answers = $body.answers; month = $body.month; line = $body.line }
         [IO.File]::WriteAllText((Join-Path $queue "$id.req.json"), ($req | ConvertTo-Json -Depth 6), $utf8)
-        $pending[$id] = @{ ctx = $ctx; t0 = Get-Date }
+        $pending[$id] = @{ ctx = $ctx; t0 = Get-Date; kind = 'recommend' }
         Write-Host "[$id] 요청 받음 - 에이전트 답을 기다려요"
+      }
+      elseif ($path -eq '/api/chat' -and $m -eq 'POST') {
+        $sr = New-Object IO.StreamReader($ctx.Request.InputStream, $utf8)
+        $body = $sr.ReadToEnd() | ConvertFrom-Json
+        $q = "$($body.question)".Trim()
+        if (-not $q -or $q.Length -gt 300) { Send-Json $ctx 400 @{ ok = $false; error = '질문은 1~300자로 적어 주세요' } }
+        else {
+          $id = [guid]::NewGuid().ToString('N').Substring(0, 8)
+          $hist = @($body.history | Where-Object { $_ } | Select-Object -Last 6 | ForEach-Object { @{ role = "$($_.role)"; text = "$($_.text)" } })
+          $req = @{ id = $id; type = 'chat'; question = $q; history = $hist }
+          [IO.File]::WriteAllText((Join-Path $queue "$id.req.json"), ($req | ConvertTo-Json -Depth 6), $utf8)
+          $pending[$id] = @{ ctx = $ctx; t0 = Get-Date; kind = 'chat' }
+          Write-Host "[$id] 질문 받음 - 챗봇 에이전트 답을 기다려요"
+        }
       }
       else { Send-Json $ctx 404 @{ ok = $false; error = 'not found' } }
     } catch { try { Send-Json $ctx 400 @{ ok = $false; error = $_.Exception.Message } } catch {} }
@@ -77,6 +91,26 @@ while ($true) {
       if (Test-Path $resFile) {
         Start-Sleep -Milliseconds 150
         $res = [IO.File]::ReadAllText($resFile, $utf8) | ConvertFrom-Json
+        if ($e.kind -eq 'chat') {
+          $ans = "$($res.answer)".Trim()
+          if (-not $ans -or $ans.Length -gt 600) { Write-Host "[$id] 챗봇 답이 규칙에 안 맞음"; Send-Json $e.ctx 502 @{ ok = $false; error = '답이 비었거나 너무 길어요' } }
+          else {
+            # 옷을 제안하는 답이면 카드용 값(옷 번호·치수·이유)도 검사해서 같이 보내요
+            $cards = @(); $bad = $null
+            foreach ($p in @($res.picks)) {
+              if (-not $p) { continue }
+              if ($designIds -notcontains $p.design) { $bad = "modadreong.json에 없는 디자인: $($p.design)"; break }
+              if ($itemIds   -notcontains $p.item)   { $bad = "modadreong.json에 없는 옷: $($p.item)"; break }
+              if (-not "$($p.reason)".Trim()) { $bad = '카드 추천 이유가 비어 있어요'; break }
+              $sz = "$($p.size)".Trim().ToUpper(); if (@($data.sizes) -notcontains $sz) { $sz = '' }
+              $cards += @{ design = $p.design; item = $p.item; size = $sz; reason = "$($p.reason)".Trim() }
+            }
+            if ($bad) { Write-Host "[$id] 카드가 규칙에 안 맞음: $bad"; Send-Json $e.ctx 502 @{ ok = $false; error = $bad } }
+            elseif ($cards.Count -gt 3) { Send-Json $e.ctx 502 @{ ok = $false; error = '카드는 3개까지예요' } }
+            else { Send-Json $e.ctx 200 @{ ok = $true; source = 'agent'; answer = $ans; summary = "$($res.summary)".Trim(); cards = $cards }; Write-Host "[$id] 챗봇 답을 화면으로 보냈어요 (카드 $($cards.Count)개)" }
+          }
+          $pending.Remove($id); continue
+        }
         $bad = Test-Answer $res
         if ($bad) { Write-Host "[$id] 답이 규칙에 안 맞음: $bad"; Send-Json $e.ctx 502 @{ ok = $false; error = $bad } }
         else {

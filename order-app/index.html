@@ -134,6 +134,41 @@ legend{font-size:14px;font-weight:500;margin-bottom:6px}
 details{margin-top:10px}
 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 ol.how{margin:0;padding-left:20px;font-size:15px}
+.chatfab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px #0004;cursor:pointer}
+#bar:not([hidden])~.chatfab{bottom:calc(140px + env(safe-area-inset-bottom))}
+.chatfab .i-x,.chatfab[aria-expanded=true] .i-chat{display:none}.chatfab[aria-expanded=true] .i-x{display:block}
+.chatbox{position:fixed;right:16px;bottom:calc(144px + env(safe-area-inset-bottom));z-index:9;width:360px;height:min(520px,calc(100dvh - 170px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #0005}
+.chatbox[hidden]{display:none}
+#bar:not([hidden])~.chatbox{bottom:calc(208px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 234px))}
+.ch-head{display:flex;align-items:baseline;gap:8px;padding:12px 8px 12px 16px;background:var(--ink);color:var(--bg)}
+.ch-head span{font-size:13px;opacity:.75;flex:1}
+.ch-head button{border:0;background:transparent;color:inherit;width:40px;height:40px;display:grid;place-items:center;align-self:center;cursor:pointer}
+.ch-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.ch-m{max-width:84%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.ch-m.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.ch-m.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.ch-m.think{color:inherit;opacity:.75}.ch-m.think::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:chd 1.2s steps(4,end) infinite}
+@keyframes chd{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+.ch-cards{align-self:stretch;display:flex;flex-direction:column;gap:10px}
+.ch-sum{font-size:14px;font-weight:700;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--bg);word-break:keep-all}
+.ch-sum small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.ch-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ch-card .top{display:flex;gap:10px;align-items:center}
+.ch-card .art{flex:none;width:68px;height:68px;border-radius:12px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.ch-card .art img,.ch-card .art svg{width:100%;height:100%;object-fit:cover}
+.ch-card h4{margin:0;font-size:15px;line-height:1.35;word-break:keep-all}
+.ch-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
+.ch-card dt{opacity:.65}.ch-card dd{margin:0;font-weight:600}
+.ch-card .why{margin:0;font-size:14px;line-height:1.45;word-break:keep-all}
+.ch-card .btns{display:flex;gap:8px}
+.ch-card .btns button{flex:1;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:0 8px}
+.ch-card .btns button.main{background:var(--ink);color:var(--bg)}
+.ch-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}
+.ch-form input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
+.ch-form button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;cursor:pointer}
+.ch-form button:disabled{opacity:.45;cursor:default}
+@media (max-width:600px){.chatbox,#bar:not([hidden])~.chatbox{left:10px;right:10px;top:10px;bottom:10px;width:auto;height:auto;border-radius:18px}.chatfab[aria-expanded=true]{display:none}}
+@media (prefers-reduced-motion:reduce){.ch-m.think::after{animation:none;content:"…"}}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;max-width:90vw}
 .ask{position:fixed;inset:0;z-index:10;background:#0008;display:grid;place-items:end center}
 .ask>div{width:100%;max-width:560px;background:var(--bg);border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -502,6 +537,15 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <div id="bar" class="bar" hidden><div id="barIn"></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="ask" class="ask" hidden><div role="dialog" aria-modal="true" aria-labelledby="askText"><p id="askText"></p><div class="btns"><button class="btn" id="askNo" type="button">아니요</button><button class="btn main" id="askYes" type="button">네</button></div></div></div>
+<button id="chatFab" class="chatfab" type="button" aria-label="옷 선택 도우미 열기" aria-expanded="false" aria-controls="chatBox">
+  <svg class="i-chat" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>
+  <svg class="i-x" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+</button>
+<section id="chatBox" class="chatbox" role="dialog" aria-label="옷 선택 도우미" hidden>
+  <div class="ch-head"><b>옷 선택 도우미</b><span>모다드렁이</span><button id="chatClose" type="button" aria-label="대화창 닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="chatLog" class="ch-log" role="log" aria-live="polite"></div>
+  <form id="chatForm" class="ch-form" autocomplete="off"><input id="chatIn" type="text" maxlength="300" placeholder="궁금한 것을 적어 주세요" aria-label="질문 입력"><button id="chatSend" type="submit">보내기</button></form>
+</section>
 <script src="logic.js"></script>
 <script>
 {
@@ -1011,6 +1055,92 @@ document.addEventListener('keydown', e => {
   st.pid = null;
 })();
 render();
+}
+</script>
+<script>
+/* 옷 선택 도우미 (챗봇): 화면을 다시 그려도 남도록 #app 밖에 있어요. 테스트 서버가 열린 내 컴퓨터에서만 답해요. */
+{
+  const CHAT_URL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:5630/api/chat' : '';
+  const fab = document.getElementById('chatFab'), box = document.getElementById('chatBox'), log = document.getElementById('chatLog');
+  const form = document.getElementById('chatForm'), inp = document.getElementById('chatIn'), send = document.getElementById('chatSend');
+  const hist = []; let greeted = false, busy = false;
+  function add(cls, text) {
+    const d = document.createElement('div'); d.className = 'ch-m ' + cls; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function setOpen(on) {
+    box.hidden = !on; fab.setAttribute('aria-expanded', on); fab.setAttribute('aria-label', on ? '옷 선택 도우미 닫기' : '옷 선택 도우미 열기');
+    if (on) {
+      if (!greeted) { greeted = true; add('bot', '안녕하세요, 모다드렁이예요. 궁금한 옷을 물어보세요.'); }
+      setTimeout(() => inp.focus(), 50);
+    } else fab.focus();
+  }
+  fab.addEventListener('click', () => setOpen(box.hidden));
+  document.getElementById('chatClose').addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) setOpen(false); });
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  /* 앱 안의 버튼 누르기를 흉내 내요 (앱의 누르기 처리를 그대로 써서 화면이 어긋나지 않아요) */
+  function appClick(attr, val) {
+    const b = document.createElement('button'); b.hidden = true; b.dataset[attr] = val || ''; document.body.appendChild(b); b.click(); b.remove();
+  }
+  function showCards(cards, summary, q, ans) {
+    const L = window.ModaLogic, wrap = el('div', 'ch-cards');
+    const sum = el('div', 'ch-sum', (summary || '').trim() || ('말씀하신 조건: ' + (q.length > 40 ? q.slice(0, 40) + '…' : q)));
+    sum.insertBefore(el('small', null, '내가 말한 조건'), sum.firstChild); wrap.appendChild(sum);
+    if (ans) wrap.appendChild(el('div', 'ch-m bot', ans));
+    cards.forEach(c => {
+      const dz = L.DESIGNS[c.design], it = L.ITEMS.find(i => i.id === c.item); if (!dz || !it) return;
+      const line = L.LINES[dz.line], t = L.SIZE_TABLE[c.item], si = L.SIZES.indexOf(c.size);
+      const card = el('article', 'ch-card'), top = el('div', 'top'), art = el('div', 'art');
+      if (dz.img) { const im = el('img'); im.src = dz.img; im.alt = dz.name + ' 디자인'; art.appendChild(im); }
+      else art.innerHTML = '<svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><use href=\"#art-' + dz.id + '\" width=\"120\" height=\"100\"/></svg>';
+      top.appendChild(art); top.appendChild(el('h4', null, L.designLabel(dz.id) + ' ' + it.name)); card.appendChild(top);
+      const dl = el('dl');
+      const row = (k, v) => { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); };
+      row('디자인', dz.name); row('옷 종류', it.name); row('계절', L.wearTime(dz.line));
+      row('치수', si >= 0 ? c.size + ' · 가슴 단면 ' + t.chest[si] + 'cm' : 'S~XL · 가슴 단면 ' + t.chest[0] + '~' + t.chest[3] + 'cm');
+      row('가격', won(it.price)); card.appendChild(dl);
+      card.appendChild(el('p', 'why', c.reason));
+      const btns = el('div', 'btns'), pick = el('button', 'main', '이 옷으로 정하기'), chg = el('button', null, '조건 바꾸기');
+      pick.type = chg.type = 'button'; pick.dataset.chatPick = c.design + '-' + c.item; pick.dataset.size = ''; pick.dataset.cs = c.size || '';
+      chg.dataset.chatChange = '1'; btns.appendChild(pick); btns.appendChild(chg); card.appendChild(btns); wrap.appendChild(card);
+    });
+    log.appendChild(wrap); log.scrollTop = log.scrollHeight;
+  }
+  log.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.chatPick) {
+      const pid = b.dataset.chatPick, size = b.dataset.cs;
+      appClick('home'); appClick('open', pid);
+      if (size) setTimeout(() => { const s = document.querySelector('#view [data-size=\"' + size + '\"]'); if (s) s.click(); }, 60);
+      add('bot', '선택한 옷 화면으로 이동했어요.' + (size ? ' 치수는 ' + size + '로 골라 뒀어요.' : ' 치수는 화면에서 골라 주세요.'));
+      if (matchMedia('(max-width:600px)').matches) setOpen(false);
+    } else if (b.dataset.chatChange) {
+      add('bot', '어떤 조건을 바꿀까요? 계절, 색, 옷 종류, 치수 중에서 말씀해 주세요.'); inp.focus();
+    }
+  });  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = inp.value.trim(); if (!q || busy) return;
+    inp.value = ''; add('me', q); busy = true; send.disabled = true;
+    const wait = add('bot think', '생각하는 중');
+    let ans = '', okj = null;
+    if (!CHAT_URL) ans = '이 대화는 테스트 서버가 켜진 내 컴퓨터에서만 답해요.';
+    else {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 170000);
+      try {
+        const r = await fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, history: hist.slice(-6) }), signal: ctl.signal });
+        const j = await r.json();
+        ans = j.ok ? j.answer : '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'; if (j.ok) okj = j;
+      } catch (err) { ans = '테스트 서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.'; }
+      clearTimeout(t);
+    }
+    wait.remove();
+    const cards = (okj && okj.cards) || [];
+    if (cards.length) showCards(cards, okj.summary, q, ans); else add('bot', ans);
+    hist.push({ role: 'user', text: q }, { role: 'bot', text: cards.length ? ans + ' (카드 ' + cards.length + '개)' : ans });
+    busy = false; send.disabled = false; inp.focus();
+  });
 }
 </script>
 </body>
