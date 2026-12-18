@@ -536,6 +536,11 @@ const SHAPE = {
   mtm: { d: MTM, band: LONG_BAND, art: [70, 46, 60, 52], top: '', lines: 'M86 20 Q100 38 114 20 M89 22 Q100 34 111 22', seams: 'M62 30 Q58 60 54 90 M138 30 Q142 60 146 90', folds: 'M74 110 Q78 140 72 170 M126 112 Q122 140 128 170 M30 110 Q34 130 32 160 M170 110 Q166 130 168 160' },
   hood: { d: HOOD, band: LONG_BAND, art: [64, 66, 72, 62], top: 'M66 36 Q68 12 100 10 Q132 12 134 36 Q100 54 66 36 Z', lines: 'M100 10 L100 45', seams: 'M64 36 Q58 62 54 90 M136 36 Q142 62 146 90', folds: 'M74 136 Q78 154 72 174 M126 136 Q122 154 128 174 M30 110 Q34 130 32 160 M170 110 Q166 130 168 160' }
 };
+/* 옷에 찍히는 그림과 화면에 보여 주는 그림을 같은 것으로: AI로 만든 이미지가 있으면 그 이미지를, 없으면 기본 그림을 */
+function artMark(dz, x, y, w, h, opacity) {
+  if (dz.img) { const s = Math.min(w, h); return `<image href="${dz.img}" x="${x + (w - s) / 2}" y="${y + (h - s) / 2}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode:multiply"/>`; }
+  return `<g filter="url(#ink)"${opacity ? ` opacity="${opacity}"` : ''}><use href="#${dz.art}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`;
+}
 function garment(designId, itemId, label) {
   const dz = DESIGNS[designId], line = dz.line, s = LINES[line], p = SHAPE[itemId], it = L.item(itemId);
   return `<svg class="gar" viewBox="0 0 200 200" role="img" aria-label="${esc(label || L.designLabel(designId) + ' ' + it.name + ' ' + it.view)}">
@@ -546,7 +551,7 @@ function garment(designId, itemId, label) {
 <path d="${p.band}" fill="url(#p-${line})" stroke="${s.ink}" stroke-width="1.2"/>
 ${p.top ? `<path d="${p.top}" fill="${s.shirt}" stroke="${s.ink}" stroke-width="2" stroke-linejoin="round"/>` : ''}
 <path d="${p.lines}" fill="none" stroke="${s.ink}" stroke-width="1.6" stroke-linecap="round"/>
-<g filter="url(#ink)" opacity=".95"><use href="#${dz.art}" x="${p.art[0]}" y="${p.art[1]}" width="${p.art[2]}" height="${p.art[3]}"/></g>
+${artMark(dz, p.art[0], p.art[1], p.art[2], p.art[3], .95)}
 </svg>`;
 }
 
@@ -634,10 +639,10 @@ function viewShop() {
   return `<div class="pickin"><p>고르기 어려우면 질문 3개로 추천해 드려요.<small>안 해도 주문할 수 있어요.</small></p><button type="button" class="btn" data-pickopen>추천 받기</button></div>
 <div class="chips" role="group" aria-label="계절 라인 고르기">${LINE_ORDER.map(k => `<button type="button" data-line="${k}" aria-pressed="${k === st.line}">${LINES[k].line}<small>${LINES[k].name}</small></button>`).join('')}</div>
 <p class="dsgt">${s.line} 라인 그림 ${list.length}가지</p>
-<div class="dsg" role="group" aria-label="${s.line} 라인 그림 고르기">${list.map(d => `<button type="button" data-design="${d.id}" aria-pressed="${d.id === st.design}"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#${d.art}" width="120" height="100"/></g></svg>${d.name}</button>`).join('')}</div>
+<div class="dsg" role="group" aria-label="${s.line} 라인 그림 고르기">${list.map(d => `<button type="button" data-design="${d.id}" aria-pressed="${d.id === st.design}"><svg viewBox="0 0 120 100" aria-hidden="true">${artMark(d, 0, 0, 120, 100)}</svg>${d.name}</button>`).join('')}</div>
 <section class="hero">
   <div><p class="k">${s.line} 라인 · ${s.word}</p><h2 class="serif">${dz.main ? s.name + '의 옷' : dz.name}</h2><p>${dz.intro}</p>${dz.check ? `<p class="chk">확인 필요 · ${esc(dz.check)}</p>` : ''}</div>
-  <svg viewBox="0 0 120 100" role="img" aria-label="${L.designLabel(st.design)} 그림: ${dz.motif}"><g filter="url(#ink)"><use href="#${dz.art}" width="120" height="100"/></g></svg>
+  <svg viewBox="0 0 120 100" role="img" aria-label="${L.designLabel(st.design)} 그림: ${dz.motif}">${artMark(dz, 0, 0, 120, 100)}</svg>
 </section>
 <div class="list">${ITEMS.map(it => `<button class="prod" type="button" data-open="${L.productId(st.design, it.id)}">
   ${garment(st.design, it.id)}
@@ -726,7 +731,7 @@ function viewCheckout() {
 
 function viewDone() {
   const o = st.last;
-  return `<div class="done"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#ink)"><use href="#${DESIGNS[st.design].art}" width="120" height="100"/></g></svg>
+  return `<div class="done"><svg viewBox="0 0 120 100" aria-hidden="true">${artMark(DESIGNS[st.design], 0, 0, 120, 100)}</svg>
 <h2 class="serif" style="font-size:30px;line-height:1.1;margin:10px 0 6px">주문을 받았어요</h2>
 <p style="margin:0">주문 번호 <b>${esc(o.no)}</b></p>
 <p style="margin:6px 0 18px;font-size:15px">평일 오후 2시 전 주문은 그날 준비해서 2~4일 안에 제주에서 보내요.<br>(연습용이라 실제로 보내지는 않아요)</p>
