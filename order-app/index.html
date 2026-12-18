@@ -575,9 +575,25 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 <script>
 /* 처음 화면: 로그인 없이 쓰기 / 로그인하고 쓰기. 이 파일은 앱 본문보다 먼저 실행돼요. */
 {
-  const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:5630/api' : '';
+  const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:5630/api' : '';   // AI 추천·도우미 대화창용 테스트 서버 (로그인과는 상관없어요)
+  /* Supabase: 가입자와 기록을 저장하는 곳이에요. 아래 두 값은 "공개용"이에요. 화면에 들어 있어도 안전하도록 설계된 값이고,
+     남의 자료를 못 보게 하는 건 Supabase의 접근 규칙(RLS)이에요. 관리자용 키(secret·service_role)는 절대 여기에 넣지 않아요. */
+  const SB = { url: 'https://inaclnqgozmmnbmznwvt.supabase.co', key: 'sb_publishable_1ITMFxWjwgaBP2R-iCDyhw_9Ke4VGtp' };
   let auth = null; try { auth = JSON.parse(sessionStorage.getItem('moda-auth')); } catch (e) {}
   window.modaAuth = auth; window.modaApi = API;
+  const hdr = (tok, more) => Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}, more || {});
+  async function refresh() {   // 로그인 표(1시간)가 끝났으면 새로 받아요
+    const a = window.modaAuth; if (!a || !a.refresh) return false;
+    try {
+      const r = await fetch(SB.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: hdr(), body: JSON.stringify({ refresh_token: a.refresh }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok || !j.access_token) return false;
+      a.token = j.access_token; a.refresh = j.refresh_token; sessionStorage.setItem('moda-auth', JSON.stringify(a)); return true;
+    } catch (e) { return false; }
+  }
+  window.modaSbFetch = async (path, o) => {   // 로그인한 사람으로 Supabase 자료 표를 읽고 쓰는 함수
+    const go = () => fetch(SB.url + path, Object.assign({}, o, { headers: hdr(window.modaAuth && window.modaAuth.token, o && o.headers) }));
+    let r = await go(); if (r.status === 401 && await refresh()) r = await go(); return r;
+  };
   const gate = document.getElementById('gate'), box = document.getElementById('gateIn');
   const acct = document.getElementById('acct'), acctTxt = document.getElementById('acctTxt'), acctBtn = document.getElementById('acctBtn');
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -586,7 +602,7 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
 
   window.modaLogout = note => {   // 로그인 표를 버리고 처음 화면으로
     const a = window.modaAuth;
-    if (a && a.mode === 'user' && API) fetch(API + '/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + a.token }, keepalive: true }).catch(() => {});
+    if (a && a.mode === 'user') fetch(SB.url + '/auth/v1/logout', { method: 'POST', headers: hdr(a.token), keepalive: true }).catch(() => {});   // Supabase에서도 로그인 표를 버려요
     sessionStorage.removeItem('moda-auth'); sessionStorage.removeItem('moda-rec');
     if (note) sessionStorage.setItem('moda-gate-note', note);
     location.reload();
@@ -617,7 +633,7 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
         + '<label for="gPw">비밀번호<span class="hint">8자 이상</span></label><input id="gPw" name="pw" type="password" autocomplete="' + (su ? 'new-password' : 'current-password') + '" maxlength="64">'
         + (su ? '<label for="gPw2">비밀번호 한 번 더</label><input id="gPw2" name="pw2" type="password" autocomplete="new-password" maxlength="64">' : '')
         + '<p class="msg err" id="gMsg" role="alert"' + (msg ? '' : ' hidden') + '>' + esc(msg) + '</p>'
-        + '<button class="go" type="submit"' + (API ? '' : ' disabled') + '>' + (su ? '가입하고 시작하기' : '로그인하고 시작하기') + '</button></form>'
+        + '<button class="go" type="submit">' + (su ? '가입하고 시작하기' : '로그인하고 시작하기') + '</button></form>'
         + '<p class="fine">이름, 전화번호, 이메일은 받지 않아요. 비밀번호는 그대로 저장하지 않고, 되돌릴 수 없게 바꿔서 저장해요. 연습용이니 실제로 쓰는 비밀번호는 넣지 마세요.</p>'
         + '<button type="button" class="back" data-g="back">← 처음으로</button>';
       document.getElementById('gId').focus();
@@ -631,7 +647,6 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
       sessionStorage.setItem('moda-auth', JSON.stringify({ mode: 'guest' })); sessionStorage.removeItem('moda-rec');
       window.modaAuth = { mode: 'guest' }; close();
     } else if (b.dataset.g === 'login') {
-      if (!API) { msg = '로그인은 서버가 필요해요. 이 사이트에서는 아직 쓸 수 없고, 내 컴퓨터의 테스트 서버에서만 돼요. "로그인 없이 쓰기"를 눌러 주세요.'; draw(); return; }
       view = 'form'; msg = ''; draw();
     } else if (b.dataset.g === 'back') { view = 'choose'; msg = ''; draw(); }
     else if (b.dataset.t) { tab = b.dataset.t; msg = ''; draw(); }
@@ -644,35 +659,40 @@ ol.how{margin:0;padding-left:20px;font-size:15px}
     if (su && pw !== f.pw2.value) return setMsg('비밀번호 두 칸이 서로 달라요.');
     busy = true; const go = f.querySelector('.go'); go.disabled = true; setMsg('');
     try {
-      const r = await fetch(API + (su ? '/signup' : '/login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, pw }) });
+      // 아이디 뒤에 가짜 주소(@moda.invalid)를 붙여 Supabase에 보내요. 사용자에게는 아이디와 비밀번호로만 보여요. 비밀번호는 Supabase가 되돌릴 수 없는 해시로 저장해요.
+      const r = await fetch(SB.url + '/auth/v1/' + (su ? 'signup' : 'token?grant_type=password'), { method: 'POST', headers: hdr(), body: JSON.stringify({ email: id + '@moda.invalid', password: pw }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) { setMsg(j.error || '지금은 할 수 없어요. 잠시 뒤에 다시 해 주세요.'); busy = false; go.disabled = false; return; }
-      sessionStorage.setItem('moda-auth', JSON.stringify({ mode: 'user', id: j.id, token: j.token }));
-      sessionStorage.setItem('moda-rec', JSON.stringify(j.records || {}));
+      if (!r.ok || !j.access_token) {
+        const code = j.error_code || '';
+        setMsg(code === 'user_already_exists' ? '이미 있는 아이디예요. 다른 아이디로 가입하거나 로그인해 주세요.'
+          : code === 'invalid_credentials' ? '아이디나 비밀번호가 맞지 않아요.'
+          : code === 'weak_password' ? '비밀번호가 너무 약해요. 더 길고 복잡하게 적어 주세요.'
+          : r.status === 429 ? '시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.'
+          : '지금은 할 수 없어요. 잠시 뒤에 다시 해 주세요.');
+        busy = false; go.disabled = false; return;
+      }
+      const rr = await fetch(SB.url + '/rest/v1/records?select=line,design,cart,draft,orders&limit=1', { headers: hdr(j.access_token) });
+      const rows = rr.ok ? await rr.json().catch(() => []) : [];
+      sessionStorage.setItem('moda-auth', JSON.stringify({ mode: 'user', id, uid: j.user.id, token: j.access_token, refresh: j.refresh_token }));
+      sessionStorage.setItem('moda-rec', JSON.stringify(rows[0] || {}));
       location.reload();
-    } catch (err) { setMsg('서버에 연결하지 못했어요. 테스트 서버가 켜져 있는지 확인해 주세요.'); busy = false; go.disabled = false; }
+    } catch (err) { setMsg('인터넷에 연결하지 못했어요. 연결을 확인하고 다시 해 주세요.'); busy = false; go.disabled = false; }
   });
 
   /* 자동 로그아웃: 로그인한 채로 5분 동안 움직임이 없으면 보안을 위해 로그아웃해요. 끝나기 30초 전에 미리 알려 줘요.
-     움직임 = 누르기, 움직이기, 글자 입력, 스크롤, 화면 터치. 서버에도 1분마다 "쓰는 중"이라고 알려요. (서버는 6분 뒤에도 한 번 더 막아요) */
+     움직임 = 누르기, 움직이기, 글자 입력, 스크롤, 화면 터치. (Supabase 로그인 표는 1시간 뒤 저절로 끝나요) */
   function watchIdle() {
     const testMs = Number(sessionStorage.getItem('moda-idle-test'));   // 시험용: 이 컴퓨터(localhost)에서만 시간을 줄여 볼 수 있어요
     const IDLE = (API && testMs >= 5000) ? testMs : 5 * 60 * 1000, WARN = Math.max(IDLE - 30000, IDLE * 0.9);
-    let last = Date.now(), lastPing = Date.now(), warn = null;
+    let last = Date.now(), warn = null;
     const hideWarn = () => { if (warn) { warn.remove(); warn = null; } };
     function showWarn(left) {
       if (!warn) { warn = document.createElement('div'); warn.className = 'idlewarn'; warn.setAttribute('role', 'alert'); document.body.appendChild(warn); }
       warn.textContent = '움직임이 없어서 ' + left + '초 뒤에 자동으로 로그아웃돼요. 계속 쓰려면 화면을 눌러 주세요.';
     }
-    function ping() {
-      lastPing = Date.now();
-      fetch(API + '/ping', { method: 'POST', headers: { Authorization: 'Bearer ' + window.modaAuth.token } })
-        .then(r => { if (r.status === 401) window.modaLogout('로그인 시간이 끝나서 로그아웃했어요. 다시 로그인해 주세요.'); }).catch(() => {});
-    }
     const touch = () => {
       const now = Date.now(); if (now - last >= IDLE) return;   // 이미 시간이 지났으면 아래 확인이 로그아웃해요
       last = now; hideWarn();
-      if (now - lastPing > Math.min(60000, IDLE / 3)) ping();
     };
     ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, touch, { passive: true, capture: true }));
     function check() {
@@ -695,7 +715,7 @@ const { LINES, LINE_ORDER, DESIGNS, ITEMS, SIZES, SIZE_TABLE, PAY, won } = L;
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* ── 저장: 로그인 없이 쓰면 아무것도 저장하지 않아요. 로그인하면 서버(내 컴퓨터 테스트 서버)의 JSON 파일에 저장해요 ── */
+/* ── 저장: 로그인 없이 쓰면 아무것도 저장하지 않아요. 로그인하면 Supabase 데이터베이스의 records 표에 내 줄 하나로 저장해요 ── */
 const authNow = () => window.modaAuth;
 function load() { const a = authNow(); if (!a || a.mode !== 'user') return {}; try { return JSON.parse(sessionStorage.getItem('moda-rec')) || {}; } catch (e) { return {}; } }
 const saved = load();
@@ -709,17 +729,23 @@ const st = {
 };
 st.design = DESIGNS[saved.design] && DESIGNS[saved.design].line === st.line ? saved.design : st.line;
 let saveTimer = null;
-function pushRecords() {
-  const a = authNow(); if (!a || a.mode !== 'user' || !window.modaApi) return; saveTimer = null;
-  fetch(window.modaApi + '/records', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.token }, body: sessionStorage.getItem('moda-rec') || '{}', keepalive: true })
-    .then(r => { if (r.status === 401 && window.modaLogout) window.modaLogout('로그인이 끝났어요. 다시 로그인해 주세요.'); }).catch(() => {});
+let pushing = false, pushAgain = false;
+function pushRecords(leaving) {   // 저장은 한 번에 하나씩 순서대로 보내요. (두 요청이 겹치면 먼저 보낸 옛 내용이 나중에 도착해 덮어쓸 수 있어서요)
+  const a = authNow(); if (!a || a.mode !== 'user' || !a.uid) return; saveTimer = null;
+  if (pushing && !leaving) { pushAgain = true; return; }
+  pushing = true; pushAgain = false;
+  let rec = {}; try { rec = JSON.parse(sessionStorage.getItem('moda-rec')) || {}; } catch (e) {}
+  const body = { user_id: a.uid, line: rec.line || '', design: rec.design || '', cart: rec.cart || [], draft: rec.draft || {}, orders: rec.orders || [], updated_at: new Date().toISOString() };
+  window.modaSbFetch('/rest/v1/records?on_conflict=user_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(body), keepalive: true })
+    .then(r => { if (r.status === 401 && window.modaLogout) window.modaLogout('로그인이 끝났어요. 다시 로그인해 주세요.'); }).catch(() => {})
+    .finally(() => { pushing = false; if (pushAgain) pushRecords(); });
 }
 function save() {
   const a = authNow(); if (!a || a.mode !== 'user') return;   // 로그인 없이 쓰는 중이면 남기지 않아요
   try { sessionStorage.setItem('moda-rec', JSON.stringify({ line: st.line, design: st.design, cart: st.cart, orders: st.orders, draft: st.draft })); } catch (e) {}
   clearTimeout(saveTimer); saveTimer = setTimeout(pushRecords, 500);
 }
-addEventListener('pagehide', () => { if (saveTimer) { clearTimeout(saveTimer); pushRecords(); } });
+addEventListener('pagehide', () => { if (saveTimer || pushAgain) { clearTimeout(saveTimer); pushRecords(true); } });
 
 /* ── 옷 그림 (홈페이지 시안과 같은 모양) ── */
 const TEE = 'M62 28 L86 18 Q100 30 114 18 L138 28 L176 58 L158 84 L140 72 L140 182 L60 182 L60 72 L42 84 L24 58 Z';
